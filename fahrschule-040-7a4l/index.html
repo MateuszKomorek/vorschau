@@ -174,13 +174,13 @@ html.js .statement .wo{opacity:var(--o,.16)}
 @keyframes aRot{0%,43.9%{background:#ff4d4d;box-shadow:0 0 14px rgba(255,77,77,.6)}44%,87.9%{background:#2a1517;box-shadow:none}88%,100%{background:#ff4d4d;box-shadow:0 0 14px rgba(255,77,77,.6)}}
 @keyframes aGelb{0%,33.9%{background:#2a2414;box-shadow:none}34%,43.9%{background:#ffbf3c;box-shadow:0 0 14px rgba(255,191,60,.6)}44%,77.9%{background:#2a2414;box-shadow:none}78%,87.9%{background:#ffbf3c;box-shadow:0 0 14px rgba(255,191,60,.6)}88%,100%{background:#2a2414;box-shadow:none}}
 @keyframes aGruen{0%,43.9%{background:#13261f;box-shadow:none}44%,77.9%{background:#3ee08f;box-shadow:0 0 14px rgba(62,224,143,.6)}78%,100%{background:#13261f;box-shadow:none}}
-.a-auto{position:absolute;left:0;bottom:26px;width:118px;height:44px;transform:translateX(-160px);transform-origin:75% 100%}
+.a-auto{position:absolute;left:0;bottom:21px;width:126px;height:44px;transform:translateX(-160px);transform-origin:75% 100%}
 .a-auto svg{width:100%;height:100%;overflow:visible}
 .ampel-szene.an .a-auto{animation:aFahrt 8s infinite}
 .a-auto .brems{opacity:0}
 .ampel-szene.an .a-auto .brems{animation:aBrems 8s infinite}
-@keyframes aFahrt{0%{transform:translateX(-160px);animation-timing-function:cubic-bezier(.2,.65,.35,1)}28%{transform:translateX(560px) rotate(0deg)}31%{transform:translateX(566px) rotate(2.4deg)}34%{transform:translateX(566px) rotate(-.8deg)}37%,45%{transform:translateX(566px) rotate(0deg);animation-timing-function:cubic-bezier(.55,0,.85,.4)}72%,100%{transform:translateX(1180px)}}
-@keyframes aBrems{0%,22%{opacity:0}24%,45%{opacity:1}46%,100%{opacity:0}}
+@keyframes aFahrt{0%{transform:translateX(-170px);animation-timing-function:linear}13%{transform:translateX(240px);animation-timing-function:cubic-bezier(.3,.52,.55,1)}28%{transform:translateX(556px) rotate(0deg)}31%{transform:translateX(560px) rotate(2.2deg)}34%{transform:translateX(560px) rotate(-.7deg)}37%,45%{transform:translateX(560px) rotate(0deg);animation-timing-function:cubic-bezier(.55,0,.85,.4)}72%,100%{transform:translateX(1180px)}}
+@keyframes aBrems{0%,12.9%{opacity:0}13.5%{opacity:.22}18%{opacity:.4}22%{opacity:.6}25%{opacity:.8}28%,45%{opacity:1}45.6%,100%{opacity:0}}
 .a-schild{position:absolute;left:190px;bottom:52px;font-family:var(--font-d);font-weight:800;font-size:.72rem;letter-spacing:.3em;color:rgba(255,255,255,.18)}
 
 /* Einpark-Szene (Draufsicht) */
@@ -340,16 +340,16 @@ html.js .sf.da .schild{animation:schildPlopp .8s var(--feder) forwards;animation
 .t-gross{font-size:clamp(3rem,1.4rem + 7vw,8rem);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.9}
 .t-gross .mint{display:block}
 .tage{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:30px 0 12px;max-width:560px}
-.tag{position:relative;aspect-ratio:1/1.15;border-radius:6px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--kante);display:flex;flex-direction:column;justify-content:space-between;padding:7px 6px;overflow:hidden}
-.tag small{font-size:.64rem;font-weight:700;color:var(--leiser);letter-spacing:.06em}
+@media (max-width:639px){.tage{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px auto 12px}.tage .tag{flex:0 0 calc(25% - 6px)}.tage-info{text-align:center}}
+.tag{position:relative;min-height:70px;border-radius:6px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--kante);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px;text-align:center;overflow:hidden}
+.tag small{white-space:nowrap;font-size:.66rem;font-weight:700;color:var(--leiser);letter-spacing:.06em}
 .tag b i{font-style:normal;font-size:.62em;margin-left:2px;opacity:.8}
-.tag b{font-family:var(--font-d);font-weight:800;font-size:clamp(.74rem,.6rem + .5vw,.95rem);color:var(--leise);line-height:1.1}
+.tag b{font-family:var(--font-d);font-weight:800;font-size:clamp(1rem,.85rem + .4vw,1.15rem);color:var(--leise);line-height:1.1;white-space:nowrap}
 .tag::after{content:"";position:absolute;inset:0;background:var(--verlauf);opacity:.0;transform:scaleY(0);transform-origin:bottom;z-index:-1}
 .tage.da .tag{background:transparent}
 .tage.da .tag::after{opacity:.9;transform:none;transition:transform .5s var(--kurve) calc(var(--t)*.16s + .2s),opacity .2s calc(var(--t)*.16s + .2s)}
 .tag{isolation:isolate}
-.tage.da .tag small,.tage.da .tag b i{font-style:normal;font-size:.62em;margin-left:2px;opacity:.8}
-.tag b{color:var(--auf-mint);transition:color .2s calc(var(--t)*.16s + .35s)}
+.tage.da .tag small,.tage.da .tag b{color:var(--auf-mint);transition:color .2s calc(var(--t)*.16s + .35s)}
 html.standbild .tage .tag::after{opacity:.9;transform:none}
 .tage-info{font-size:.88rem;color:var(--leiser)}
 .t-text p{color:var(--leise)}
@@ -557,7 +557,8 @@ html.js [data-plopp].da{scale:1;opacity:1;transition:scale .7s var(--feder) var(
 html.standbild *,html.standbild *::before,html.standbild *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
 html.standbild .zeig,html.standbild .h2.geteilt .maske>span{opacity:1;translate:0 0;rotate:0deg}
 
-html.standbild .a-auto{transform:translateX(566px)}
+html.standbild .a-auto{transform:translateX(560px)}
+html.standbild .a-auto .brems{opacity:1}
 html.standbild .p-ich{transform:translate(410px,38px)}
 @media (max-width:999px){#szene{opacity:.7}}
 
@@ -633,7 +634,7 @@ html.standbild .p-ich{transform:translate(410px,38px)}
   <div class="strasse"></div>
   <div class="a-mast"></div>
   <div class="a-kasten"><i class="a-rot"></i><i class="a-gelb"></i><i class="a-gruen"></i></div>
-  <div class="a-auto"><svg viewBox="0 0 92 34"><defs><linearGradient id="kegel2" x1="0" x2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".35"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient></defs><path d="M89 15L150 4L150 30Z" fill="url(#kegel2)"/><path d="M4 27V20Q5 15.5 12 14.5L27 12.5Q35 4.5 46 4.5H59Q67 4.5 75 12.5L84 14Q90 15.5 90 20.5V27Z" fill="#1f2534" stroke="rgba(255,255,255,.22)" stroke-width="1"/><path d="M31 12.5Q38 7 46 7H51V12.5Z" fill="#5fe0cf" fill-opacity=".38"/><path d="M54 7H59Q65 7 71 12.5H54Z" fill="#5fe0cf" fill-opacity=".38"/><path d="M7 20.5H86" stroke="url(#strV2)" stroke-width="1.6"/><defs><linearGradient id="strV2" x1="0" x2="1"><stop offset="0" stop-color="#9d8cff"/><stop offset="1" stop-color="#5fe0cf"/></linearGradient></defs><text x="47" y="18.5" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="5.4" fill="#eef1f7" letter-spacing=".3">040</text><rect x="86.5" y="15.5" width="4" height="3" rx="1" fill="#fff6dc"/><rect class="brems" x="2" y="16" width="4" height="3.5" rx="1" fill="#ff4d4d"/><rect class="brems" x="-6" y="13" width="10" height="10" rx="5" fill="#ff4d4d" opacity=".25"/><circle cx="22" cy="27" r="6.2" fill="#0b0d12" stroke="#3a4152" stroke-width="2"/><circle cx="22" cy="27" r="2.2" fill="#6d768a"/><circle cx="72" cy="27" r="6.2" fill="#0b0d12" stroke="#3a4152" stroke-width="2"/><circle cx="72" cy="27" r="2.2" fill="#6d768a"/></svg></div>
+  <div class="a-auto"><svg viewBox="0 0 120 42"><defs><linearGradient id="kegel2" x1="0" x2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".32"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient><linearGradient id="lack2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3447"/><stop offset=".55" stop-color="#1f2534"/><stop offset="1" stop-color="#171b27"/></linearGradient><linearGradient id="glas2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe0cf" stop-opacity=".45"/><stop offset="1" stop-color="#5fe0cf" stop-opacity=".18"/></linearGradient><radialGradient id="bremsG2"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".75"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="40" rx="56" ry="2.2" fill="#000" opacity=".45"/><path d="M112 20.5L170 9L170 34Z" fill="url(#kegel2)"/><path d="M8 32L6 26Q5 19.5 9 17L14 15Q20 9.5 30 8L59 7.4Q66 7.4 70.5 10.5L80.5 16.6Q100 17.6 108.5 19.6Q113.6 20.8 114 25L114 30Q113.6 32 110.5 32L104.5 32A10.5 10.5 0 0 0 83.5 32L39 32A10.5 10.5 0 0 0 18 32Z" fill="url(#lack2)" stroke="rgba(255,255,255,.2)" stroke-width=".7"/><path d="M16.5 16.4Q21.5 11 31 10L58 9.8Q63.5 9.8 67 12.2L75.5 16.6Z" fill="url(#glas2)"/><rect x="44.2" y="9.6" width="2.6" height="7.2" fill="#232a3b"/><path d="M24.5 16.4L28 10.6L30.5 10.3L28.5 16.4Z" fill="#232a3b"/><path d="M46.2 16.8V30.5M76 17V29" stroke="rgba(255,255,255,.14)" stroke-width=".6"/><rect x="37.5" y="19.4" width="5" height="1.2" rx=".6" fill="rgba(255,255,255,.28)"/><rect x="65" y="19.6" width="5" height="1.2" rx=".6" fill="rgba(255,255,255,.28)"/><path d="M71.5 15.4L75.5 15.2L76 17.2L72 17.4Z" fill="#2d3447" stroke="rgba(255,255,255,.18)" stroke-width=".4"/><path d="M38 31.2H83" stroke="#0e1118" stroke-width="1.6"/><path d="M9 22.4H112" stroke="url(#strV2)" stroke-width=".9" opacity=".8"/><defs><linearGradient id="strV2" x1="0" x2="1"><stop offset="0" stop-color="#9d8cff"/><stop offset="1" stop-color="#5fe0cf"/></linearGradient></defs><text x="61" y="28" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="5.6" fill="#eef1f7" letter-spacing=".3">040</text><path d="M106.5 19.4L112.6 20.6Q113.8 21.5 113.8 23L107.5 22.6Z" fill="#fff6dc"/><path d="M6.2 18.2L9.6 17.2L10 21.4L5.8 21.8Z" fill="#7a1f24"/><g class="brems"><ellipse cx="7" cy="19.6" rx="10" ry="7" fill="url(#bremsG2)"/><path d="M6.2 18.2L9.6 17.2L10 21.4L5.8 21.8Z" fill="#ff3b3b"/></g><circle cx="29" cy="32" r="8" fill="#0b0d12" stroke="#2a2f3a" stroke-width="1.2"/><circle cx="29" cy="32" r="4.8" fill="#6d768a"/><circle cx="29" cy="32" r="3.6" fill="#8a93a6"/><circle cx="29" cy="32" r="1.4" fill="#3a4152"/><circle cx="94" cy="32" r="8" fill="#0b0d12" stroke="#2a2f3a" stroke-width="1.2"/><circle cx="94" cy="32" r="4.8" fill="#6d768a"/><circle cx="94" cy="32" r="3.6" fill="#8a93a6"/><circle cx="94" cy="32" r="1.4" fill="#3a4152"/></svg></div>
  </div>
 </div>
 

@@ -247,15 +247,15 @@ p{margin:0 0 1em}
 .kat-titel{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,1.6rem + 1.6vw,3rem);line-height:1;letter-spacing:.01em;margin-bottom:18px;color:var(--creme)}
 .g-raster{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .g-karte{position:relative;display:flex;flex-direction:column;background:#fff;color:var(--tinte);border-radius:18px;padding:12px 14px 16px;overflow:hidden}
-.g-foto{position:relative;display:grid;place-items:center;aspect-ratio:4/3;margin:0 -4px 8px}
-.g-foto .foto{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.g-foto .preis{position:absolute;top:0;right:-2px}
+.g-foto{position:relative;display:block;width:100%;aspect-ratio:4/3;margin:0 0 8px}
+.g-foto .foto{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center}
+.g-foto .preis{position:absolute;z-index:1;top:0;right:0}
 .g-foto.breit{aspect-ratio:16/10}
 .g-karte h4{font-family:var(--font-display);font-weight:400;font-size:clamp(1.3rem,1.1rem + .6vw,1.7rem);text-transform:uppercase;color:var(--kirsch);line-height:1.05;letter-spacing:.01em}
 .g-karte p{margin:6px 0 0;font-size:.86rem;line-height:1.45;color:var(--leise)}
 .extra{display:inline-block;align-self:flex-start;margin-top:10px;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--kirsch);background:#f6ecea;border-radius:6px;padding:4px 8px}
 .g-karte.quer{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
-.g-karte.quer .g-foto{flex:0 0 46%;margin:0}
+.g-karte.quer .g-foto{flex:0 0 46%;width:46%;margin:0}
 .g-karte.klein h4{font-size:1.2rem}
 .inhalt{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .inhalt li{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:var(--tinte)}
@@ -282,7 +282,7 @@ p{margin:0 0 1em}
  .g-raster.drei{grid-template-columns:repeat(3,1fr)}
  .g-raster.vier{grid-template-columns:repeat(4,1fr)}
  .g-karte.quer{grid-column:auto;flex-direction:column;align-items:stretch;gap:0}
- .g-karte.quer .g-foto{flex:none;margin:0 -4px 8px}
+ .g-karte.quer .g-foto{flex:none;width:100%;margin:0 0 8px}
  .menu-wahl{display:none}
  .listen{grid-template-columns:1fr 1fr}
 }
@@ -316,30 +316,44 @@ p{margin:0 0 1em}
 .ablauf{background:var(--tafel-2);padding:clamp(80px,7vw + 30px,130px) 0}
 .ablauf h2{text-align:center;margin-bottom:46px}
 .schritte{list-style:none;margin:0;padding:0;display:grid;gap:34px;position:relative;max-width:1000px;margin:0 auto}
-.schritte::before{content:"";position:absolute;left:27.5px;top:32px;height:var(--lh,calc(100% - 64px));width:3px;background:var(--kirsch);transform-origin:top;transform:scaleY(var(--fort,1))}
+.schritte::before{content:none}
 .schritt{display:grid;grid-template-columns:58px 1fr;gap:18px;align-items:start;position:relative}
-.schritt .nr{width:58px;height:64px;display:grid;place-items:center;background:var(--kirsch);color:var(--creme);font-family:var(--font-display);font-size:1.6rem;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.schritt .nr{position:relative;z-index:2;width:58px;height:64px;display:grid;place-items:center;font-family:var(--font-display);font-size:1.6rem}
+.schritt .nr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.schritt .nr b{position:relative;font-weight:400;color:var(--creme);transition:color .35s var(--kurve)}
+.schritt .nr.leer b{color:var(--kirsch)}
+.tropfen{will-change:transform;position:absolute;z-index:0;left:0;top:0;width:15px;height:21px;margin:-7px 0 0 -7.5px;opacity:0;pointer-events:none;list-style:none;transform-origin:50% 30%;transition:opacity .2s}
+.tropfen.an{opacity:1}
+.tropfen svg{display:block;width:100%;height:100%}
+.bahn{position:absolute;z-index:0;overflow:visible;pointer-events:none;list-style:none}
+.spur-alt{position:absolute;z-index:1;left:0;top:0;width:4px;height:0;margin-left:-2px;border-radius:2px;background:var(--kirsch);pointer-events:none;list-style:none;transform-origin:0 0}
+.spur.quer{height:4px;width:0;margin:-2px 0 0 0}
+.nasen{position:absolute;z-index:1;width:7px;height:9px;margin-left:-3.5px;background:var(--kirsch);border-radius:0 0 50% 50% / 0 0 70% 70%;transform:scaleY(0);transform-origin:50% 0;transition:transform .5s var(--feder);pointer-events:none;list-style:none}
+.nasen.an{transform:scaleY(1)}
+.nasen.perle{width:8px;height:12px;margin-left:-4px;border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;transform:scale(0);transform-origin:50% 50%}
+.nasen.perle.an{transform:scale(1)}
+.spritzer{position:absolute;z-index:3;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--kirsch);pointer-events:none;list-style:none}
+.sosse{transition:transform 1.1s cubic-bezier(.5,0,.25,1)}
+.schritt .nr.leer b{transition-delay:0s}
+.schritt .nr b{transition:color .4s var(--kurve) .45s}
 .schritt h3{font-size:1.3rem;font-weight:700;margin:12px 0 6px;display:flex;align-items:center;gap:10px}
 .schritt h3 svg{width:24px;height:24px;color:var(--kirsch)}
 .schritt p{margin:0;color:var(--leise);max-width:22em}
 .schritt .chilis{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .schritt .chilis span{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-display);font-size:1rem;letter-spacing:.03em;color:var(--kirsch);padding:4px 12px;background:#fff;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
 .schritt .chilis .chili{color:var(--kirsch);width:13px;height:13px}
+.schritte{counter-reset:none}
 .js .ablauf.laeuft .pager-icon{animation:brumm 2.8s infinite}
 @keyframes brumm{0%,4%,8%,12%,16%,20%{transform:none}2%,10%,18%{transform:translateX(-2px) rotate(-6deg)}6%,14%{transform:translateX(2px) rotate(6deg)}22%,100%{transform:none}}
-@media (min-width:860px){
- .schritte{grid-template-columns:repeat(3,1fr);gap:30px}
- .schritte::before{left:16.67%;right:16.67%;top:31px;bottom:auto;width:auto;height:3px;transform-origin:left;transform:scaleX(var(--fort,1))}
- .schritt{grid-template-columns:1fr;justify-items:center;text-align:center}
- .schritt h3{justify-content:center}
- .schritt .chilis{justify-content:center}
-}
+@media (min-width:860px){.schritte{max-width:620px;gap:40px}.ablauf h2{margin-bottom:56px}}
 
 /* ---------- Stimmen ---------- */
 .stimmen{background:var(--bordeaux);color:var(--creme);padding:clamp(80px,7vw + 30px,140px) 0;overflow:hidden}
 .zitat-gross{max-width:880px;margin:0 auto;text-align:center}
 .zitat-gross blockquote{margin:0;font-size:clamp(1.5rem,1.1rem + 1.7vw,2.5rem);line-height:1.28;font-weight:700;letter-spacing:-.01em}
 .zitat-gross .zeichen{display:block;width:64px;height:54px;margin:0 auto 16px;background:var(--neon);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);color:var(--creme);font-family:Georgia,serif;font-size:3.4rem;line-height:1.25}
+.sterne-gross{color:var(--neon);font-size:1.35rem;letter-spacing:.18em;margin-bottom:18px}
+.zitat-gross .qm{color:var(--neon)}
 .zitat-gross figcaption{margin-top:18px;color:var(--creme-leise);font-size:.95rem}
 .zitat-gross figcaption b{color:var(--creme)}
 .bons{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:50px calc(var(--rand) * -1) 0;padding:6px var(--rand) 24px;scroll-padding:0 var(--rand);align-items:start}
@@ -459,7 +473,7 @@ html.standbild *,html.standbild *::before,html.standbild *::after{animation:none
 .zaehler button:disabled{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M27%202%20H73%20Q78%202%2080.6%206.3%20L98.3%2045.7%20Q100%2050%2098.3%2054.3%20L80.6%2093.7%20Q78%2098%2073%2098%20H27%20Q22%2098%2019.4%2093.7%20L1.7%2054.3%20Q0%2050%201.7%2045.7%20L19.4%206.3%20Q22%202%2027%202%20Z%27%20fill%3D%27%23ede6da%27%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;clip-path:none}
 .zaehler button:active{transform:none;opacity:.85}
 .zitat-gross .zeichen{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M27%202%20H73%20Q78%202%2080.6%206.3%20L98.3%2045.7%20Q100%2050%2098.3%2054.3%20L80.6%2093.7%20Q78%2098%2073%2098%20H27%20Q22%2098%2019.4%2093.7%20L1.7%2054.3%20Q0%2050%201.7%2045.7%20L19.4%206.3%20Q22%202%2027%202%20Z%27%20fill%3D%27%23d0313a%27%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;clip-path:none}
-.schritt .nr{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M45.7%201.7%20Q50%200%2054.3%201.7%20L93.7%2019.4%20Q98%2022%2098%2027%20V73%20Q98%2078%2093.7%2080.6%20L54.3%2098.3%20Q50%20100%2045.7%2098.3%20L6.3%2080.6%20Q2%2078%202%2073%20V27%20Q2%2022%206.3%2019.4%20Z%27%20fill%3D%27%237f1516%27%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;clip-path:none}
+
 
 </style>
 </head>
@@ -612,9 +626,10 @@ html.standbild *,html.standbild *::before,html.standbild *::after{animation:none
  <div class="wrap">
   <h2 class="h2 geteilt" id="ablauf-h">So läuft's bei Sammy's</h2>
   <ol class="schritte" id="schritte">
-   <li class="schritt zeig"><span class="nr">1</span><div><h3><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11v9M19 11v9M8 7h8l1 4H7z"/></svg>Am Tresen bestellen</h3><p>Sando, Slider, Tenders oder gleich ein Menü. Essen vor Ort oder mitnehmen.</p></div></li>
-   <li class="schritt zeig"><span class="nr">2</span><div><h3>Schärfe wählen</h3><p>Du sagst, wie viel Hitze drauf soll.</p><div class="chilis"><span>Mild <svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Hot <svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Xtra Hot <svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div></div></li>
-   <li class="schritt zeig"><span class="nr">3</span><div><h3><span class="pager-icon" style="display:inline-flex"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M2 9v6M22 9v6"/></svg></span>Pager vibriert</h3><p>Du bekommst einen Pager. Wenn er vibriert, holst du dein Chicken am Tresen ab.</p></div></li>
+   <li class="tropfen" id="tropfen" hidden aria-hidden="true"><svg viewBox="0 0 20 28"><path d="M10 0C10 0 0 12.5 0 18.2A10 10 0 0 0 20 18.2C20 12.5 10 0 10 0Z" fill="#7f1516"/></svg></li>
+   <li class="schritt zeig"><span class="nr" data-i="0"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="nrk1"><path d="M45.7 1.7 Q50 0 54.3 1.7 L93.7 19.4 Q98 22 98 27 V73 Q98 78 93.7 80.6 L54.3 98.3 Q50 100 45.7 98.3 L6.3 80.6 Q2 78 2 73 V27 Q2 22 6.3 19.4 Z"/></clipPath></defs><path d="M45.7 1.7 Q50 0 54.3 1.7 L93.7 19.4 Q98 22 98 27 V73 Q98 78 93.7 80.6 L54.3 98.3 Q50 100 45.7 98.3 L6.3 80.6 Q2 78 2 73 V27 Q2 22 6.3 19.4 Z" fill="#fff"/><g clip-path="url(#nrk1)"><g class="sosse-pos" transform="translate(0 -40)"><g class="sosse"><path d="M-6 -150 H106 V0 C100 0 96 2 94 8 C92 18 88 21 85 13 C83 6 78 3 70 3 C62 3 59 7 57 18 C55 32 47 34 45 20 C43 9 37 4 28 4 C20 4 17 8 15 15 C13 23 8 23 7 14 C6 7 2 4 -6 4 Z" fill="#7f1516"/></g></g></g><path d="M45.7 1.7 Q50 0 54.3 1.7 L93.7 19.4 Q98 22 98 27 V73 Q98 78 93.7 80.6 L54.3 98.3 Q50 100 45.7 98.3 L6.3 80.6 Q2 78 2 73 V27 Q2 22 6.3 19.4 Z" fill="none" stroke="#7f1516" stroke-width="5" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg><b>1</b></span><div><h3>Am Tresen bestellen</h3><p>Sando, Slider, Tenders oder gleich ein Menü. Essen vor Ort oder mitnehmen.</p></div></li>
+   <li class="schritt zeig"><span class="nr" data-i="1"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="nrk2"><path d="M45.7 1.7 Q50 0 54.3 1.7 L93.7 19.4 Q98 22 98 27 V73 Q98 78 93.7 80.6 L54.3 98.3 Q50 100 45.7 98.3 L6.3 80.6 Q2 78 2 73 V27 Q2 22 6.3 19.4 Z"/></clipPath></defs><path d="M45.7 1.7 Q50 0 54.3 1.7 L93.7 19.4 Q98 22 98 27 V73 Q98 78 93.7 80.6 L54.3 98.3 Q50 100 45.7 98.3 L6.3 80.6 Q2 78 2 73 V27 Q2 22 6.3 19.4 Z" fill="#fff"/><g clip-path="url(#nrk2)"><g class="sosse-pos" transform="translate(0 -40)"><g class="sosse"><path d="M-6 -150 H106 V0 C100 0 96 2 94 8 C92 18 88 21 85 13 C83 6 78 3 70 3 C62 3 59 7 57 18 C55 32 47 34 45 20 C43 9 37 4 28 4 C20 4 17 8 15 15 C13 23 8 23 7 14 C6 7 2 4 -6 4 Z" fill="#7f1516"/></g></g></g><path d="M45.7 1.7 Q50 0 54.3 1.7 L93.7 19.4 Q98 22 98 27 V73 Q98 78 93.7 80.6 L54.3 98.3 Q50 100 45.7 98.3 L6.3 80.6 Q2 78 2 73 V27 Q2 22 6.3 19.4 Z" fill="none" stroke="#7f1516" stroke-width="5" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg><b>2</b></span><div><h3>Schärfe wählen</h3><p>Du sagst, wie viel Hitze drauf soll.</p><div class="chilis"><span>Mild <svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Hot <svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Xtra Hot <svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="chili" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5c7.5 1 14-4.5 14-12 0-1.6-.9-2.6-2.1-2.6-1.7 0-2.2 1.6-2.7 3.4C12.3 13 9 16.4 4.3 17.6c-1.6.4-1.7 2.7-.3 2.9z" fill="currentColor"/><path d="M15.8 6c.2-2 1.3-3.3 3.4-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div></div></li>
+   <li class="schritt zeig"><span class="nr" data-i="2"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="nrk3"><path d="M45.7 1.7 Q50 0 54.3 1.7 L93.7 19.4 Q98 22 98 27 V73 Q98 78 93.7 80.6 L54.3 98.3 Q50 100 45.7 98.3 L6.3 80.6 Q2 78 2 73 V27 Q2 22 6.3 19.4 Z"/></clipPath></defs><path d="M45.7 1.7 Q50 0 54.3 1.7 L93.7 19.4 Q98 22 98 27 V73 Q98 78 93.7 80.6 L54.3 98.3 Q50 100 45.7 98.3 L6.3 80.6 Q2 78 2 73 V27 Q2 22 6.3 19.4 Z" fill="#fff"/><g clip-path="url(#nrk3)"><g class="sosse-pos" transform="translate(0 -40)"><g class="sosse"><path d="M-6 -150 H106 V0 C100 0 96 2 94 8 C92 18 88 21 85 13 C83 6 78 3 70 3 C62 3 59 7 57 18 C55 32 47 34 45 20 C43 9 37 4 28 4 C20 4 17 8 15 15 C13 23 8 23 7 14 C6 7 2 4 -6 4 Z" fill="#7f1516"/></g></g></g><path d="M45.7 1.7 Q50 0 54.3 1.7 L93.7 19.4 Q98 22 98 27 V73 Q98 78 93.7 80.6 L54.3 98.3 Q50 100 45.7 98.3 L6.3 80.6 Q2 78 2 73 V27 Q2 22 6.3 19.4 Z" fill="none" stroke="#7f1516" stroke-width="5" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg><b>3</b></span><div><h3><span class="pager-icon" style="display:inline-flex"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M2 9v6M22 9v6"/></svg></span>Pager vibriert</h3><p>Du bekommst einen Pager. Wenn er vibriert, holst du dein Chicken am Tresen ab.</p></div></li>
   </ol>
  </div>
 </section>
@@ -624,9 +639,9 @@ html.standbild *,html.standbild *::before,html.standbild *::after{animation:none
  <div class="wrap">
   <h2 class="sr" id="stimmen-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Was Gäste sagen</h2>
   <figure class="zitat-gross zeig" style="margin:0 auto">
-   <span class="zeichen" aria-hidden="true">“</span>
-   <blockquote>Eine absolute weiterempfehlung! Einzigartiger Geschmack, perfekt knuspriges Chicken und eine Würze, die süchtig macht. […] definitiv einen Besuch wert.</blockquote>
-   <figcaption><span style="color:var(--neon)" aria-label="5 von 5 Sternen">★★★★★</span> <b>Gideon Adewole</b> auf Google</figcaption>
+   <div class="sterne-gross" role="img" aria-label="5 von 5 Sternen">★★★★★</div>
+   <blockquote><span class="qm" aria-hidden="true">„</span>Eine absolute weiterempfehlung! Einzigartiger Geschmack, perfekt knuspriges Chicken und eine Würze, die süchtig macht. […] definitiv einen Besuch wert.<span class="qm" aria-hidden="true">“</span></blockquote>
+   <figcaption><b>Gideon Adewole</b> · auf Google</figcaption>
   </figure>
   <div class="bons">
    <figure class="bon zeig"><div class="bon-kopf"><span>Bon · Google</span><span class="st" aria-label="5 von 5 Sternen">★★★★★</span></div><blockquote>„Also mit Abstand der beste Chicken Burger den ich gegessen hatte. […] Obwohl die schon ausverkauft waren hat der Chef für meinen Sohn noch einen Burger gemacht […]“</blockquote><figcaption>R S <span>auf Google</span></figcaption></figure>
@@ -797,7 +812,33 @@ html.standbild *,html.standbild *::before,html.standbild *::after{animation:none
  linie();addEventListener('resize',linie);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(linie);
  /* Ablauf: Linie wächst, Pager brummt nur sichtbar */
  var ab=q('.ablauf'),sch=q('#schritte');
- if(!RUHE){sch.style.setProperty('--fort',0);addEventListener('scroll',function(){var r=sch.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.2)));sch.style.setProperty('--fort',p)},{passive:true});
+ /* Soße (Variante A): Faden zieht sich beim Scrollen lang, reißt ab, Tropfen fällt frei in die nächste Box, Faden schnappt zurück */
+ var nrs=qa('#schritte .nr'),NS='http://www.w3.org/2000/svg',ROT='#7f1516',ebene=null,teile=[],rafS=0,sTop=0;
+ function fuellen(el,voll){if(el.dataset.voll===String(voll))return;el.dataset.voll=voll;var g=q('.sosse',el);g.style.transform='translateY('+(voll?140:0)+'px)';el.classList.toggle('leer',!voll)}
+ function lage(el){var x=0,y=0,w=el.offsetWidth,h=el.offsetHeight;while(el&&el!==sch){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{l:x,t:y,r:x+w,b:y+h,cx:x+w/2,h:h}}
+ function svgEl(tag,at,p){var e=d.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(p)p.appendChild(e);return e}
+ function tween(dauer,ease,fn,fertig){var st=null;function f(t){if(!st)st=t;var p=Math.min(1,(t-st)/dauer);fn(ease(p));if(p<1)requestAnimationFrame(f);else if(fertig)fertig()}requestAnimationFrame(f)}
+ function zurueckFedern(p){var c=1.7;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)}
+ function spritzen(x,y){[-1,1,-.5,.6].forEach(function(r,i){var t=d.createElement('li');t.className='spritzer';t.setAttribute('aria-hidden','true');t.style.left=x+'px';t.style.top=y+'px';if(i>1){t.style.width=t.style.height='4px'}sch.appendChild(t);
+  var a=t.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+(r*16)+'px,'+(-11-i*3)+'px)',opacity:1,offset:.5},{transform:'translate('+(r*24)+'px,3px) scale(.4)',opacity:0}],{duration:500,easing:'cubic-bezier(.2,.7,.3,1)'});a.onfinish=function(){t.remove()}})}
+ function aufbauen(){if(ebene)ebene.remove();ebene=svgEl('svg',{'class':'bahn','aria-hidden':'true'});sch.appendChild(ebene);
+  var w=sch.offsetWidth,h=sch.offsetHeight;ebene.setAttribute('width',w);ebene.setAttribute('height',h);ebene.setAttribute('viewBox','0 0 '+w+' '+h);ebene.style.left='0';ebene.style.top='0';
+  teile=[0,1].map(function(k){var g=svgEl('g',{},ebene),alt=teile[k];return{hals:svgEl('path',{fill:ROT},g),kopf:svgEl('circle',{fill:ROT,r:0},g),trop:svgEl('path',{fill:ROT,d:'M0 -9C0 -9 -6 -1.5 -6 2A6 6 0 0 0 6 2C6 -1.5 0 -9 0 -9Z',opacity:0},g),zustand:alt&&alt.zustand==='fertig'?'fertig':'haengt'}})}
+ function zeichne(t,cx,y0,L,r){if(L<1){t.hals.setAttribute('d','');t.kopf.setAttribute('r',0);return}var yb=y0+L,w0=15,n=Math.max(1.4,3.2-L/40);
+  t.hals.setAttribute('d','M'+(cx-w0/2)+' '+(y0-2)+' C'+(cx-w0/2)+' '+(y0+L*.25)+' '+(cx-n)+' '+(y0+L*.45)+' '+(cx-n)+' '+(yb-r*.5)+' L'+(cx+n)+' '+(yb-r*.5)+' C'+(cx+n)+' '+(y0+L*.45)+' '+(cx+w0/2)+' '+(y0+L*.25)+' '+(cx+w0/2)+' '+(y0-2)+'Z');
+  t.kopf.setAttribute('cx',cx);t.kopf.setAttribute('cy',yb);t.kopf.setAttribute('r',r)}
+ function sosse(){rafS=0;if(!ebene)aufbauen();var lese=d.documentElement.clientHeight*.6-sch.getBoundingClientRect().top;
+  teile.forEach(function(t,k){var a=lage(nrs[k]),b=lage(nrs[k+1]),cx=a.cx,y0=a.b-6,p=(lese-a.b)/150;
+   if(t.zustand==='haengt'){var qq=Math.max(0,Math.min(1,p/.55));zeichne(t,cx,y0,qq*58,qq>0?3+5*qq:0);
+    if(p>=.55){t.zustand='faellt';var Lst=qq*58,yStart=y0+Lst,yZiel=b.t+2;
+     tween(420,zurueckFedern,function(e){zeichne(t,cx,y0,Lst*(1-e)*.9,(1-e)*4)});
+     t.trop.setAttribute('opacity',1);
+     tween(Math.max(260,Math.sqrt(yZiel-yStart)*34),function(x){return x*x},function(e){var y=yStart+(yZiel-yStart)*e;t.trop.setAttribute('transform','translate('+cx+' '+y.toFixed(1)+') scale('+(1-e*.15).toFixed(3)+','+(1+e*.35).toFixed(3)+')')},
+      function(){t.trop.setAttribute('opacity',0);spritzen(cx,yZiel);fuellen(nrs[k+1],true);t.zustand='fertig'})}}
+   else if(t.zustand==='fertig'&&p<.3){t.zustand='haengt';fuellen(nrs[k+1],false)}})}
+ function los(){if(!rafS)rafS=requestAnimationFrame(sosse)}
+ if(RUHE){nrs.forEach(function(n){fuellen(n,true)})}
+ else{nrs.forEach(function(n,i){fuellen(n,i===0)});addEventListener('scroll',los,{passive:true});addEventListener('resize',function(){ebene=null;los()});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){ebene=null;los()});addEventListener('load',function(){ebene=null;los()});los();
   sichtbar(ab,function(){ab.classList.add('laeuft')},function(){ab.classList.remove('laeuft')})}
 
  /* Ladenblende: Buchstaben gehen an */
