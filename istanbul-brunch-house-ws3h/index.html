@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Istanbul Brunch House · Türkisches Frühstück in der Schanze</title>
+<meta name="description" content="Istanbul Brunch House, Schanzenstraße 48, Hamburg-Sternschanze: türkisches Frühstück und Brunch, täglich ab 8 Uhr. 4,9 Sterne bei Google. Tisch telefonisch anfragen.">
+<link rel="canonical" href="https://mateuszkomorek.github.io/vorschau/istanbul-brunch-house-ws3h/">
+<meta property="og:title" content="Istanbul Brunch House · Türkisches Frühstück in der Schanze">
+<meta property="og:description" content="Ein Tisch voller Schälchen – täglich ab 8 Uhr in der Schanzenstraße 48.">
+<meta property="og:url" content="https://mateuszkomorek.github.io/vorschau/istanbul-brunch-house-ws3h/">
+<meta property="og:image" content="https://mateuszkomorek.github.io/vorschau/istanbul-brunch-house-ws3h/img/tisch-quer.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232f3135'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23e6dfc0' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Restaurant","@id":"https://mateuszkomorek.github.io/vorschau/istanbul-brunch-house-ws3h/#restaurant","name":"Istanbul Brunch House","url":"https://mateuszkomorek.github.io/vorschau/istanbul-brunch-house-ws3h/","image":"https://mateuszkomorek.github.io/vorschau/istanbul-brunch-house-ws3h/img/tisch-quer.jpg","telephone":"+494063737640",
+"address":{"@type":"PostalAddress","streetAddress":"Schanzenstraße 48","postalCode":"20357","addressLocality":"Hamburg","addressCountry":"DE"},
+"geo":{"@type":"GeoCoordinates","latitude":53.561225,"longitude":9.965679},
+"servesCuisine":["Türkisch","Frühstück","Brunch"],"acceptsReservations":"True",
+"openingHoursSpecification":[
+{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens":"08:00","closes":"21:00"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"08:00","closes":"22:00"}],
+"sameAs":["https://www.google.com/maps?cid=6921507947206751280"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Ab wann gibt es Frühstück im Istanbul Brunch House?","acceptedAnswer":{"@type":"Answer","text":"Täglich ab 8 Uhr, auch am Wochenende."}},
+{"@type":"Question","name":"Kann man einen Tisch reservieren?","acceptedAnswer":{"@type":"Answer","text":"Ja, am einfachsten telefonisch unter 040 63737640."}},
+{"@type":"Question","name":"Gibt es Frühstück für mehrere Personen?","acceptedAnswer":{"@type":"Answer","text":"Ja, zum Beispiel die Frühstücksplatte für zwei. Gäste schreiben, dass sie mit einem Börek dazu für drei Personen reicht."}}]}
+]}
+</script>
+<style>
+/* Regie: Istanbul Brunch House · Leitidee „Ein Tisch voller Schälchen“ – türkisches Frühstück, das man teilt
+   Stil: warm + clean mit Maß · Register warm und gesellig
+   Regler: Varianz 4 · Motion 2 · Dichte 3 */
+@font-face{font-family:"Cardo";src:url(fonts/display.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Cardo";src:url(fonts/display-bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/text.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/text-medium.woff) format("woff");font-weight:500 600;font-display:swap}
+:root{
+  /* Rohfarben aus dem Laden */
+  --porzellan:#fbfaf6;    /* weiße Schälchen und Teller auf dem Tisch */
+  --leinen:#f1ece0;       /* Serviette, Brot */
+  --graphit:#2f3135;      /* dunkles Schild-Paneel über der Tür, gemessen #37393e */
+  --ziegel:#73383a;       /* Klinker und roter Fußabtreter, gemessen */
+  --schrift-creme:#e6dfc0;/* Leuchtbuchstaben „ISTANBUL“, gemessen #ddd5b1 */
+  --tee:#9a5a1c;          /* Tee im Tulpenglas, nur Kleinigkeiten */
+  /* Rollen */
+  --bg:var(--porzellan); --surface:var(--leinen); --text:#26272a; --text-soft:#5b5753;
+  --border:#ddd5c4; --primary:var(--ziegel); --on-primary:#ffffff; --ring:var(--ziegel);
+  --dunkel:var(--graphit); --on-dunkel:var(--schrift-creme); --on-dunkel-soft:#c9c4b4;
+  --stern:#c98a17; --offen:#3b8550;
+  --f-display:"Cardo",Georgia,serif; --f-text:"Fira Sans",system-ui,sans-serif;
+  --t-display:clamp(2.6rem,4.6vw,4.2rem); --t-h2:clamp(2rem,4vw,3.2rem); --t-h3:1.25rem; --t-body:1.0625rem; --t-small:.875rem; --t-label:.76rem;
+  --section-y:clamp(80px,11vw,136px); --gutter:clamp(20px,4vw,40px); --container:1180px; --lese:62ch;
+  --r-bild:10px; --r-btn:999px;
+  --ease-out:cubic-bezier(.22,1,.36,1); --dur-ui:180ms; --dur-reveal:650ms;
+  --kopf-h:68px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--ziegel) var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-body)/1.65 var(--f-text);overflow-x:clip;caret-color:var(--primary);accent-color:var(--primary)}
+::selection{background:var(--primary);color:var(--on-primary)}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--dunkel);color:var(--on-dunkel);padding:10px 14px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.lese{max-width:var(--lese);margin:0 auto;padding:0 var(--gutter)}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
+.js .rv.da{opacity:1;transform:none}
+.entwurf{position:relative;z-index:55;background:var(--surface);text-align:center;font-size:.75rem;line-height:1.35;padding:7px var(--gutter);color:var(--text-soft)}
+
+/* Buttons: Pille – rund wie Teller und Schälchen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:0 26px;border-radius:var(--r-btn);border:2px solid var(--primary);background:var(--primary);color:var(--on-primary);font:500 .98rem/1 var(--f-text);text-decoration:none;cursor:pointer;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out),border-color var(--dur-ui),transform var(--dur-ui) var(--ease-out)}
+.btn.kontur{background:transparent;color:var(--text);border-color:var(--text)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:var(--graphit);border-color:var(--graphit);color:var(--on-dunkel)}.btn.kontur:hover{background:var(--text);color:var(--bg)}}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Header */
+.kopf{position:fixed;inset:var(--hinweis-h,0px) 0 auto;z-index:50;height:var(--kopf-h);display:flex;align-items:center;transition:background var(--dur-ui) var(--ease-out),height var(--dur-ui) var(--ease-out)}
+.kopf.zu{top:0;--kopf-h:58px;background:rgba(251,250,246,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--border)}
+.kopf .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px}
+.marke{font:400 1.35rem/1 var(--f-display);letter-spacing:.32em;text-transform:uppercase;text-decoration:none;padding-left:.32em}
+.marke small{display:block;font:500 .6rem/1 var(--f-text);letter-spacing:.3em;margin-top:5px;color:var(--text-soft)}
+.nav{display:none;gap:28px;align-items:center}
+.nav a{text-decoration:none;font-size:.95rem}
+@media (hover:hover){.nav a:not(.btn):hover{color:var(--primary)}}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--text);cursor:pointer;border-radius:50%}
+.icon-btn svg{width:24px;height:24px}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px 0}
+@media (min-width:900px){.nav{display:flex}.kopf .burger,.kopf .tel-icon{display:none}}
+@media (max-width:899px){.kopf .wrap{display:grid;grid-template-columns:44px 1fr 44px}.marke{text-align:center}
+  .kopf:not(.zu){color:var(--porzellan)} .kopf:not(.zu) .marke small{color:var(--porzellan)} .kopf:not(.zu) .icon-btn{color:var(--porzellan)}}
+.menu{position:fixed;inset:0;z-index:60;background:var(--graphit);color:var(--on-dunkel);padding:24px var(--gutter);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.98);transform-origin:top left;transition:opacity var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out),visibility 0s var(--dur-ui)}
+.menu.offen{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.menu .icon-btn{color:var(--on-dunkel)}
+.menu nav{display:flex;flex-direction:column;gap:6px;margin-top:40px}
+.menu nav a{font:700 2.1rem/1.3 var(--f-display);text-decoration:none}
+.menu .status{margin-top:auto}
+
+/* 1 · Hero – Aufgabe: Was gibt es, wo, ab wann? Der volle Frühstückstisch von oben */
+.hero{position:relative;display:grid}
+.hero-bild{position:relative;height:max(320px,50svh);overflow:hidden}
+.hero-bild img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,39,42,.55) 0%,rgba(38,39,42,0) 32%)}
+.hero-text{padding:28px var(--gutter) calc(32px + var(--leiste-h));text-align:center}
+.wortmarke{font:400 clamp(1.05rem,2vw,1.25rem)/1 var(--f-display);letter-spacing:.42em;text-transform:uppercase;color:var(--primary);padding-left:.42em}
+.hero h1{font-size:var(--t-display);margin-top:16px}
+.hero .unter{color:var(--text-soft);max-width:40ch;margin:14px auto 0}
+.sterne{display:flex;flex-direction:column;align-items:center;gap:4px;margin:20px auto 22px;font-size:.92rem}
+.sterne .s{display:flex;gap:3px;color:var(--stern)}
+.sterne svg{width:18px;height:18px}
+.hero .knoepfe{display:flex;flex-direction:column;gap:10px}
+.hero .status{display:block;margin-top:16px;font-size:.92rem}
+@media (min-width:900px){
+  .hero{grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100svh - var(--hinweis-h,0px));padding-top:var(--kopf-h)}
+  .hero-bild{order:2;height:calc(100svh - var(--kopf-h) - var(--hinweis-h,0px) - 48px);margin:0 var(--gutter) 48px 0;border-radius:var(--r-bild)}
+  .hero-bild::after{display:none}
+  .hero-text{padding:40px 56px 60px max(var(--gutter),calc((100vw - var(--container))/2 + var(--gutter)))}
+  .hero .knoepfe{flex-direction:row;justify-content:center}
+}
+.status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--text-soft);margin-right:8px;vertical-align:middle}
+.status.offen::before{background:var(--offen)}
+
+/* 2 · Statement – zentriert, wer/was/wo */
+.statement{padding:var(--section-y) 0 calc(var(--section-y)*.6);text-align:center}
+.statement h2{font-size:var(--t-h2);max-width:20ch;margin:0 auto 22px}
+.statement p{max-width:58ch;margin:0 auto 1em;color:var(--text-soft)}
+
+/* 3 · Der Tisch – geteilt 50/50, großes Hochformat links, Text rechts */
+.tisch{padding:calc(var(--section-y)*.4) 0 var(--section-y)}
+.tisch .wrap{display:grid;gap:40px;align-items:center}
+.tisch img{width:100%;aspect-ratio:819/800;object-fit:cover;border-radius:var(--r-bild)}
+.tisch h2{font-size:var(--t-h2);margin-bottom:20px}
+.tisch p{color:var(--text-soft)}
+.tisch ul{list-style:none;padding:0;margin:24px 0 28px;border-top:1px solid var(--border)}
+.tisch li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+.tisch li span:last-child{color:var(--text-soft);font-size:var(--t-small);text-align:right}
+@media (min-width:900px){.tisch .wrap{grid-template-columns:1fr 1fr;gap:80px}}
+
+/* 4 · Das Schild – Detail-Moment: „ISTANBUL“ wie die Leuchtbuchstaben über der Tür, Buchstabe für Buchstabe */
+.schild{background:var(--graphit);color:var(--on-dunkel);padding:var(--section-y) 0;overflow:hidden}
+.schild .wrap{display:grid;gap:44px;align-items:center}
+.leucht{font:400 clamp(2.9rem,9vw,6.6rem)/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;margin:0}
+.leucht span{display:inline-block}
+.js .leucht span{opacity:.12;transition:opacity 700ms var(--ease-out)}
+.js .leucht.da span{opacity:1}
+.leucht.da span:nth-child(2){transition-delay:90ms}.leucht.da span:nth-child(3){transition-delay:180ms}.leucht.da span:nth-child(4){transition-delay:270ms}.leucht.da span:nth-child(5){transition-delay:360ms}.leucht.da span:nth-child(6){transition-delay:450ms}.leucht.da span:nth-child(7){transition-delay:540ms}.leucht.da span:nth-child(8){transition-delay:630ms}
+.schild p{color:var(--on-dunkel-soft);max-width:44ch}
+.schild h2{font:500 var(--t-label)/1 var(--f-text);letter-spacing:.24em;text-transform:uppercase;color:var(--on-dunkel);margin:28px 0 14px}
+.schild figure{margin:0;width:100%;max-width:440px;justify-self:center}
+.schild figure img{width:100%;height:auto;border-radius:var(--r-bild)}
+.schild .btn{border-color:var(--on-dunkel);background:transparent;color:var(--on-dunkel)}
+@media (hover:hover){.schild .btn:hover{background:var(--on-dunkel);color:var(--graphit)}}
+@media (min-width:900px){.schild .wrap{grid-template-columns:7fr 5fr;gap:72px}}
+
+/* 5 · Für die Runde – zentriertes Statement auf Ziegel */
+.runde{background:var(--ziegel);color:var(--on-primary);padding:var(--section-y) 0;text-align:center}
+.runde h2{font-size:var(--t-h2);max-width:18ch;margin:0 auto 24px}
+.runde blockquote{margin:0 auto 32px;max-width:46ch;font-size:1.1rem}
+.runde cite{display:block;margin-top:10px;font-style:normal;font-size:var(--t-small);opacity:.85}
+.runde .btn{background:var(--porzellan);border-color:var(--porzellan);color:var(--ziegel)}
+@media (hover:hover){.runde .btn:hover{background:var(--graphit);border-color:var(--graphit);color:var(--on-dunkel)}}
+
+/* 6 · Stimmen – ein großes Zitat, zwei kleine nebeneinander */
+.stimmen{padding:var(--section-y) 0}
+.stimmen .gross{font:400 clamp(2rem,4.6vw,3.6rem)/1.15 var(--f-display);text-align:center;max-width:20ch;margin:0 auto}
+.stimmen .quelle{display:block;text-align:center;margin-top:18px;font-size:var(--t-small);color:var(--text-soft);font-style:normal}
+.klein{display:grid;gap:22px;margin-top:56px}
+.klein blockquote{margin:0;padding:26px 28px;background:var(--surface);border-radius:var(--r-bild)}
+.klein p{margin:0 0 8px}
+.klein cite{font-style:normal;font-size:var(--t-small);color:var(--text-soft)}
+@media (min-width:760px){.klein{grid-template-columns:1fr 1fr;gap:28px}}
+.stimmen .gesamt{text-align:center;margin-top:40px;color:var(--text-soft)}
+
+/* 7 · Fragen – schmale Lesespalte */
+.fragen{padding:0 0 var(--section-y)}
+.fragen h2{font-size:var(--t-h2);margin-bottom:28px}
+details{border-top:1px solid var(--border)}
+details:last-of-type{border-bottom:1px solid var(--border)}
+summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:500;padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--primary);transition:transform var(--dur-ui) var(--ease-out)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--text-soft);padding-bottom:12px}
+
+/* 8 · Besuch – hell, Adresse groß, Zeiten einmal */
+.besuch{background:var(--surface);padding:var(--section-y) 0}
+.besuch .wrap{display:grid;gap:48px}
+.besuch .adresse{font-size:clamp(2.3rem,5vw,3.8rem)}
+.besuch .adresse small{display:block;font:400 1.02rem/1.5 var(--f-text);color:var(--text-soft);margin-top:12px}
+.zeiten{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:28px 0}
+.zeiten td{padding:9px 0;border-bottom:1px solid var(--border)}
+.zeiten td:last-child{text-align:right}
+.zeiten tr.heute td{color:var(--primary);font-weight:600}
+.besuch .knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.karte{position:relative;min-height:320px;overflow:hidden;background:var(--graphit);color:var(--on-dunkel);border-radius:var(--r-bild);display:grid;place-items:center;text-align:center;padding:24px}
+.karte iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.karte p{color:var(--on-dunkel-soft);font-size:var(--t-small);max-width:34ch;margin:12px auto 18px}
+@media (min-width:900px){.besuch .wrap{grid-template-columns:1fr 1fr;gap:72px;align-items:start}}
+
+/* 9 · Abschied */
+.abschied{padding:calc(var(--section-y)*.8) 0;text-align:center}
+.abschied p.gross{font:700 clamp(2.2rem,5vw,3.8rem)/1.1 var(--f-display);margin:0 auto 10px}
+.abschied p.leise{color:var(--text-soft);margin-bottom:26px}
+footer{border-top:1px solid var(--border);padding:32px 0 calc(32px + var(--leiste-h));font-size:var(--t-small);color:var(--text-soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+.aktion{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:1fr 1fr}
+.aktion a{min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:500 1rem/1 var(--f-text)}
+.aktion a:first-child{background:var(--ziegel);color:var(--on-primary)}
+.aktion a:last-child{background:var(--graphit);color:var(--on-dunkel)}
+.aktion svg{width:18px;height:18px}
+:root{--leiste-h:56px}
+@media (min-width:900px){.aktion{display:none}:root{--leiste-h:0px}}
+.unterseite{padding:calc(var(--kopf-h) + 48px) 0 80px;min-height:80vh}
+.unterseite h2{font-size:var(--t-h2);margin:24px 0}
+.unterseite h3{font-size:var(--t-h3);margin:28px 0 8px}
+.zurueck{display:inline-flex;min-height:44px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="entwurf">Unverbindlicher Entwurf von Mateusz Komorek für Istanbul Brunch House – keine offizielle Website.</div>
+<header class="kopf">
+  <div class="wrap">
+    <button class="icon-btn burger" type="button" data-menu-auf aria-controls="menu" aria-expanded="false" aria-label="Menü öffnen"><span aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <a class="marke" href="#top">Istanbul<small>Brunch House</small></a>
+    <nav class="nav" aria-label="Hauptmenü">
+      <a href="#tisch">Frühstück</a><a href="#runde">Für die Runde</a><a href="#stimmen">Stimmen</a><a href="#besuch">Besuch</a>
+      <a class="btn" href="tel:+494063737640">Tisch anfragen</a>
+    </nav>
+    <a class="icon-btn tel-icon" href="tel:+494063737640" aria-label="Istanbul Brunch House anrufen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menü">
+  <button class="icon-btn" type="button" data-menu-zu aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav aria-label="Mobiles Menü"><a href="#tisch">Frühstück</a><a href="#runde">Für die Runde</a><a href="#stimmen">Stimmen</a><a href="#fragen">Fragen</a><a href="#besuch">Besuch</a></nav>
+  <p class="status" data-status>Täglich ab 8 Uhr · Fr–Sa bis 22 Uhr</p>
+</div>
+
+<main id="start">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-bild">
+      <picture>
+        <source media="(min-width:900px)" srcset="img/tisch-quer.jpg">
+        <img src="img/tisch-hoch.jpg" alt="Gedeckter Frühstückstisch von oben: viele kleine Schälchen, eine Pfanne, Teekanne, Tee im Tulpenglas und Tulpen in der Vase" width="819" height="800" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero-text" id="inhalt">
+      <p class="wortmarke">Istanbul</p>
+      <h1 id="h1">Türkisches Frühstück in der Schanze</h1>
+      <p class="unter">Istanbul Brunch House, Schanzenstraße 48 – täglich ab 8 Uhr. Viele kleine Schälchen, frisches Brot und Tee im Tulpenglas.</p>
+      <div class="sterne">
+        <span class="s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></span>
+        <a href="https://www.google.com/maps?cid=6921507947206751280" target="_blank" rel="noopener">4,9 von 5 · 695 Google-Bewertungen (Stand Dezember 2026)</a>
+      </div>
+      <div class="knoepfe">
+        <a class="btn" href="tel:+494063737640"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Tisch anfragen</a>
+        <a class="btn kontur" href="https://www.google.com/maps/dir/?api=1&amp;destination=Istanbul+Brunch+House+Schanzenstra%C3%9Fe+48+20357+Hamburg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Route planen</a>
+      </div>
+      <span class="status" data-status>Täglich ab 8 Uhr · Fr–Sa bis 22 Uhr</span>
+    </div>
+  </section>
+
+  <section class="statement" aria-labelledby="st-h">
+    <div class="wrap rv">
+      <h2 id="st-h">Ein Tisch voller Schälchen – und alle greifen zu.</h2>
+      <p>Das Istanbul Brunch House ist ein türkisches Frühstücks- und Brunch-Restaurant in der Schanzenstraße, mitten in der Sternschanze. Täglich ab 8 Uhr kommt hier auf den Tisch, was zu einem türkischen Frühstück gehört: viele kleine Schälchen zum Teilen, warmes Brot, eine Pfanne aus der Küche und Tee.</p>
+    </div>
+  </section>
+
+  <section class="tisch" id="tisch" aria-labelledby="tisch-h">
+    <div class="wrap">
+      <figure class="rv" style="margin:0"><img src="img/tisch-hoch.jpg" alt="Frühstückstisch mit Pfanne, Fladenbrot, Oliven, Käse, Gemüse und vielen Schälchen" width="819" height="800" loading="lazy"></figure>
+      <div class="rv">
+        <h2 id="tisch-h">Was auf den Tisch kommt</h2>
+        <p>Türkisches Frühstück isst man nicht allein vom eigenen Teller. Alles steht in der Mitte, jeder nimmt sich, und die Kanne Tee wird immer wieder nachgeschenkt.</p>
+        <ul>
+          <li><span>Frühstücksplatte für zwei</span><span>zum Teilen</span></li>
+          <li><span>Kartoffel-Börek</span><span>aus der Küche</span></li>
+          <li><span>Tee im Tulpenglas</span><span>gehört dazu</span></li>
+        </ul>
+        <p style="font-size:var(--t-small)">Die vollständige Karte mit Preisen finden Sie vor Ort. <!-- TODO: Karte und Preise vom Restaurant einholen (speisekarte.de nicht abrufbar) --></p>
+        <a class="btn" href="tel:+494063737640">Tisch anfragen: 040 63737640</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="schild" aria-labelledby="schild-h">
+    <div class="wrap">
+      <div>
+        <p class="leucht rv" aria-label="Istanbul"><span>I</span><span>S</span><span>T</span><span>A</span><span>N</span><span>B</span><span>U</span><span>L</span></p>
+        <h2 id="schild-h" class="rv">Schanzenstraße 48</h2>
+        <p class="rv">Den Namen sieht man schon von Weitem: große Buchstaben über der Tür, darunter die Klinkerfassade und Bänke vor dem Eingang. Wer hier reingeht, hat ein Stück Istanbul mitten in der Schanze.</p>
+        <a class="btn rv" href="https://www.google.com/maps/dir/?api=1&amp;destination=Istanbul+Brunch+House+Schanzenstra%C3%9Fe+48+20357+Hamburg" target="_blank" rel="noopener">Route planen</a>
+      </div>
+      <figure class="rv"><img src="img/fassade.jpg" alt="Eingang des Istanbul Brunch House: Leuchtschrift „ISTANBUL“ über der Tür, Klinkerfassade, roter Fußabtreter" width="701" height="935" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="runde" id="runde" aria-labelledby="runde-h">
+    <div class="wrap rv">
+      <h2 id="runde-h">Zu zweit, zu dritt oder mit der ganzen Runde.</h2>
+      <blockquote><p style="margin:0">„We got the breakfast platter for 2 and a potato borek, more than enough for 3 people. Service was good and the food was fresh!“</p><cite>Google-Bewertung, 5 Sterne</cite></blockquote>
+      <a class="btn" href="tel:+494063737640">Tisch für die Runde anfragen</a>
+    </div>
+  </section>
+
+  <section class="stimmen" id="stimmen" aria-labelledby="stimmen-h">
+    <div class="wrap">
+      <h2 id="stimmen-h" class="gross rv">„Absolutely fabulous Turkish breakfast.“</h2>
+      <cite class="quelle rv">Google-Bewertung, 5 Sterne</cite>
+      <div class="klein">
+        <blockquote class="rv"><p>„Beautiful place. […] So happy that we have a nice turkish breakfast place nearby.“</p><cite>Google-Bewertung, 5 Sterne</cite></blockquote>
+        <blockquote class="rv"><p>„Just exquisite! We found this wonderful place by accident and the food tastes so good.“</p><cite>Google-Bewertung, 5 Sterne</cite></blockquote>
+      </div>
+      <p class="gesamt rv">4,9 von 5 bei 695 <a href="https://www.google.com/maps?cid=6921507947206751280" target="_blank" rel="noopener">Google-Bewertungen</a> (Stand Dezember 2026)</p>
+    </div>
+  </section>
+
+  <section class="fragen" id="fragen" aria-labelledby="fragen-h">
+    <div class="lese">
+      <h2 id="fragen-h">Vor dem Brunch</h2>
+      <details><summary>Ab wann gibt es Frühstück?</summary><p>Täglich ab 8 Uhr, auch samstags und sonntags.</p></details>
+      <details><summary>Kann man reservieren?</summary><p>Ja, am einfachsten telefonisch unter 040 63737640. Gerade am Wochenende lohnt sich ein Anruf am Vortag.</p></details>
+      <details><summary>Gibt es Frühstück für mehrere Personen?</summary><p>Ja, zum Beispiel die Frühstücksplatte für zwei. Gäste schreiben, dass sie mit einem Börek dazu für drei Personen reicht.</p></details>
+      <details><summary>Wie lange ist geöffnet?</summary><p>Sonntag bis Donnerstag bis 21 Uhr, freitags und samstags bis 22 Uhr.</p></details>
+    </div>
+  </section>
+
+  <section class="besuch" id="besuch" aria-labelledby="besuch-h">
+    <div class="wrap">
+      <div>
+        <h2 id="besuch-h" class="adresse">Schanzenstraße 48<small>20357 Hamburg-Sternschanze · wenige Gehminuten von S- und U-Bahn Sternschanze</small></h2>
+        <table class="zeiten" aria-label="Öffnungszeiten">
+          <tr data-tag="1"><td>Montag</td><td>8:00–21:00</td></tr>
+          <tr data-tag="2"><td>Dienstag</td><td>8:00–21:00</td></tr>
+          <tr data-tag="3"><td>Mittwoch</td><td>8:00–21:00</td></tr>
+          <tr data-tag="4"><td>Donnerstag</td><td>8:00–21:00</td></tr>
+          <tr data-tag="5"><td>Freitag</td><td>8:00–22:00</td></tr>
+          <tr data-tag="6"><td>Samstag</td><td>8:00–22:00</td></tr>
+          <tr data-tag="0"><td>Sonntag</td><td>8:00–21:00</td></tr>
+        </table>
+        <p class="status" data-status data-zeiten='[[8,21],[8,21],[8,21],[8,21],[8,21],[8,22],[8,22]]'>Täglich ab 8 Uhr · Fr–Sa bis 22 Uhr</p>
+        <div class="knoepfe">
+          <a class="btn" href="tel:+494063737640">040 63737640</a>
+          <a class="btn kontur" href="https://www.google.com/maps/dir/?api=1&amp;destination=Istanbul+Brunch+House+Schanzenstra%C3%9Fe+48+20357+Hamburg" target="_blank" rel="noopener">Route planen</a>
+        </div>
+      </div>
+      <div class="karte">
+        <div>
+          <strong>Karte</strong>
+          <p>Die Karte wird erst nach Ihrem Klick von Google Maps geladen.</p>
+          <button class="btn" type="button" data-karte="https://www.google.com/maps?q=Istanbul+Brunch+House,+Schanzenstra%C3%9Fe+48,+20357+Hamburg&amp;output=embed">Karte laden</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschied" aria-label="Abschied">
+    <div class="wrap rv">
+      <p class="gross">Afiyet olsun!</p>
+      <p class="leise">Guten Appetit – bis bald in der Schanzenstraße.</p>
+      <a class="btn" href="tel:+494063737640">Tisch anfragen</a>
+    </div>
+  </section>
+</main>
+
+<section class="unterseite" data-seite="impressum" id="impressum" hidden aria-labelledby="imp-h">
+  <div class="lese">
+    <a class="zurueck" href="#top">← Zurück zur Startseite</a>
+    <h2 id="imp-h">Impressum</h2>
+    <p><strong>Hinweis:</strong> Diese Seite ist ein unverbindlicher Entwurf von Mateusz Komorek für Istanbul Brunch House – keine offizielle Website. Sie wurde nicht vom Betrieb beauftragt oder veröffentlicht.</p>
+    <h3>Verantwortlich für diesen Entwurf</h3>
+    <p>Mateusz Komorek<br>Kaltenbergen 4<br>22117 Hamburg<br>E-Mail: <a href="mailto:mateuszkomorek@yahoo.com">mateuszkomorek@yahoo.com</a><br>Web: <a href="https://mateuszkomorek.de">mateuszkomorek.de</a></p>
+    <h3>Angaben zum Betrieb</h3>
+    <p>Istanbul Brunch House<br>Schanzenstraße 48, 20357 Hamburg<br>Telefon: <a href="tel:+494063737640">040 63737640</a><br>Die Angaben stammen aus dem öffentlichen Google-Profil (Stand Dezember 2026).</p>
+  </div>
+</section>
+<section class="unterseite" data-seite="datenschutz" id="datenschutz" hidden aria-labelledby="ds-h">
+  <div class="lese">
+    <a class="zurueck" href="#top">← Zurück zur Startseite</a>
+    <h2 id="ds-h">Datenschutz</h2>
+    <p>Dieser Entwurf setzt keine Cookies, nutzt keine Statistik und lädt Schriften und Bilder vom selben Server. Es gibt kein Formular, es werden keine Daten verschickt.</p>
+    <p>Erst wenn Sie auf „Karte laden“ tippen, wird Google Maps eingebunden. Dabei überträgt Ihr Browser Daten (z. B. Ihre IP-Adresse) an Google. Ohne diesen Klick findet keine Verbindung zu Google statt.</p>
+    <p>Verantwortlich für diesen Entwurf: Mateusz Komorek, Kaltenbergen 4, 22117 Hamburg, <a href="mailto:mateuszkomorek@yahoo.com">mateuszkomorek@yahoo.com</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-jahr>2026</span> Istanbul Brunch House · Schanzenstraße 48 · 20357 Hamburg</span>
+    <nav aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
+    <span style="flex-basis:100%">Unverbindlicher Entwurf von Mateusz Komorek – keine offizielle Website von Istanbul Brunch House.</span>
+  </div>
+</footer>
+<div class="aktion">
+  <a href="tel:+494063737640"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Tisch anfragen</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Istanbul+Brunch+House+Schanzenstra%C3%9Fe+48+20357+Hamburg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Route</a>
+</div>
+<script>
+/* Basis: Header, Menü, Unterseiten, Live-Status, Einblenden, Karte – Verhalten ohne Aussehen */
+(function(){
+  var d=document, h=d.documentElement, q=location.search;
+  var statisch = /standbild|statisch/.test(q) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  h.classList.add('js'); if(statisch) h.classList.add('statisch');
+  /* Hinweiszeile oben: Header sitzt darunter, bis gescrollt wird */
+  var hw=d.querySelector('.entwurf'); function hwm(){ if(hw) h.style.setProperty('--hinweis-h',hw.offsetHeight+'px'); } hwm(); addEventListener('resize',hwm);
+  /* Header kompakter beim Scrollen */
+  var kopf=d.querySelector('.kopf');
+  function sc(){ if(kopf) kopf.classList.toggle('zu', scrollY>(hw?hw.offsetHeight:0)+20); }
+  addEventListener('scroll',sc,{passive:true}); sc();
+  /* Vollbild-Menü */
+  var menu=d.getElementById('menu'), auf=d.querySelector('[data-menu-auf]'), zu=d.querySelector('[data-menu-zu]');
+  function menuZu(){ if(!menu) return; menu.classList.remove('offen'); menu.setAttribute('aria-hidden','true'); auf&&auf.setAttribute('aria-expanded','false'); d.body.style.overflow=''; }
+  function menuAuf(){ menu.classList.add('offen'); menu.setAttribute('aria-hidden','false'); auf.setAttribute('aria-expanded','true'); d.body.style.overflow='hidden'; var a=menu.querySelector('a,button'); a&&a.focus(); }
+  auf&&auf.addEventListener('click',menuAuf); zu&&zu.addEventListener('click',menuZu);
+  menu&&menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',menuZu)});
+  d.addEventListener('keydown',function(e){ if(e.key==='Escape') menuZu(); });
+  /* Unterseiten per Hash */
+  function route(){
+    var id=location.hash.slice(1), seite=id && d.querySelector('[data-seite="'+id+'"]');
+    d.querySelectorAll('[data-seite]').forEach(function(s){s.hidden=true});
+    var main=d.getElementById('start');
+    if(seite){ main.hidden=true; seite.hidden=false; scrollTo(0,0); }
+    else { main.hidden=false; if(id){ var z=d.getElementById(id); z&&z.scrollIntoView(); } }
+  }
+  addEventListener('hashchange',route); route();
+  /* Live-Status in Hamburger Zeit; data-zeiten = JSON [So..Sa] mit [von,bis] in Stunden (bis > 24 = nach Mitternacht) */
+  var el=d.querySelector('[data-zeiten]');
+  if(el){
+    var z=JSON.parse(el.getAttribute('data-zeiten'));
+    var t=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var wt={So:0,Mo:1,Di:2,Mi:3,Do:4,Fr:5,Sa:6}, tag=0, std=0;
+    t.forEach(function(p){ if(p.type==='weekday') tag=wt[p.value.replace('.','')]; if(p.type==='hour') std+= (+p.value%24); if(p.type==='minute') std+= p.value/60; });
+    function f(x){ x=x%24; var hh=Math.floor(x), mm=Math.round((x-hh)*60); return hh+(mm?':'+(mm<10?'0':'')+mm:'')+' Uhr'; }
+    var gestern=z[(tag+6)%7], heute=z[tag], txt, offen=false;
+    if(gestern && gestern[1]>24 && std < gestern[1]-24){ offen=true; txt='Jetzt geöffnet · bis '+f(gestern[1]); }
+    else if(heute && std>=heute[0] && std<heute[1]){ offen=true; txt='Jetzt geöffnet · heute bis '+f(heute[1]); }
+    else if(heute && std<heute[0]){ txt='Geschlossen · öffnet heute um '+f(heute[0]); }
+    else { for(var i=1;i<8;i++){ var n=z[(tag+i)%7]; if(n){ txt='Geschlossen · öffnet '+(i===1?'morgen':['So','Mo','Di','Mi','Do','Fr','Sa'][(tag+i)%7]+'.')+' um '+f(n[0]); break; } } }
+    d.querySelectorAll('[data-status]').forEach(function(s){ s.textContent=txt; s.classList.toggle('offen',offen); });
+    d.querySelectorAll('[data-tag]').forEach(function(r){ if(+r.getAttribute('data-tag')===tag) r.classList.add('heute'); });
+    h.style.setProperty('--jetzt', std);
+    d.dispatchEvent(new CustomEvent('zeit',{detail:{tag:tag,std:std,offen:offen}}));
+  }
+  /* Einblenden */
+  var rv=d.querySelectorAll('.rv');
+  if(statisch || !('IntersectionObserver' in window)){ rv.forEach(function(e){e.classList.add('da')}); }
+  else { var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('da'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px'}); rv.forEach(function(e){io.observe(e)}); }
+  /* Karte erst nach Klick laden (Datenschutz) */
+  d.querySelectorAll('[data-karte]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=d.createElement('iframe'); f.src=b.getAttribute('data-karte'); f.title='Karte'; f.loading='lazy'; f.referrerPolicy='no-referrer-when-downgrade';
+      var box=b.closest('.karte'); box.innerHTML=''; box.appendChild(f);
+    });
+  });
+  /* Jahr im Footer */
+  d.querySelectorAll('[data-jahr]').forEach(function(e){e.textContent=new Date().getFullYear()});
+})();
+</script>
+</body>
+</html>

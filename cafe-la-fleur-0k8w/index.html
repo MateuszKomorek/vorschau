@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Café La Fleur · Frühstück &amp; Patisserie am Grindel</title>
+<meta name="description" content="Café La Fleur, Grindelallee 132 in Hamburg: Frühstück, Patisserie und Desserts auf zwei Etagen. Täglich 9–19 Uhr. Türkisches Frühstück, Eggs Benedict, Pasta.">
+<link rel="canonical" href="https://mateuszkomorek.github.io/vorschau/cafe-la-fleur-0k8w/">
+<meta property="og:title" content="Café La Fleur · Frühstück &amp; Patisserie am Grindel">
+<meta property="og:description" content="Täglich 9–19 Uhr an der Grindelallee 132: Frühstück, Pasta und Desserts auf zwei Etagen.">
+<meta property="og:url" content="https://mateuszkomorek.github.io/vorschau/cafe-la-fleur-0k8w/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/fassade.webp">
+<meta name="theme-color" content="#f7f4f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%239c4f64'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='16' fill='%23fff' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<!--
+  Vorschau Café La Fleur · Stil: clean + ästhetisch (links auf der Skala)
+  Regler: Varianz 3 · Motion 2 · Dichte 3
+  Leitidee: „Zwei Etagen, eine Blume“ – der Name (la fleur = die Blume), das Pfingstrosen-Bild an der Treppe, der rosa Teller
+  Kernsymbole: Leuchtschild in Sand mit schwarzen Versalien (Fassade) · Pfingstrosen-Bild + Pflanzenwand an der Marmortreppe · rosa Teller und Dessert
+  Signature (leise): Hero-Überblendung von der Fassade zur Treppe
+-->
+<style>
+@font-face{font-family:"Lora";src:url(fonts/lora.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{
+  --marmor:#f7f4f0;      /* Marmortische und Treppe */
+  --schild:#ebe0d0;      /* Sandfarbenes Leuchtschild (heller) */
+  --schild-tief:#d9c4a8; /* Schild im Original */
+  --schrift:#1f1b19;     /* Schwarze Versalien auf dem Schild */
+  --schrift-soft:#5c544e;
+  --rose:#9c4f64;        /* Pfingstrosen und rosa Dessert, abgedunkelt */
+  --rose-hell:#f1dde0;
+  --bg:var(--marmor); --surface:var(--schild); --text:var(--schrift); --text-soft:var(--schrift-soft);
+  --primary:var(--schrift); --on-primary:var(--marmor); --accent:var(--rose); --border:rgba(31,27,25,.14); --ring:var(--rose);
+  --section-y:clamp(80px,11vw,136px); --gutter:clamp(20px,4vw,40px); --container:1160px; --lese:620px;
+  --r-bild:2px; --r-btn:999px; --header-h:64px;
+  --ease-out:cubic-bezier(.22,1,.36,1); --dur-ui:180ms; --dur-reveal:650ms; --dur-hero:1.6s;
+  --fs-display:clamp(2.3rem,5.6vw,4.2rem); --fs-h2:clamp(1.8rem,3.8vw,2.8rem); --fs-body:1.0625rem; --fs-small:.9rem; --fs-label:.74rem;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--schild-tief) var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 var(--fs-body)/1.7 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:72px}
+@media(min-width:900px){body{padding-bottom:0}}
+::selection{background:var(--rose);color:var(--marmor)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;font-weight:500;line-height:1.14;text-wrap:balance;letter-spacing:-.01em}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--schrift);color:var(--marmor);padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.label{font:600 var(--fs-label)/1.3 "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.hinweis{background:var(--schrift);color:var(--marmor);font-size:.8rem;text-align:center;padding:7px var(--gutter);line-height:1.4}
+
+/* Buttons: Pille, wie die runden Teller und die Blumenschaukel */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:var(--r-btn);border:1.5px solid transparent;font:600 .95rem/1 "DM Sans",sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out),border-color var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-voll{background:var(--primary);color:var(--on-primary)}
+.btn-linie{border-color:currentColor;background:transparent}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn-voll:hover{background:var(--rose)}.btn-linie:hover{border-color:var(--rose);color:var(--rose)}}
+
+/* Header */
+header.kopf{position:sticky;top:0;z-index:40;height:var(--header-h);color:var(--marmor);transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out)}
+header.kopf.fest{background:rgba(247,244,240,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--schrift);border-bottom:1px solid var(--border)}
+.kopf .wrap{height:100%;display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
+.marke{font:600 1.02rem/1 "DM Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;text-align:center;white-space:nowrap}
+.icon-btn{width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer}
+.icon-btn svg{width:22px;height:22px}
+.burger span{display:block;width:22px;height:1.5px;background:currentColor;margin:5px 0}
+.nav-desk{display:none}
+@media(min-width:960px){
+  .kopf .wrap{grid-template-columns:auto 1fr auto;gap:32px}
+  .burger{display:none}
+  .nav-desk{display:flex;gap:30px;justify-content:center}
+  .nav-desk a{text-decoration:none;font-size:.92rem;font-weight:500;opacity:.8;transition:opacity var(--dur-ui) var(--ease-out)}
+  .nav-desk a.aktiv,.nav-desk a:hover{opacity:1}
+}
+.menue{position:fixed;inset:0;z-index:60;background:var(--marmor);color:var(--schrift);display:flex;flex-direction:column;padding:20px var(--gutter);opacity:0;visibility:hidden;transform:scale(.97);transform-origin:24px 24px;transition:opacity var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out),visibility 0s linear var(--dur-ui)}
+.menue.offen{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.menue nav{display:flex;flex-direction:column;gap:4px;margin-top:40px}
+.menue nav a{font:500 2rem/1.35 "Lora",serif;text-decoration:none;padding:6px 0}
+.menue .unten{margin-top:auto;display:grid;gap:10px}
+
+/* 1 · Hero – Überblendung Fassade → Treppe (Signature, leise) */
+.hero{position:relative;height:calc(100svh - 30px);min-height:560px;max-height:940px;margin-top:calc(var(--header-h) * -1);display:grid;align-items:end;color:var(--marmor);overflow:hidden}
+.hero-bilder,.hero-bilder img{position:absolute;inset:0;width:100%;height:100%}
+.hero-bilder img{object-fit:cover;transition:opacity var(--dur-hero) var(--ease-out),filter var(--dur-hero) var(--ease-out)}
+.hero-bilder .b1{object-position:50% 50%}
+.hero-bilder .b2{object-position:40% 40%;opacity:0}
+.hero.zwei .b2{opacity:1}
+.hero.zwei .b1{opacity:0;filter:blur(2px)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,27,25,.38) 0%,rgba(31,27,25,0) 26%,rgba(31,27,25,.1) 50%,rgba(31,27,25,.72) 100%)}
+.hero-text{position:relative;z-index:2;text-align:center;padding:0 var(--gutter) clamp(36px,7vh,72px);max-width:760px;margin:0 auto}
+.hero h1{font-size:var(--fs-display);margin:14px 0 0}
+.sterne{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 24px;font-size:.95rem}
+.sterne .s{letter-spacing:3px;color:var(--schild)}
+.hero .knoepfe{display:grid;gap:10px}
+.hero .btn-voll{background:var(--marmor);color:var(--schrift)}
+.hero .btn-linie{color:var(--marmor)}
+@media(hover:hover){.hero .btn-voll:hover{background:var(--schild)}.hero .btn-linie:hover{color:var(--schild);border-color:var(--schild)}}
+@media(min-width:700px){.hero .knoepfe{grid-template-columns:auto auto;justify-content:center}}
+@media(max-width:899px){.hero-text{padding-bottom:88px}.hero-bilder .b1{opacity:0}.hero-bilder .b2{opacity:1;object-position:30% 30%}.hero.zwei .b1{opacity:0}}
+@media(min-width:900px){
+  .hero{height:auto;min-height:0;max-height:none;margin-top:0;color:var(--schrift);grid-template-columns:.75fr 1.25fr;gap:64px;align-items:center;padding:40px calc((100vw - var(--container))/2 + var(--gutter)) 88px}
+  .hero::after{display:none}
+  .hero-bilder{position:relative;grid-column:2;grid-row:1;aspect-ratio:935/701;border-radius:var(--r-bild);overflow:hidden}
+  .hero-text{grid-column:1;grid-row:1;text-align:center;padding:0;margin:0}
+  .hero .label{color:var(--rose)}
+  .hero h1{font-size:clamp(2.3rem,4.2vw,3.6rem)}
+  .sterne .s{color:var(--rose)}
+  .hero .knoepfe{justify-content:center}
+  .hero .btn-voll{background:var(--schrift);color:var(--marmor)}
+  .hero .btn-linie{color:var(--schrift)}
+  header.kopf{color:var(--schrift)}
+}
+@media(min-width:900px) and (hover:hover){.hero .btn-voll:hover{background:var(--rose)}.hero .btn-linie:hover{color:var(--rose);border-color:var(--rose)}}
+
+/* 2 · Zentriertes Statement mit Live-Status */
+.statement{padding:var(--section-y) 0;text-align:center}
+.statement p.gross{font:400 clamp(1.6rem,3.6vw,2.5rem)/1.3 "Lora",serif;max-width:26ch;margin:0 auto}
+.statement p.gross em{font-style:normal;color:var(--rose)}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:.95rem;color:var(--text-soft)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--schild-tief)}
+.status.offen i{background:var(--rose)}
+
+/* 3 · Karte – zwei Kapitel, wie eine gedruckte Karte, mit Foto */
+.karte{background:var(--surface);padding:var(--section-y) 0}
+.karte .wrap{display:grid;gap:48px}
+.karte h2{font-size:var(--fs-h2)}
+.karte .einl{color:var(--text-soft);max-width:46ch;margin-top:14px}
+.kapitel{display:grid;gap:40px}
+.kapitel h3{font:600 var(--fs-label)/1.3 "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--schrift);margin-bottom:6px}
+.kapitel ul{list-style:none}
+.kapitel li{padding:14px 0}
+.kapitel b{font:500 1.25rem/1.3 "Lora",serif;display:block}
+.kapitel span{color:var(--text-soft);font-size:.97rem}
+.tag{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid var(--rose);border-radius:var(--r-btn);color:var(--rose);font:600 .68rem/1.5 "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;vertical-align:3px}
+.karte figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-bild)}
+.karte .fuss{font-size:var(--fs-small);color:var(--text-soft);margin-top:26px}
+@media(min-width:900px){.karte .wrap{grid-template-columns:1fr 1.25fr;gap:80px;align-items:start}.kapitel{grid-template-columns:1fr 1fr;gap:48px}.karte figure{margin-top:40px}}
+
+/* 4 · Zwei Etagen – Bild links groß, Text rechts */
+.etagen{padding:var(--section-y) 0}
+.etagen .wrap{display:grid;gap:40px;align-items:center}
+.etagen img{width:100%;aspect-ratio:600/825;object-fit:cover;border-radius:var(--r-bild)}
+@media(max-width:899px){.etagen img{aspect-ratio:4/3}.karte figure img{aspect-ratio:1/1}}
+.etagen h2{font-size:var(--fs-h2);margin-bottom:18px}
+.etagen p{color:var(--text-soft);max-width:48ch}
+.etagen p+p{margin-top:14px}
+.etagen .btn{margin-top:28px}
+@media(min-width:900px){.etagen .wrap{grid-template-columns:.9fr 1.1fr;gap:96px}}
+
+/* 5 · Stimmen – Dessert-Bild und ein großes Zitat */
+.stimmen{background:var(--rose-hell);padding:var(--section-y) 0}
+.stimmen .wrap{display:grid;gap:44px;align-items:center}
+.stimmen .gross{font:400 clamp(1.5rem,3.2vw,2.2rem)/1.35 "Lora",serif}
+.stimmen cite{display:block;font-style:normal;margin-top:16px;color:var(--text-soft);font-size:var(--fs-small)}
+.stimmen .klein{display:grid;gap:22px;margin-top:40px}
+.stimmen .klein blockquote{border-top:1px solid var(--border);padding-top:18px}
+.stimmen .klein p{font:400 1.12rem/1.5 "Lora",serif}
+.stimmen img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;max-width:420px;margin:0 auto}
+@media(min-width:900px){.stimmen .wrap{grid-template-columns:.8fr 1.2fr;gap:96px}.stimmen .klein{grid-template-columns:1fr 1fr;gap:36px}}
+
+/* 6 · Besuch */
+.besuch{padding:var(--section-y) 0}
+.besuch .wrap{display:grid;gap:44px}
+.besuch h2{font-size:var(--fs-h2);margin-bottom:16px}
+.besuch .adr{font-size:1.15rem}
+.zeile{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.zeile:first-of-type{border-top:1px solid var(--border);margin-top:24px}
+.besuch .knoepfe{display:grid;gap:10px;margin-top:30px}
+.karte-platz{border:1px solid var(--border);border-radius:var(--r-bild);min-height:300px;display:grid;place-items:center;text-align:center;padding:32px;background:var(--surface)}
+.karte-platz p{color:var(--text-soft);margin:10px auto 20px;font-size:var(--fs-small);max-width:34ch}
+@media(min-width:900px){.besuch .wrap{grid-template-columns:1fr 1fr;gap:96px;align-items:center}.besuch .knoepfe{grid-template-columns:auto auto;justify-content:start}}
+
+/* 7 · FAQ */
+.faq{padding:0 0 var(--section-y)}
+.faq .wrap{max-width:calc(var(--lese) + 2*var(--gutter))}
+.faq h2{font-size:var(--fs-h2);margin-bottom:22px;text-align:center}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:1.5rem;font-weight:300;color:var(--rose);transition:transform var(--dur-ui) var(--ease-out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--text-soft)}
+
+/* 8 · Abschied */
+.abschied{background:var(--schrift);color:var(--marmor);padding:var(--section-y) 0 56px;text-align:center}
+.abschied .wort{font:600 clamp(1.5rem,5vw,2.6rem)/1.2 "DM Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.abschied p.de{opacity:.75;margin-top:16px}
+footer{background:var(--schrift);color:rgba(247,244,240,.72);padding:0 0 40px;font-size:var(--fs-small)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;border-top:1px solid rgba(247,244,240,.16);padding-top:28px}
+footer nav{display:flex;gap:18px}
+.entwurf{width:100%;font-size:.8rem;margin-top:8px}
+
+.unterseite{display:none;padding:56px 0 var(--section-y)}
+.unterseite .wrap{max-width:calc(var(--lese) + 2*var(--gutter))}
+.unterseite .titel{font-size:var(--fs-h2);margin:18px 0 22px}
+.unterseite h3{font-size:1.2rem;margin:26px 0 8px}
+.unterseite p{color:var(--text-soft)}
+body.sub main#start{display:none}
+body.sub .unterseite:target{display:block}
+body.sub header.kopf{background:var(--marmor);color:var(--schrift)}
+
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--marmor)}
+.leiste a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;font-weight:600;text-decoration:none}
+.leiste a:first-child{background:var(--schrift);color:var(--marmor)}
+.leiste a:last-child{background:var(--schild);color:var(--schrift)}
+.leiste svg{width:18px;height:18px}
+@media(min-width:900px){.leiste{display:none}}
+
+.js .rein{opacity:0;transform:translateY(16px);transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
+.js .rein.da{opacity:1;transform:none}
+section[id]{scroll-margin-top:70px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .rein{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"CafeOrCoffeeShop","@id":"https://mateuszkomorek.github.io/vorschau/cafe-la-fleur-0k8w/#cafe","name":"Café La Fleur","url":"https://mateuszkomorek.github.io/vorschau/cafe-la-fleur-0k8w/","image":"https://mateuszkomorek.github.io/vorschau/cafe-la-fleur-0k8w/img/fassade.webp","servesCuisine":["Frühstück","Patisserie","Desserts"],
+"address":{"@type":"PostalAddress","streetAddress":"Grindelallee 132","postalCode":"20146","addressLocality":"Hamburg","addressRegion":"Hamburg","addressCountry":"DE"},
+"geo":{"@type":"GeoCoordinates","latitude":53.568775,"longitude":9.98018},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"19:00"}],
+"hasMap":"https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+La+Fleur+Grindelallee+132+Hamburg"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Hat das Café auch sonntags geöffnet?","acceptedAnswer":{"@type":"Answer","text":"Ja, Café La Fleur hat täglich von 9 bis 19 Uhr geöffnet, auch am Sonntag."}},
+{"@type":"Question","name":"Gibt es Halal-Gerichte?","acceptedAnswer":{"@type":"Answer","text":"Ja, zum Beispiel die Eggs Benedict. Fragen Sie beim Bestellen gern nach, welche Gerichte halal sind."}},
+{"@type":"Question","name":"Ist das Café barrierefrei?","acceptedAnswer":{"@type":"Answer","text":"Eingang und Sitzplätze sind rollstuhlgerecht."}}]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="hinweis">Unverbindlicher Entwurf von Mateusz Komorek für Café La Fleur – keine offizielle Website.</div>
+
+<header class="kopf" id="kopf">
+  <div class="wrap">
+    <button class="icon-btn burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><span></span><span></span><span></span></button>
+    <a class="marke" href="#start">Café La Fleur</a>
+    <nav class="nav-desk" aria-label="Hauptmenü">
+      <a href="#karte">Karte</a><a href="#etagen">Das Café</a><a href="#stimmen">Gäste</a><a href="#besuch">Besuch</a><a href="#faq">Fragen</a>
+    </nav>
+    <a class="icon-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grindelallee+132,+20146+Hamburg" target="_blank" rel="noopener" aria-label="Route zum Café planen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
+  </div>
+</header>
+
+<div class="menue" id="menue" role="dialog" aria-modal="true" aria-label="Menü">
+  <button class="icon-btn" id="zu" aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <nav><a href="#karte">Karte</a><a href="#etagen">Das Café</a><a href="#stimmen">Gäste</a><a href="#besuch">Besuch</a><a href="#faq">Fragen</a></nav>
+  <div class="unten"><a class="btn btn-voll" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grindelallee+132,+20146+Hamburg" target="_blank" rel="noopener">Route planen</a></div>
+</div>
+
+<main id="start">
+<!-- 1 · Hero (Signature: leise Überblendung) -->
+<section class="hero" id="inhalt">
+  <div class="hero-bilder">
+    <img class="b1" src="img/fassade.webp" alt="Fassade des Café La Fleur an der Grindelallee mit sandfarbenem Leuchtschild und großer Glasfront" width="935" height="701" fetchpriority="high">
+    <img class="b2" src="img/treppe.webp" alt="Marmortreppe im Café La Fleur mit Pfingstrosen-Gemälde, grüner Pflanzenwand und Blumenschaukel" width="600" height="825">
+  </div>
+  <div class="hero-text">
+    <span class="label">Breakfast · Patisserie · Bar &amp; more</span>
+    <h1>Frühstück &amp; Patisserie an der Grindelallee</h1>
+    <div class="sterne"><span class="s" aria-hidden="true">★★★★★</span><span><b>4,8</b> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+La+Fleur+Grindelallee+132+Hamburg" target="_blank" rel="noopener">528 Google-Bewertungen</a></span></div>
+    <div class="knoepfe">
+      <a class="btn btn-voll" href="#karte">Zur Karte</a>
+      <a class="btn btn-linie" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grindelallee+132,+20146+Hamburg" target="_blank" rel="noopener">Route planen</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Statement -->
+<section class="statement">
+  <div class="wrap rein">
+    <p class="gross">Ab 9 Uhr Frühstück, bis 19 Uhr Kuchen und Desserts – <em>jeden Tag</em>, auf zwei Etagen am Grindel.</p>
+    <div class="status" id="status"><i></i><span>Täglich 9–19 Uhr</span></div>
+  </div>
+</section>
+
+<!-- 3 · Karte in zwei Kapiteln -->
+<section class="karte" id="karte">
+  <div class="wrap">
+    <div class="rein">
+      <h2>Was bei uns auf den Tisch kommt</h2>
+      <p class="einl">Ein Auszug aus der Karte – mit den Gerichten, über die unsere Gäste am meisten schreiben. Preise und Tagesangebote finden Sie vor Ort.</p>
+      <figure><img src="img/lachs.webp" alt="Frühstücksteller mit Räucherlachs, Frischkäse, essbarer Blüte und frischem Obst auf einem rosa Teller" width="701" height="935" loading="lazy"></figure>
+    </div>
+    <div class="rein">
+      <div class="kapitel">
+        <div>
+          <h3>Frühstück</h3>
+          <ul>
+            <li><b>Türkisches Frühstück</b><span>Reichlich und zum Teilen – perfekt für Familie und Freunde.</span></li>
+            <li><b>Eggs Benedict <span class="tag">halal</span></b><span>Der Brunch-Klassiker, bei uns halal.</span></li>
+            <li><b>Lachs-Teller</b><span>Räucherlachs mit Frischkäse, Salat und frischem Obst.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Patisserie &amp; mehr</h3>
+          <ul>
+            <li><b>Hausgemachte Pasta</b><span>Für alle, die mittags lieber etwas Warmes möchten.</span></li>
+            <li><b>New York Rolls</b><span>Gefüllte Croissant-Rollen aus der Patisserie.</span></li>
+            <li><b>Matcha &amp; Mango</b><span>Desserts, die fast zu schön zum Essen sind.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fuss">Fragen zu Allergenen und Zusatzstoffen beantworten wir gern vor Ort.</p>
+      <!-- TODO: vollständige Karte mit Preisen, Zusatzstoffen und Allergenen vom Café einholen -->
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Zwei Etagen -->
+<section class="etagen" id="etagen">
+  <div class="wrap">
+    <picture class="rein"><source media="(max-width:899px)" srcset="img/fassade.webp"><img src="img/treppe.webp" alt="Café La Fleur: Marmortreppe mit Pfingstrosen-Gemälde und Pflanzenwand, davor die Glasfront zur Grindelallee" width="600" height="825" loading="lazy"></picture>
+    <div class="rein">
+      <h2>Zwei Etagen voller Blumen</h2>
+      <p>La Fleur heißt „die Blume“ – und das sieht man überall: das große Bild mit den Pfingstrosen an der Treppe, die grüne Pflanzenwand, eine Schaukel aus Blüten und ein weißer Baum im Gastraum.</p>
+      <p>Unten sitzen Sie an der großen Glasfront zur Grindelallee, über die Marmortreppe geht es nach oben. Viel Platz für einen langen Brunch mit der Familie oder ein Dessert zu zweit.</p>
+      <a class="btn btn-voll" href="#besuch">So finden Sie uns</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Stimmen -->
+<section class="stimmen" id="stimmen">
+  <div class="wrap">
+    <img class="rein" src="img/dessert.webp" alt="Rosa Dessert mit Beerensauce auf einem rosa Teller" width="701" height="935" loading="lazy">
+    <div class="rein">
+      <blockquote><p class="gross">„The decor is absolutely beautiful, from the white tree decorated with Fatima’s hands to the flower-adorned swing.“</p><cite>Google-Bewertung</cite></blockquote>
+      <div class="klein">
+        <blockquote><p>„The food was amazing. […] A good place for breakfast or brunch with family or friends.“</p><cite>Google-Bewertung</cite></blockquote>
+        <blockquote><p>„The place so nice. The food is delicious.“</p><cite>Google-Bewertung</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Besuch -->
+<section class="besuch" id="besuch">
+  <div class="wrap">
+    <div class="rein">
+      <h2>Besuchen Sie uns am Grindel</h2>
+      <p class="adr">Grindelallee 132<br>20146 Hamburg</p>
+      <div class="zeile"><span>Montag bis Sonntag</span><span>9–19 Uhr</span></div>
+      <div class="zeile"><span>Barrierefrei</span><span>Eingang und Plätze</span></div>
+      <div class="knoepfe">
+        <a class="btn btn-voll" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grindelallee+132,+20146+Hamburg" target="_blank" rel="noopener">Route planen</a>
+        <a class="btn btn-linie" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+La+Fleur+Grindelallee+132+Hamburg" target="_blank" rel="noopener">Bei Google ansehen</a>
+      </div>
+    </div>
+    <div class="karte-platz rein">
+      <div>
+        <b>Karte von Google Maps</b>
+        <p>Die Karte lädt erst nach Ihrem Klick – vorher werden keine Daten an Google übertragen.</p>
+        <a class="btn btn-linie" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+La+Fleur+Grindelallee+132+Hamburg" target="_blank" rel="noopener">In Google Maps öffnen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Gut zu wissen</h2>
+    <details><summary>Hat das Café auch sonntags geöffnet?</summary><p>Ja, wir haben täglich von 9 bis 19 Uhr geöffnet, auch am Sonntag.</p></details>
+    <details><summary>Gibt es Halal-Gerichte?</summary><p>Ja, zum Beispiel die Eggs Benedict. Fragen Sie beim Bestellen gern nach, welche Gerichte halal sind.</p></details>
+    <details><summary>Ist das Café barrierefrei?</summary><p>Ja, Eingang und Sitzplätze sind rollstuhlgerecht.</p></details>
+    <details><summary>Kann ich mit einer größeren Gruppe kommen?</summary><p>Auf zwei Etagen ist Platz für Familie und Freunde. Für größere Runden sprechen Sie uns am besten vorher im Café an.</p></details>
+  </div>
+</section>
+
+<!-- 8 · Abschied -->
+<section class="abschied">
+  <div class="wrap">
+    <p class="wort" lang="fr">À bientôt</p>
+    <p class="de">Bis bald am Grindel – wir decken den Tisch ab 9 Uhr.</p>
+  </div>
+</section>
+</main>
+
+<section class="unterseite" id="impressum">
+  <div class="wrap">
+    <a href="#start">← Zurück zur Startseite</a>
+    <h2 class="titel">Impressum</h2>
+    <p>Diese Seite ist ein unverbindlicher Entwurf und keine offizielle Website von Café La Fleur.</p>
+    <h3>Verantwortlich für diesen Entwurf</h3>
+    <p>Mateusz Komorek<br>Kaltenbergen 4<br>22117 Hamburg<br>E-Mail: <a href="mailto:mateuszkomorek@yahoo.com">mateuszkomorek@yahoo.com</a></p>
+    <h3>Angaben zum Betrieb</h3>
+    <p>Café La Fleur, Grindelallee 132, 20146 Hamburg. Die Angaben stammen aus öffentlich zugänglichen Quellen und werden vor einer Veröffentlichung mit dem Café abgestimmt.</p>
+  </div>
+</section>
+<section class="unterseite" id="datenschutz">
+  <div class="wrap">
+    <a href="#start">← Zurück zur Startseite</a>
+    <h2 class="titel">Datenschutz</h2>
+    <p>Dieser Entwurf setzt keine Cookies, nutzt kein Tracking und lädt keine externen Inhalte. Google Maps öffnet sich erst nach Ihrem Klick. Schriften sind lokal eingebunden.</p>
+    <h3>Verantwortlich</h3>
+    <p>Mateusz Komorek, Kaltenbergen 4, 22117 Hamburg, mateuszkomorek@yahoo.com</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Café La Fleur · Grindelallee 132 · 20146 Hamburg</span>
+    <nav><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
+    <p class="entwurf">Unverbindlicher Entwurf von Mateusz Komorek – keine offizielle Website von Café La Fleur.</p>
+  </div>
+</footer>
+
+<div class="leiste">
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Grindelallee+132,+20146+Hamburg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
+  <a href="#karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h4"/></svg>Karte</a>
+</div>
+
+<script>
+(function(){
+  var d=document;d.documentElement.classList.add('js');
+  var kopf=d.getElementById('kopf');function sc(){kopf.classList.toggle('fest',scrollY>40)}sc();addEventListener('scroll',sc,{passive:true});
+  var m=d.getElementById('menue'),b=d.getElementById('burger');
+  function auf(){m.classList.add('offen');b.setAttribute('aria-expanded','true');d.getElementById('zu').focus()}
+  function zu(){m.classList.remove('offen');b.setAttribute('aria-expanded','false')}
+  b.addEventListener('click',auf);d.getElementById('zu').addEventListener('click',zu);
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',zu)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')zu()});
+  function route(){var h=location.hash;var sub=h==='#impressum'||h==='#datenschutz';d.body.classList.toggle('sub',sub);if(sub)scrollTo(0,0)}
+  addEventListener('hashchange',route);route();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});d.querySelectorAll('.rein').forEach(function(el){io.observe(el)})}
+  /* Hero-Überblendung: Fassade → Treppe → Fassade, langsam */
+  var hero=d.querySelector('.hero');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(min-width:900px)').matches){setInterval(function(){hero.classList.toggle('zwei')},5500)}
+  try{
+    var p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),h=0,mi=0;
+    p.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')mi=+x.value});
+    var min=h*60+mi,s=d.getElementById('status'),offen=min>=540&&min<1140;
+    s.classList.toggle('offen',offen);
+    s.querySelector('span').textContent=offen?'Jetzt geöffnet · bis 19 Uhr':(min<540?'Heute ab 9 Uhr geöffnet':'Morgen ab 9 Uhr geöffnet');
+  }catch(e){}
+  var links=d.querySelectorAll('.nav-desk a');
+  if('IntersectionObserver' in window){var ao=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('aktiv',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});d.querySelectorAll('main section[id]').forEach(function(s){ao.observe(s)})}
+})();
+</script>
+</body>
+</html>

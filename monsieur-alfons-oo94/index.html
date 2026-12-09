@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Vorschau Monsieur Alfons · Entwurf Mateusz Komorek · 09.12.2026
+  Stil-Profil: warm + gesellig mit Maß (Vintage-Imbiss), Skala Mitte
+  Regler: Varianz 4 · Motion 3 · Dichte 4
+  Register: warm und gesellig
+  Leitidee: „Das Kupferschild über der Tür“ – Alfon's, Est. 1988: rostbraunes Blech, Kupfer-Schrift, cremefarbene Altbaufassade, Holzbrett
+-->
+<title>Monsieur Alfons · Croques am Holstenplatz, Altona</title>
+<meta name="description" content="Monsieur Alfons am Holstenplatz 14 in Hamburg-Altona: Croques im knusprigen Baguette, frisch auf Bestellung, auch vegetarisch. 4,7 Sterne bei rund 1.740 Google-Bewertungen.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://mateuszkomorek.github.io/vorschau/monsieur-alfons-oo94/">
+<meta property="og:title" content="Monsieur Alfons · Croques am Holstenplatz">
+<meta property="og:description" content="Knusprige Croques, frisch belegt – seit 1988 am Holstenplatz in Altona.">
+<meta property="og:url" content="https://mateuszkomorek.github.io/vorschau/monsieur-alfons-oo94/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mateuszkomorek.github.io/vorschau/monsieur-alfons-oo94/img/croque-bacon.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%235b3a30'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-style='italic' font-size='36' text-anchor='middle' fill='%23e3937c'%3EA%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+ {"@type":"FastFoodRestaurant",
+  "@id":"https://mateuszkomorek.github.io/vorschau/monsieur-alfons-oo94/#restaurant",
+  "name":"Monsieur Alfons",
+  "url":"https://mateuszkomorek.github.io/vorschau/monsieur-alfons-oo94/",
+  "image":"https://mateuszkomorek.github.io/vorschau/monsieur-alfons-oo94/img/croque-bacon.webp",
+  "telephone":"+49 40 4322634",
+  "servesCuisine":["Croques","Baguette","Französisch"],
+  "address":{"@type":"PostalAddress","streetAddress":"Holstenplatz 14","postalCode":"22765","addressLocality":"Hamburg","addressRegion":"HH","addressCountry":"DE"},
+  "geo":{"@type":"GeoCoordinates","latitude":53.561274,"longitude":9.948382},
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"23:00"}],
+  "sameAs":["https://www.google.com/maps/place/?q=place_id:ChIJ4d3_j2CPsUcRHLFZVl7QArs"]
+ },
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Wann hat Monsieur Alfons geöffnet?","acceptedAnswer":{"@type":"Answer","text":"Dienstag bis Sonntag von 12 bis 23 Uhr. Montag ist Ruhetag."}},
+  {"@type":"Question","name":"Gibt es vegetarische Croques?","acceptedAnswer":{"@type":"Answer","text":"Ja, neben Croques mit Fleisch und Hähnchen gibt es vegetarische Varianten."}},
+  {"@type":"Question","name":"Kann ich Croques mitnehmen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Sie können vor Ort essen oder mitnehmen. Wer vorher unter 040 4322634 anruft, spart sich die Wartezeit."}}
+ ]}
+ ]
+}
+</script>
+<style>
+@font-face{font-family:"Gelasio";src:url("fonts/gelasio.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Gelasio";src:url("fonts/gelasio-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/dmsans.woff2") format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  /* Rohfarben – Namen aus dem Laden */
+  --fassade:#f4efe4;     /* cremefarbener Altbau-Putz am Holstenplatz (gemessen #f3efe3) */
+  --putz:#e9e1d0;        /* Fassade im Schatten */
+  --schild:#553529;      /* rostbraunes Blechschild über der Tür */
+  --schild-tief:#3e261d;
+  --kupfer:#9c3f2c;      /* Kupfer-Schrift „Alfon's“ – abgedunkelt für hellen Grund */
+  --kupfer-hell:#e3937c; /* Kupfer-Schrift im Licht – auf dem Schild */
+  --kruste:#c98a3e;      /* Baguette-Kruste */
+  --tinte:#2a1d18;
+  /* Rollen */
+  --bg:var(--fassade); --surface:var(--putz); --text:var(--tinte); --text-soft:#5a4840; --line:#d6cab3;
+  --primary:var(--kupfer); --primary-hover:#843323; --on-primary:#fff;
+  --dark:var(--schild); --on-dark:#f4efe4; --on-dark-soft:#dccbbd; --ring:var(--kruste); --ok:#2f6b3f;
+  /* Typo */
+  --f-display:"Gelasio",Georgia,serif; --f-text:"DM Sans",system-ui,sans-serif;
+  --t-wort:clamp(4rem,13vw,8rem); --t-h1:clamp(1.2rem,2.2vw,1.45rem); --t-h2:clamp(2.1rem,5.4vw,3.6rem); --t-h3:1.35rem; --t-body:1.0625rem; --t-small:.9rem; --t-label:.76rem;
+  /* Raum */
+  --section-y:clamp(80px,11vw,136px); --gutter:clamp(20px,4vw,40px); --container:1180px; --read:640px;
+  --radius:6px;
+  --shadow-1:0 1px 2px rgba(62,38,29,.12),0 18px 40px -18px rgba(62,38,29,.38);
+  /* Motion */
+  --ease-out:cubic-bezier(.22,1,.36,1); --dur-ui:180ms; --dur-reveal:650ms; --dur-hero:1400ms;
+  --header-h:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scrollbar-color:var(--primary) var(--surface)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-body)/1.65 var(--f-text);overflow-x:clip;caret-color:var(--primary);accent-color:var(--primary)}
+::selection{background:var(--primary);color:var(--on-primary)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{text-wrap:pretty;margin:0 0 1em}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--primary);color:var(--on-primary);padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.label{font:600 var(--t-label)/1.2 var(--f-text);letter-spacing:.2em;text-transform:uppercase}
+
+.entwurf{background:var(--schild-tief);color:var(--on-dark);font-size:.82rem;text-align:center;padding:7px 16px;line-height:1.4}
+
+/* Header */
+.kopf{position:sticky;top:0;z-index:40;height:var(--header-h);display:flex;align-items:center;background:var(--dark);color:var(--on-dark);transition:height var(--dur-ui) var(--ease-out),background var(--dur-ui) var(--ease-out)}
+.kopf.voll{--header-h:56px;background:color-mix(in srgb,var(--dark) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.kopf .wrap{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;width:100%}
+.marke{justify-self:center;font:italic 600 1.7rem/1 var(--f-display);color:var(--kupfer-hell);text-decoration:none}
+.nav{display:none}
+.ibtn{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+.ibtn svg{width:24px;height:24px}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;border-radius:1px}
+.kopf .tel-k span{display:none}
+@media (min-width:960px){
+  .kopf .wrap{grid-template-columns:auto 1fr auto}
+  .marke{justify-self:start}
+  .burger{display:none}
+  .nav{display:flex;gap:30px;justify-self:center}
+  .nav a{text-decoration:none;font-weight:500;font-size:.97rem;padding:6px 0;border-bottom:1px solid transparent}
+  .nav a.aktiv{border-color:var(--kupfer-hell)}
+  .kopf .tel-k{width:auto;padding:0 18px;border:1px solid rgba(244,239,228,.5);border-radius:var(--radius);font-weight:600;display:flex;gap:8px;align-items:center;text-decoration:none}
+  .kopf .tel-k span{display:inline}
+}
+.menue{position:fixed;inset:0;background:var(--dark);color:var(--on-dark);z-index:60;display:flex;flex-direction:column;padding:20px var(--gutter);transform-origin:20px 20px;opacity:0;transform:scale(.96);visibility:hidden;transition:opacity var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out),visibility 0s linear var(--dur-ui)}
+.menue.offen{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.menue nav{display:flex;flex-direction:column;gap:8px;margin-top:40px}
+.menue nav a{font:italic 500 2.4rem/1.2 var(--f-display);text-decoration:none}
+.menue .zu{align-self:flex-end}
+
+/* Buttons – leicht gerundete Blechschild-Ecke */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:1.5px solid transparent;border-radius:var(--radius);font:600 1rem/1 var(--f-text);text-decoration:none;cursor:pointer;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out),transform 120ms var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-voll{background:var(--primary);color:var(--on-primary)}
+.btn-kontur{border-color:currentColor;background:transparent}
+@media (hover:hover){.btn-voll:hover{background:var(--primary-hover)}.btn-kontur:hover{background:var(--text);color:var(--bg);border-color:var(--text)}}
+
+/* 1 · Hero – das Schild über der Tür + Croque (Detail-Moment: Kupferschrift „glüht“ auf) */
+.hero{display:grid;background:var(--dark);color:var(--on-dark);overflow:hidden}
+.hero .foto{position:relative;height:44svh;min-height:280px;overflow:hidden}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:zoom var(--dur-hero) var(--ease-out) both}
+@keyframes zoom{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.hero .schild{padding:34px var(--gutter) 40px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.wort{font:italic 600 var(--t-wort)/.95 var(--f-display);color:var(--kupfer-hell);margin:0;animation:gluehen 1.6s var(--ease-out) .2s both}
+@keyframes gluehen{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+.est{display:block;margin:10px 0 22px;color:var(--on-dark-soft)}
+.hero h1{font:500 var(--t-h1)/1.35 var(--f-text);max-width:28ch;margin:0 auto 18px}
+.sterne{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 24px;font-size:.98rem;flex-wrap:wrap}
+.sterne .s{color:#f2c14e;letter-spacing:2px;font-size:1.1rem}
+.hero .knoepfe{display:flex;flex-direction:column;gap:12px}
+.hero .btn-kontur{color:var(--on-dark)}
+@media (hover:hover){.hero .btn-kontur:hover{background:var(--on-dark);color:var(--dark);border-color:var(--on-dark)}}
+@media (min-width:640px){.hero .knoepfe{flex-direction:row;justify-content:center}}
+@media (max-width:899px){.hero .foto{height:30svh;min-height:220px}.hero .schild{padding:22px var(--gutter) 26px}.wort{font-size:3.6rem}.est{margin:8px 0 14px}.hero h1{font-size:1.1rem;margin-bottom:12px}.sterne{margin-bottom:16px}}
+@media (min-width:900px){
+  .hero{grid-template-columns:1fr 1fr;min-height:calc(100svh - 96px);max-height:900px}
+  .hero .foto{height:auto;order:2}
+  .hero .foto img{position:absolute;inset:0}
+  .hero .schild{padding:60px clamp(32px,5vw,80px)}
+}
+
+/* 2 · Seit 1988 – zentriertes Statement */
+.seit{padding:var(--section-y) 0;text-align:center}
+.seit .jahr{font:400 clamp(5rem,16vw,11rem)/.9 var(--f-display);color:var(--primary);margin:0 auto 10px;font-variant-numeric:lining-nums}
+.seit h2{font:500 var(--t-h2)/1.08 var(--f-display);max-width:20ch;margin:0 auto 26px}
+.seit p{max-width:var(--read);margin:0 auto 1em;font-size:1.1rem}
+
+/* 3 · Die Karte – geteilt 40/60, gesetzt wie eine gedruckte Karte */
+.karte-sek{background:var(--surface);padding:var(--section-y) 0}
+.karte-sek .raster{display:grid;gap:44px;align-items:center}
+@media (min-width:900px){.karte-sek .raster{grid-template-columns:.85fr 1.15fr;gap:80px}}
+.karte-sek figure{margin:0}
+.karte-sek figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
+.blatt{background:var(--bg);border:1px solid var(--line);padding:clamp(28px,5vw,56px);border-radius:var(--radius)}
+.blatt h2{font:italic 500 var(--t-h2)/1 var(--f-display);color:var(--primary);text-align:center;margin-bottom:8px}
+.blatt .unter{text-align:center;color:var(--text-soft);margin-bottom:30px}
+.kapitel{margin:0 0 26px}
+.kapitel h3{font:600 var(--t-h3)/1.2 var(--f-display);display:flex;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.kapitel h3 span{font:500 .95rem/1 var(--f-display);font-style:italic;color:var(--primary);min-width:1.6em}
+.kapitel p{margin:0;color:var(--text-soft)}
+.blatt .hinweis{font-size:var(--t-small);color:var(--text-soft);text-align:center;margin:30px 0 22px}
+.blatt .btn{width:100%}
+
+/* 4 · Frisch gemacht – dunkles Band, zentriertes Statement, Holzbrett darunter */
+.frisch{background:var(--schild-tief);color:var(--on-dark);padding:var(--section-y) 0;text-align:center}
+.frisch h2{font:500 var(--t-h2)/1.05 var(--f-display);margin:0 auto 16px;max-width:18ch}
+.frisch p{color:var(--on-dark-soft);max-width:52ch;margin:0 auto 26px}
+.frisch img{width:100%;max-width:790px;margin:48px auto 0;border-radius:var(--radius)}
+.frisch .btn-kontur{color:var(--on-dark)}
+@media (hover:hover){.frisch .btn-kontur:hover{background:var(--on-dark);color:var(--schild-tief);border-color:var(--on-dark)}}
+
+/* 5 · Stimmen */
+.stimmen{padding:var(--section-y) 0}
+.stimmen .gross{max-width:900px;margin:0 auto 60px;text-align:center}
+.stimmen .gross blockquote{margin:0;font:italic 500 clamp(2.2rem,6vw,4.2rem)/1.08 var(--f-display)}
+.stimmen cite{display:block;font:500 var(--t-small)/1.4 var(--f-text);font-style:normal;margin-top:16px;color:var(--text-soft)}
+.stimmen .klein{display:grid;gap:30px;max-width:1000px;margin:0 auto}
+@media (min-width:800px){.stimmen .klein{grid-template-columns:1fr 1fr;gap:56px}}
+.stimmen .klein figure{margin:0;padding:26px 0 0;border-top:1px solid var(--primary)}
+.stimmen .klein blockquote{margin:0;font:400 1.2rem/1.5 var(--f-display)}
+.stimmen .gesamt{text-align:center;margin-top:52px}
+.stimmen .gesamt a{font-weight:600}
+
+/* 6 · Besuch – Fassade + Straßenschild */
+.besuch{background:var(--dark);color:var(--on-dark);padding:var(--section-y) 0}
+.besuch .raster{display:grid;gap:44px}
+@media (min-width:900px){.besuch .raster{grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}}
+.besuch figure{margin:0}
+.besuch figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:var(--radius)}
+.strassenschild{display:inline-block;background:#fff;color:#111;border:3px solid #111;outline:4px solid #fff;padding:10px 20px;margin:4px 4px 26px;font:700 clamp(1.5rem,4vw,2rem)/1.1 var(--f-text);letter-spacing:.01em}
+.besuch .adresse{font-size:1.1rem;margin-bottom:18px}
+.status{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:14px}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--on-dark-soft)}
+.status.auf i{background:#7bc58b}
+table.zeiten{border-collapse:collapse;width:100%;max-width:440px;font-variant-numeric:tabular-nums}
+.zeiten td{padding:8px 0;border-bottom:1px solid rgba(244,239,228,.18)}
+.zeiten td:last-child{text-align:right}
+.zeiten tr.heute td{font-weight:700;color:var(--kupfer-hell)}
+.kontakt{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+@media (min-width:560px){.kontakt{flex-direction:row;flex-wrap:wrap}}
+.besuch .btn-kontur{color:var(--on-dark)}
+@media (hover:hover){.besuch .btn-kontur:hover{background:var(--on-dark);color:var(--dark);border-color:var(--on-dark)}}
+.kartenbox{margin-top:26px;border:1px solid rgba(244,239,228,.25);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;position:relative;min-height:0}
+.kartenbox p{margin:0;color:var(--on-dark-soft);font-size:var(--t-small)}
+.kartenbox iframe{width:100%;height:300px;border:0;border-radius:var(--radius)}
+.kartenbox .zeile{display:flex;gap:16px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;color:var(--on-dark);font:600 1rem/1 var(--f-text);text-decoration:underline;text-underline-offset:.25em;cursor:pointer;padding:12px 0;min-height:44px}
+
+/* 7 · FAQ */
+.faq{padding:var(--section-y) 0}
+.faq .spalte{max-width:var(--read);margin:0 auto}
+.faq h2{font:500 var(--t-h2)/1.05 var(--f-display);margin-bottom:28px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:1.08rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before,.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:1.5px;background:var(--primary);transition:transform var(--dur-ui) var(--ease-out)}
+.faq summary::after{transform:rotate(90deg)}
+.faq details[open] summary::after{transform:rotate(0)}
+.faq details p{padding:0 0 20px;margin:0;color:var(--text-soft)}
+
+/* 8 · Abschied */
+.abschied{background:var(--schild-tief);color:var(--on-dark);text-align:center;padding:var(--section-y) 0 48px}
+.abschied .gross{font:italic 500 clamp(2.6rem,8vw,5.4rem)/1 var(--f-display);color:var(--kupfer-hell);margin-bottom:18px}
+.abschied p{color:var(--on-dark-soft)}
+.fuss{border-top:1px solid rgba(244,239,228,.18);margin-top:52px;padding-top:26px;display:flex;flex-direction:column;gap:12px;align-items:center;font-size:var(--t-small);color:var(--on-dark-soft)}
+.fuss nav{display:flex;gap:20px}
+.fuss a{color:var(--on-dark)}
+@media (min-width:800px){.fuss{flex-direction:row;justify-content:space-between}}
+
+/* Unterseiten */
+.unterseite{display:none;padding:calc(var(--section-y) * .7) 0 var(--section-y)}
+.unterseite .spalte{max-width:var(--read);margin:0 auto}
+.unterseite .titel{font:500 var(--t-h2)/1.05 var(--f-display);margin-bottom:26px}
+.unterseite h3{font-size:1.15rem;margin:28px 0 8px}
+body.sub main>section{display:none}
+body.sub .abschied .gross,body.sub .abschied>.wrap>p{display:none}
+body.sub .unterseite.zeigen{display:block}
+
+/* Handy-Aktionsleiste */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 -6px 18px rgba(42,29,24,.16)}
+.leiste a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;font:600 1rem/1 var(--f-text);text-decoration:none}
+.leiste a svg{width:18px;height:18px}
+.leiste .l1{background:var(--primary);color:#fff}
+.leiste .l2{background:var(--dark);color:var(--on-dark)}
+body{padding-bottom:56px}
+@media (min-width:900px){.leiste{display:none}body{padding-bottom:0}}
+
+.rein{opacity:0;transform:translateY(14px);transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
+.rein.da{opacity:1;transform:none}
+.nojs .rein,.statisch .rein{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rein{opacity:1;transform:none}}
+</style>
+</head>
+<body class="nojs">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="entwurf">Unverbindlicher Entwurf von Mateusz Komorek für Monsieur Alfons – keine offizielle Website.</div>
+
+<header class="kopf" id="kopf">
+  <div class="wrap">
+    <button class="ibtn burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><span></span><span></span><span></span></button>
+    <a class="marke" href="#start">Alfon’s</a>
+    <nav class="nav" aria-label="Hauptmenü">
+      <a href="#karte">Karte</a><a href="#stimmen">Stimmen</a><a href="#besuch">Besuch</a><a href="#fragen">Fragen</a>
+    </nav>
+    <a class="ibtn tel-k" href="tel:+49404322634" aria-label="Anrufen: 040 4322634"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>040 4322634</span></a>
+  </div>
+</header>
+
+<div class="menue" id="menue" role="dialog" aria-modal="true" aria-label="Menü">
+  <button class="ibtn zu" id="zu" aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav aria-label="Menü"><a href="#karte">Karte</a><a href="#stimmen">Stimmen</a><a href="#besuch">Besuch</a><a href="#fragen">Fragen</a><a href="tel:+49404322634">Anrufen</a></nav>
+</div>
+
+<main id="inhalt">
+<!-- 1 · Hero: Schild + Croque · Detail-Moment: Kupferschrift glüht auf wie das Schild über der Tür -->
+<section class="hero" id="start">
+  <div class="foto"><img src="img/croque-bacon.webp" alt="Zwei knusprige Croque-Baguettes mit Krautsalat, roten Zwiebeln und Bacon auf einem Holzbrett" width="702" height="935" fetchpriority="high"></div>
+  <div class="schild">
+    <p class="wort" aria-hidden="true">Alfon’s</p>
+    <span class="est label">Est. 1988 · Holstenplatz</span>
+    <h1>Monsieur Alfons – Croques im knusprigen Baguette, frisch belegt am Holstenplatz in Altona</h1>
+    <div class="sterne"><span class="s" aria-hidden="true">★★★★★</span><a href="https://www.google.com/maps/place/?q=place_id:ChIJ4d3_j2CPsUcRHLFZVl7QArs" target="_blank" rel="noopener"><strong>4,7</strong> · rund 1.740 <span style="white-space:nowrap">Google-Bewertungen</span></a></div>
+    <div class="knoepfe">
+      <a class="btn btn-voll" href="tel:+49404322634"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen &amp; bestellen</a>
+      <a class="btn btn-kontur" href="https://www.google.com/maps/dir/?api=1&amp;destination=Monsieur+Alfons,+Holstenplatz+14,+22765+Hamburg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route planen</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Seit 1988 -->
+<section class="seit">
+  <div class="wrap rein">
+    <p class="jahr" aria-hidden="true">1988</p>
+    <h2>Das Kupferschild über der Tür hängt seit 1988</h2>
+    <p>Monsieur Alfons ist ein kleiner Croque-Laden am Holstenplatz 14 in Hamburg-Altona. Hier wird jedes Baguette erst belegt und überbacken, wenn Sie bestellen – außen knusprig, innen weich.</p>
+    <p>Rund 1.740 Gäste haben bei Google bewertet, im Schnitt mit 4,7 Sternen. Viele nennen die Croques die besten der Stadt.</p>
+  </div>
+</section>
+
+<!-- 3 · Die Karte – Kapitel wie auf einer gedruckten Karte -->
+<section class="karte-sek" id="karte">
+  <div class="wrap raster">
+    <figure class="rein"><img src="img/croque-coleslaw.webp" alt="Aufgeschnittener Croque mit Krautsalat und roten Zwiebeln, daneben die zweite Hälfte" width="701" height="935" loading="lazy"></figure>
+    <div class="blatt rein">
+      <h2>La Carte</h2>
+      <p class="unter">Croques, so wie Sie sie mögen</p>
+      <!-- TODO: echte Karte mit Gerichten, Preisen, Zusatzstoffen und Allergenen vom Laden holen -->
+      <div class="kapitel"><h3><span>I.</span>Croques</h3><p>Im langen Baguette, mit Fleisch, mit Hähnchen oder vegetarisch. Ein Gast schreibt über den Chicken-Croque: „chicken in every bite“.</p></div>
+      <div class="kapitel"><h3><span>II.</span>Soßen &amp; Toppings</h3><p>Große Auswahl an Soßen und Belägen – dazu Krautsalat und rote Zwiebeln, frisch aufs Brot.</p></div>
+      <div class="kapitel"><h3><span>III.</span>Süßes</h3><p>Pfannkuchen für alle, die nach dem Croque noch Platz haben.</p></div>
+      <p class="hinweis">Die aktuelle Karte mit allen Preisen finden Sie im Laden. Allergene und Zusatzstoffe erfahren Sie dort auf Nachfrage.</p>
+      <a class="btn btn-voll" href="tel:+49404322634">Anrufen &amp; vorbestellen</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Frisch gemacht – Vollbild, Text unten rechts -->
+<section class="frisch">
+  <div class="wrap">
+    <div class="rein">
+      <h2>Frisch gemacht dauert einen Moment</h2>
+      <p>Jeder Croque wird für Sie belegt und überbacken. Zur Stoßzeit kann es darum ein paar Minuten dauern – wer vorher anruft, holt einfach ab.</p>
+      <a class="btn btn-kontur" href="tel:+49404322634">040 4322634 anrufen</a>
+    </div>
+    <img class="rein" src="img/tablett.webp" alt="Croque auf einem Holzbrett mit Krautsalat und roten Zwiebeln" width="790" height="381" loading="lazy">
+  </div>
+</section>
+
+<!-- 5 · Stimmen -->
+<section class="stimmen" id="stimmen">
+  <div class="wrap">
+    <figure class="gross rein">
+      <blockquote lang="en">„Best croques I have had.“</blockquote>
+      <cite>Google-Bewertung, 5 Sterne</cite>
+    </figure>
+    <div class="klein">
+      <figure class="rein"><blockquote lang="en">„Bread was crispy on the outside and soft on the inside. Got the chicken croque […] Croque was big enough for lunch“</blockquote><cite>Google-Bewertung, 5 Sterne</cite></figure>
+      <figure class="rein"><blockquote lang="en">„The shop itself is beautifully arranged as a vintage styled takeaway shop […]“</blockquote><cite>Google-Bewertung, 5 Sterne</cite></figure>
+    </div>
+    <p class="gesamt rein"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ4d3_j2CPsUcRHLFZVl7QArs" target="_blank" rel="noopener">4,7 Sterne bei rund 1.740 <span style="white-space:nowrap">Google-Bewertungen</span></a> (Stand Dezember 2026)</p>
+  </div>
+</section>
+
+<!-- 6 · Besuch – Fassade mit Schild, Straßenschild -->
+<section class="besuch" id="besuch">
+  <div class="wrap raster">
+    <figure class="rein"><img src="img/eingang.webp" alt="Eingang von Monsieur Alfons mit dem Kupferschild „Alfon's Est. 1988“ an der cremefarbenen Altbaufassade" width="405" height="701" loading="lazy"></figure>
+    <div class="rein">
+      <span class="strassenschild">Holstenplatz</span>
+      <p class="adresse">Holstenplatz 14 · 22765 Hamburg-Altona<br>Bei gutem Wetter sitzen Sie draußen an der Ecke.</p>
+      <p class="status" id="status"><i></i><span>Dienstag bis Sonntag 12–23 Uhr</span></p>
+      <table class="zeiten" id="zeiten"><tbody>
+        <tr data-t="1"><td>Montag</td><td>Ruhetag</td></tr>
+        <tr data-t="2"><td>Dienstag</td><td>12:00–23:00</td></tr>
+        <tr data-t="3"><td>Mittwoch</td><td>12:00–23:00</td></tr>
+        <tr data-t="4"><td>Donnerstag</td><td>12:00–23:00</td></tr>
+        <tr data-t="5"><td>Freitag</td><td>12:00–23:00</td></tr>
+        <tr data-t="6"><td>Samstag</td><td>12:00–23:00</td></tr>
+        <tr data-t="0"><td>Sonntag</td><td>12:00–23:00</td></tr>
+      </tbody></table>
+      <div class="kontakt">
+        <a class="btn btn-voll" href="tel:+49404322634">040 4322634 anrufen</a>
+        <a class="btn btn-kontur" href="https://www.google.com/maps/dir/?api=1&amp;destination=Monsieur+Alfons,+Holstenplatz+14,+22765+Hamburg" target="_blank" rel="noopener">Route planen</a>
+      </div>
+      <div class="kartenbox" id="kartenbox">
+        <p>Die Karte wird erst nach Ihrem Klick von Google geladen.</p>
+        <div class="zeile"><button class="linkbtn" id="karte-laden" type="button">Karte laden</button><a class="linkbtn" href="https://www.google.com/maps/place/?q=place_id:ChIJ4d3_j2CPsUcRHLFZVl7QArs" target="_blank" rel="noopener">In Google Maps öffnen</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · FAQ -->
+<section class="faq" id="fragen">
+  <div class="wrap spalte">
+    <h2 class="rein">Gut zu wissen</h2>
+    <details><summary>Wann haben Sie geöffnet?</summary><p>Dienstag bis Sonntag von 12 bis 23 Uhr. Montag ist Ruhetag.</p></details>
+    <details><summary>Gibt es vegetarische Croques?</summary><p>Ja. Neben Croques mit Fleisch und Hähnchen gibt es vegetarische Varianten – fragen Sie einfach an der Theke.</p></details>
+    <details><summary>Kann ich mitnehmen oder vorbestellen?</summary><p>Ja. Sie können vor Ort essen oder mitnehmen. Rufen Sie vorher an (040 4322634), dann ist Ihr Croque fertig, wenn Sie kommen.</p></details>
+    <details><summary>Wie lange dauert es?</summary><p>Jeder Croque wird frisch gemacht. Meist geht es schnell, zur Mittagszeit kann es ein paar Minuten dauern.</p></details>
+    <details><summary>Kann man draußen sitzen?</summary><p>Ja, vor dem Laden stehen Tische und Bänke an der Ecke Holstenplatz.</p></details>
+  </div>
+</section>
+
+<section class="unterseite" id="impressum" aria-label="Impressum">
+  <div class="wrap spalte">
+    <p><a href="#start">← Zurück zur Startseite</a></p>
+    <h2 class="titel">Impressum</h2>
+    <p><strong>Verantwortlich für diesen Entwurf:</strong><br>Mateusz Komorek<br>Kaltenbergen 4<br>22117 Hamburg<br>E-Mail: <a href="mailto:mateuszkomorek@yahoo.com">mateuszkomorek@yahoo.com</a></p>
+    <p>Diese Seite ist ein unverbindlicher Entwurf von Mateusz Komorek für Monsieur Alfons, Holstenplatz 14, 22765 Hamburg. Sie ist keine offizielle Website des Ladens und wird nach 30 Tagen offline genommen.</p>
+  </div>
+</section>
+<section class="unterseite" id="datenschutz" aria-label="Datenschutz">
+  <div class="wrap spalte">
+    <p><a href="#start">← Zurück zur Startseite</a></p>
+    <h2 class="titel">Datenschutz</h2>
+    <p>Dieser Entwurf setzt keine Cookies und erhebt keine Daten. Schriften und Bilder liegen auf demselben Server wie die Seite.</p>
+    <h3>Google Maps</h3>
+    <p>Die Karte wird erst geladen, wenn Sie auf „Karte laden“ klicken. Dann werden Daten an Google übertragen.</p>
+    <h3>Kontakt</h3>
+    <p>Mateusz Komorek, Kaltenbergen 4, 22117 Hamburg, <a href="mailto:mateuszkomorek@yahoo.com">mateuszkomorek@yahoo.com</a></p>
+  </div>
+</section>
+</main>
+
+<!-- 8 · Abschied -->
+<footer class="abschied">
+  <div class="wrap">
+    <p class="gross">À bientôt am Holstenplatz.</p>
+    <p>Monsieur Alfons · Holstenplatz 14 · 22765 Hamburg · <a href="tel:+49404322634" style="color:inherit">040 4322634</a></p>
+    <div class="fuss">
+      <span>© 2026 Monsieur Alfons</span>
+      <nav><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
+      <span>Unverbindlicher Entwurf von Mateusz Komorek – keine offizielle Website von Monsieur Alfons.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="leiste">
+  <a class="l1" href="tel:+49404322634"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
+  <a class="l2" href="https://www.google.com/maps/dir/?api=1&amp;destination=Monsieur+Alfons,+Holstenplatz+14,+22765+Hamburg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
+</div>
+
+<script>
+(function(){
+  var b=document.body; b.classList.remove('nojs');
+  if(location.search.indexOf('statisch')>-1) b.classList.add('statisch');
+  var kopf=document.getElementById('kopf');
+  function sc(){kopf.classList.toggle('voll',scrollY>40)} addEventListener('scroll',sc,{passive:true}); sc();
+  var m=document.getElementById('menue'),bu=document.getElementById('burger'),zu=document.getElementById('zu');
+  function auf(){m.classList.add('offen');bu.setAttribute('aria-expanded','true');zu.focus()}
+  function schl(){m.classList.remove('offen');bu.setAttribute('aria-expanded','false');bu.focus()}
+  bu.addEventListener('click',auf); zu.addEventListener('click',schl);
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('offen');bu.setAttribute('aria-expanded','false')})});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('offen'))schl()});
+  var navs=document.querySelectorAll('.nav a');
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navs.forEach(function(a){a.classList.toggle('aktiv',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    ['karte','stimmen','besuch','fragen'].forEach(function(id){io2.observe(document.getElementById(id))});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rein').forEach(function(el){io.observe(el)});
+  } else {document.querySelectorAll('.rein').forEach(function(el){el.classList.add('da')})}
+  function hh(){var p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});var t={'So':0,'Mo':1,'Di':2,'Mi':3,'Do':4,'Fr':5,'Sa':6}[o.weekday.replace('.','')];return {t:t,m:parseInt(o.hour,10)*60+parseInt(o.minute,10)}}
+  var j=hh(),st=document.getElementById('status'),txt=st.querySelector('span');
+  var row=document.querySelector('#zeiten tr[data-t="'+j.t+'"]'); if(row) row.classList.add('heute');
+  var tag=j.t!==1;
+  if(tag&&j.m>=720&&j.m<1380){st.classList.add('auf');txt.textContent='Jetzt geöffnet · bis 23 Uhr'}
+  else if(tag&&j.m<720){txt.textContent='Geschlossen · öffnet heute um 12 Uhr'}
+  else {txt.textContent='Geschlossen · öffnet '+(j.t===0||j.t===1?'Dienstag':'morgen')+' um 12 Uhr'}
+  document.getElementById('karte-laden').addEventListener('click',function(){var k=document.getElementById('kartenbox');k.innerHTML='<iframe title="Karte: Holstenplatz 14" src="https://www.google.com/maps?q=Monsieur+Alfons,+Holstenplatz+14,+22765+Hamburg&output=embed" loading="lazy"></iframe>'});
+  function route(){var h=location.hash.slice(1);var sub=(h==='impressum'||h==='datenschutz');b.classList.toggle('sub',sub);document.querySelectorAll('.unterseite').forEach(function(s){s.classList.toggle('zeigen',s.id===h)});if(sub)scrollTo(0,0)}
+  addEventListener('hashchange',route); route();
+})();
+</script>
+</body>
+</html>

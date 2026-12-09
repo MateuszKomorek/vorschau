@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DK Hairlounge · Barber-Meisterbetrieb in der Sternschanze</title>
+<meta name="description" content="DK Hairlounge in der Susannenstraße 39, Hamburg-Sternschanze: Friseur-Meisterbetrieb für Haarschnitt, Fade und Bartrasur. Oft ohne Termin. 5,0 Sterne bei Google.">
+<link rel="canonical" href="https://mateuszkomorek.github.io/vorschau/dk-hairlounge-3jbe/">
+<meta property="og:title" content="DK Hairlounge · Meisterbetrieb in der Sternschanze">
+<meta property="og:description" content="Haarschnitt, Fade, Bartrasur – Mo–Fr 9–20 Uhr, Sa 10–20 Uhr. Oft ohne Termin.">
+<meta property="og:url" content="https://mateuszkomorek.github.io/vorschau/dk-hairlounge-3jbe/">
+<meta property="og:image" content="https://mateuszkomorek.github.io/vorschau/dk-hairlounge-3jbe/img/fassade.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151515'/%3E%3Ctext x='32' y='43' font-family='Impact,sans-serif' font-size='30' fill='%23f1efe9' text-anchor='middle'%3EDK%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"HairSalon","@id":"https://mateuszkomorek.github.io/vorschau/dk-hairlounge-3jbe/#salon","name":"DK Hairlounge (Meisterbetrieb)","url":"https://mateuszkomorek.github.io/vorschau/dk-hairlounge-3jbe/","image":"https://mateuszkomorek.github.io/vorschau/dk-hairlounge-3jbe/img/fassade.jpg","telephone":"+4917659682400",
+"address":{"@type":"PostalAddress","streetAddress":"Susannenstraße 39","postalCode":"20357","addressLocality":"Hamburg","addressCountry":"DE"},
+"geo":{"@type":"GeoCoordinates","latitude":53.562073,"longitude":9.962592},
+"openingHoursSpecification":[
+{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"20:00"}],
+"sameAs":["https://www.google.com/maps?cid=11560570955237336019"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Brauche ich einen Termin bei DK Hairlounge?","acceptedAnswer":{"@type":"Answer","text":"Nicht unbedingt. Viele Kunden kommen ohne Termin und sind sofort dran. Wer sichergehen will, ruft kurz vorher an: 0176 59682400."}},
+{"@type":"Question","name":"Gibt es auch Bartrasur?","acceptedAnswer":{"@type":"Answer","text":"Ja, Haarschnitt und Bartrasur gehören zum Angebot."}},
+{"@type":"Question","name":"Wann hat DK Hairlounge geöffnet?","acceptedAnswer":{"@type":"Answer","text":"Montag bis Freitag 9 bis 20 Uhr, Samstag 10 bis 20 Uhr, Sonntag geschlossen."}}]}
+]}
+</script>
+<style>
+/* Regie: DK Hairlounge · Leitidee „Viel Sein, kein Schein.“ (Kundenwort) – Handwerk statt Show
+   Stil: hochwertig + clean, Register roh und handwerklich (eckig, Großbuchstaben)
+   Regler: Varianz 3 · Motion 2 · Dichte 3 */
+@font-face{font-family:"Anton";src:url(fonts/display.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(fonts/text.woff) format("woff");font-weight:300 800;font-stretch:75% 100%;font-display:swap}
+:root{
+  /* Rohfarben aus dem Laden */
+  --schild:#151515;        /* schwarzes Ladenschild, gemessen #141413 */
+  --schild-2:#1f2122;      /* Schaufenster bei Nacht */
+  --kreide:#f1efe9;        /* weiße Schrift im Logo, leicht gewärmt */
+  --kreide-2:#e4e1d8;
+  --markise:#42749b;       /* blau-weiß gestreifte Markise, gemessen */
+  --markise-hell:#9cc0dc;  /* Markisen-Blau für Text auf Schwarz */
+  --stein:#8a8780;         /* Sandstein der Fassade */
+  /* Rollen */
+  --bg:var(--schild); --surface:var(--schild-2); --text:var(--kreide); --text-soft:#c3c0b8;
+  --border:#34373a; --primary:var(--markise); --on-primary:#ffffff; --ring:var(--markise-hell);
+  --hell:var(--kreide); --on-hell:var(--schild); --on-hell-soft:#4a4a48; --hell-linie:#cfcbc1;
+  --stern:#e8c15a; --offen:#6fbf7d;
+  /* Typo */
+  --f-display:"Anton",Impact,sans-serif; --f-text:"Open Sans",system-ui,sans-serif;
+  --t-display:clamp(3rem,8vw,6.4rem); --t-h2:clamp(2.2rem,5vw,3.8rem); --t-h3:1.25rem; --t-body:1.0625rem; --t-small:.875rem; --t-label:.75rem;
+  --section-y:clamp(80px,11vw,136px); --gutter:clamp(20px,4vw,40px); --container:1160px; --lese:62ch;
+  --r:0px;
+  --ease-out:cubic-bezier(.22,1,.36,1); --dur-ui:170ms; --dur-reveal:600ms;
+  --kopf-h:68px; --streifen:repeating-linear-gradient(90deg,var(--markise) 0 18px,var(--kreide) 18px 36px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--stein) var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-body)/1.7 var(--f-text);overflow-x:clip;caret-color:var(--primary);accent-color:var(--primary);letter-spacing:.005em}
+::selection{background:var(--primary);color:var(--on-primary)}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--hell);color:var(--on-hell);padding:10px 14px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.lese{max-width:var(--lese);margin:0 auto;padding:0 var(--gutter)}
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
+.js .rv.da{opacity:1;transform:none}
+/* Detail-Moment: der Markisen-Streifen – einziges Muster, kommt von der Markise über der Tür */
+.streifen{height:10px;background:var(--streifen)}
+
+/* Buttons: eckig, Großbuchstaben – wie das Schild */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:0 24px;border-radius:var(--r);border:2px solid var(--primary);background:var(--primary);color:var(--on-primary);font:700 .82rem/1 var(--f-text);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out),border-color var(--dur-ui),transform var(--dur-ui) var(--ease-out)}
+.btn.kontur{background:transparent;color:var(--text);border-color:var(--text)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:var(--kreide);border-color:var(--kreide);color:var(--schild)}.btn.kontur:hover{background:var(--kreide);color:var(--schild)}}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Header */
+.kopf{position:fixed;inset:var(--hinweis-h,0px) 0 auto;z-index:50;height:var(--kopf-h);display:flex;align-items:center;transition:background var(--dur-ui) var(--ease-out),height var(--dur-ui) var(--ease-out)}
+.kopf.zu{top:0;--kopf-h:58px;background:rgba(21,21,21,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--border)}
+.kopf .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px}
+.marke{font:400 1.6rem/1 var(--f-display);text-decoration:none;letter-spacing:.04em;text-transform:uppercase}
+.marke small{display:block;font:600 .58rem/1 var(--f-text);letter-spacing:.28em;margin-top:4px;color:var(--text-soft)}
+.nav{display:none;gap:28px;align-items:center}
+.nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+@media (hover:hover){.nav a:not(.btn):hover{color:var(--markise-hell)}}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--text);cursor:pointer}
+.icon-btn svg{width:24px;height:24px}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px 0}
+@media (min-width:900px){.nav{display:flex}.kopf .burger,.kopf .tel-icon{display:none}}
+@media (max-width:899px){.kopf .wrap{display:grid;grid-template-columns:44px 1fr 44px}.marke{text-align:center}}
+.menu{position:fixed;inset:0;z-index:60;background:var(--schild);padding:24px var(--gutter);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.98);transform-origin:top left;transition:opacity var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out),visibility 0s var(--dur-ui)}
+.menu.offen{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.menu nav{display:flex;flex-direction:column;gap:4px;margin-top:40px}
+.menu nav a{font:400 2.6rem/1.2 var(--f-display);text-transform:uppercase;text-decoration:none}
+.menu .status{margin-top:auto}
+.entwurf{position:relative;z-index:55;background:var(--surface);text-align:center;font-size:.75rem;line-height:1.35;padding:7px var(--gutter);color:var(--text-soft)}
+
+/* 1 · Hero – Aufgabe: Barber, Meisterbetrieb, Sternschanze, offen? Foto der echten Ladentür */
+.hero{position:relative;display:grid;align-items:end}
+.hero-bild{position:relative;height:max(300px,44svh);overflow:hidden}
+.hero-bild img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,21,21,.55) 0%,rgba(21,21,21,0) 30%,rgba(21,21,21,0) 72%,rgba(21,21,21,1) 100%)}
+.hero-text{position:relative;padding:4px var(--gutter) calc(30px + var(--leiste-h));text-align:center}
+.hero .ort{font:600 var(--t-label)/1 var(--f-text);letter-spacing:.26em;text-transform:uppercase;color:var(--markise-hell)}
+.hero h1{font-size:var(--t-display);margin-top:12px}
+@media (max-width:899px){.hero h1{font-size:clamp(2.8rem,13vw,3.6rem)}.sterne{margin:16px auto 18px}}
+.hero h1 span{display:block;font:400 clamp(1rem,1.8vw,1.2rem)/1.45 var(--f-text);text-transform:none;letter-spacing:0;margin-top:14px;color:var(--text-soft)}
+.sterne{display:flex;flex-direction:column;align-items:center;gap:4px;margin:22px auto 24px;font-size:.9rem}
+.sterne .s{display:flex;gap:3px;color:var(--stern)}
+.sterne svg{width:18px;height:18px}
+.hero .knoepfe{display:flex;flex-direction:column;gap:10px}
+.hero .status{display:block;margin-top:16px;font-size:.9rem}
+@media (min-width:900px){
+  .hero{min-height:auto;grid-template-columns:5fr 6fr;align-items:stretch;padding-top:var(--kopf-h)}
+  .hero-bild{position:relative;inset:auto;height:auto;min-height:calc(100svh - var(--kopf-h) - var(--hinweis-h,0px))}
+  .hero-bild img{position:absolute;inset:0}
+  .hero-bild::after{background:linear-gradient(90deg,rgba(21,21,21,0) 70%,rgba(21,21,21,1) 100%)}
+  .hero-text{align-self:center;padding:60px var(--gutter) 60px 64px;text-align:left}
+  .sterne{align-items:flex-start;margin-left:0}
+  .hero .knoepfe{flex-direction:row}
+}
+.status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--stein);margin-right:8px;vertical-align:middle}
+.status.offen::before{background:var(--offen)}
+
+/* 2 · Credo – zentriertes Statement aus einer Kundenbewertung */
+.credo{padding:var(--section-y) 0;text-align:center}
+.credo blockquote{margin:0}
+.credo p.gross{font:400 clamp(3.4rem,11vw,8.5rem)/.95 var(--f-display);text-transform:uppercase;margin:0}
+.credo p.gross em{font-style:normal;color:var(--markise-hell)}
+.credo cite{display:block;margin-top:22px;font-style:normal;font-size:var(--t-small);color:var(--text-soft)}
+.credo .text{max-width:54ch;margin:44px auto 0;color:var(--text-soft)}
+
+/* 3 · Leistungen – Liste wie eine Preistafel im Laden, ohne erfundene Preise */
+.leistungen{background:var(--hell);color:var(--on-hell);padding:var(--section-y) 0}
+.leistungen .wrap{display:grid;gap:40px}
+.leistungen h2{font-size:var(--t-h2)}
+.leistungen .vorspann{color:var(--on-hell-soft);max-width:40ch;margin-top:16px}
+.liste{list-style:none;margin:0;padding:0;border-top:2px solid var(--on-hell)}
+.liste li{display:grid;grid-template-columns:1fr;gap:6px;padding:22px 0;border-bottom:1px solid var(--hell-linie)}
+.liste h3{font-size:clamp(1.6rem,3vw,2.2rem)}
+.liste p{margin:0;color:var(--on-hell-soft)}
+.leistungen .preis{font-size:var(--t-small);color:var(--on-hell-soft);margin-top:20px}
+.leistungen .btn{border-color:var(--on-hell);background:var(--on-hell);color:var(--hell)}
+@media (hover:hover){.leistungen .btn:hover{background:var(--markise);border-color:var(--markise);color:var(--on-primary)}}
+@media (min-width:900px){.leistungen .wrap{grid-template-columns:4fr 7fr;gap:80px}.leistungen .kopfteil{position:sticky;top:120px;align-self:start}}
+
+/* 4 · Ohne Termin – geteilt, Live-Status als Beweis, zwei Kundensätze */
+.spontan{padding:var(--section-y) 0}
+.spontan .wrap{display:grid;gap:44px;align-items:center}
+.spontan h2{font-size:var(--t-h2)}
+.spontan h2 em{font-style:normal;color:var(--markise-hell);display:block}
+.spontan .status{font-size:1.1rem;margin:22px 0}
+.belege{display:grid;gap:22px}
+.belege blockquote{margin:0;padding:22px 24px;border:1px solid var(--border)}
+.belege p{margin:0 0 8px}
+.belege cite{font-style:normal;font-size:var(--t-small);color:var(--text-soft)}
+@media (min-width:900px){.spontan .wrap{grid-template-columns:1fr 1fr;gap:80px}}
+
+/* 5 · Meisterbetrieb – großes Zitat auf Markisen-Blau */
+.meister{background:var(--markise);color:var(--on-primary);padding:var(--section-y) 0;text-align:center}
+.meister .label{font:700 var(--t-label)/1 var(--f-text);letter-spacing:.26em;text-transform:uppercase}
+.meister p.zitat{font:400 clamp(1.9rem,4.4vw,3.4rem)/1.1 var(--f-display);text-transform:uppercase;max-width:22ch;margin:24px auto 0}
+.meister cite{display:block;font-style:normal;margin-top:22px;font-size:var(--t-small)}
+.meister .gesamt{margin-top:36px}
+.meister .gesamt a{color:inherit}
+
+/* 6 · Fragen */
+.fragen{padding:var(--section-y) 0}
+.fragen h2{font-size:var(--t-h2);margin-bottom:28px}
+details{border-top:1px solid var(--border)}
+details:last-of-type{border-bottom:1px solid var(--border)}
+summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--markise-hell);transition:transform var(--dur-ui) var(--ease-out)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--text-soft);padding-bottom:12px}
+
+/* 7 · Besuch – Adresse groß, Zeiten einmal */
+.besuch{background:var(--surface);padding:var(--section-y) 0}
+.besuch .wrap{display:grid;gap:48px}
+.besuch .adresse{font-size:clamp(2.4rem,5.4vw,4.2rem)}
+.besuch .adresse small{display:block;font:400 1.02rem/1.5 var(--f-text);text-transform:none;letter-spacing:0;color:var(--text-soft);margin-top:12px}
+.zeiten{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:28px 0}
+.zeiten td{padding:9px 0;border-bottom:1px solid var(--border)}
+.zeiten td:last-child{text-align:right}
+.zeiten tr.heute td{color:var(--markise-hell);font-weight:700}
+.besuch .knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.karte{position:relative;min-height:320px;overflow:hidden;background:var(--schild);border:1px solid var(--border);display:grid;place-items:center;text-align:center;padding:24px}
+.karte iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.karte p{color:var(--text-soft);font-size:var(--t-small);max-width:34ch;margin:12px auto 18px}
+@media (min-width:900px){.besuch .wrap{grid-template-columns:1fr 1fr;gap:72px;align-items:start}}
+
+/* 8 · Abschied */
+.abschied{padding:calc(var(--section-y)*.8) 0;text-align:center}
+.abschied p.gross{font:400 clamp(2.6rem,7vw,5.4rem)/1 var(--f-display);text-transform:uppercase;margin:0 0 26px}
+footer{border-top:1px solid var(--border);padding:32px 0 calc(32px + var(--leiste-h));font-size:var(--t-small);color:var(--text-soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+.aktion{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:1fr 1fr}
+.aktion a{min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:700 .85rem/1 var(--f-text);letter-spacing:.1em;text-transform:uppercase}
+.aktion a:first-child{background:var(--markise);color:var(--on-primary)}
+.aktion a:last-child{background:var(--kreide);color:var(--schild)}
+.aktion svg{width:18px;height:18px}
+:root{--leiste-h:56px}
+@media (min-width:900px){.aktion{display:none}:root{--leiste-h:0px}}
+.unterseite{padding:calc(var(--kopf-h) + 48px) 0 80px;min-height:80vh}
+.unterseite h2{font-size:var(--t-h2);margin:24px 0}
+.unterseite h3{font-size:var(--t-h3);margin:28px 0 8px;letter-spacing:.04em}
+.zurueck{display:inline-flex;min-height:44px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="entwurf">Unverbindlicher Entwurf von Mateusz Komorek für DK Hairlounge – keine offizielle Website.</div>
+<header class="kopf">
+  <div class="wrap">
+    <button class="icon-btn burger" type="button" data-menu-auf aria-controls="menu" aria-expanded="false" aria-label="Menü öffnen"><span aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <a class="marke" href="#top">DK Hairlounge<small>Meisterbetrieb</small></a>
+    <nav class="nav" aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a><a href="#spontan">Ohne Termin</a><a href="#besuch">Besuch</a>
+      <a class="btn" href="tel:+4917659682400">Anrufen</a>
+    </nav>
+    <a class="icon-btn tel-icon" href="tel:+4917659682400" aria-label="DK Hairlounge anrufen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menü">
+  <button class="icon-btn" type="button" data-menu-zu aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav aria-label="Mobiles Menü"><a href="#leistungen">Leistungen</a><a href="#spontan">Ohne Termin</a><a href="#fragen">Fragen</a><a href="#besuch">Besuch</a></nav>
+  <p class="status" data-status>Mo–Fr 9–20 Uhr · Sa 10–20 Uhr</p>
+</div>
+
+<main id="start">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-bild"><img src="img/fassade.jpg" alt="Eingang von DK Hairlounge in der Susannenstraße 39: schwarzes Schild mit weißem Logo, blau-weiße Markise, Barber-Stange neben der Tür" width="701" height="935" fetchpriority="high"></div>
+    <div class="hero-text" id="inhalt">
+      <p class="ort">Susannenstraße 39 · Sternschanze</p>
+      <h1 id="h1">DK Hairlounge<span>Friseur- und Barber-Meisterbetrieb in der Sternschanze – Haarschnitt, Fade und Bartrasur, oft ohne Termin.</span></h1>
+      <div class="sterne">
+        <span class="s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></span>
+        <a href="https://www.google.com/maps?cid=11560570955237336019" target="_blank" rel="noopener">5,0 von 5 · 88 Google-Bewertungen (Stand Dezember 2026)</a>
+      </div>
+      <div class="knoepfe">
+        <a class="btn" href="tel:+4917659682400"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Jetzt anrufen</a>
+        <a class="btn kontur" href="https://www.google.com/maps/dir/?api=1&amp;destination=DK+Hairlounge+Susannenstra%C3%9Fe+39+20357+Hamburg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Route planen</a>
+      </div>
+      <span class="status" data-status>Mo–Fr 9–20 Uhr · Sa 10–20 Uhr</span>
+    </div>
+  </section>
+  <div class="streifen" aria-hidden="true"></div>
+
+  <section class="credo" aria-label="Unser Anspruch">
+    <div class="wrap rv">
+      <blockquote>
+        <p class="gross">Viel Sein,<br><em>kein Schein.</em></p>
+        <cite>Aus einer Google-Bewertung – passender kann man es nicht sagen.</cite>
+      </blockquote>
+      <p class="text">DK Hairlounge ist ein Friseur-Meisterbetrieb in der Susannenstraße, mitten in der Sternschanze. Hier geht es um saubere Schnitte, klare Konturen und eine ordentliche Rasur – ohne viel Drumherum. Kunden schreiben, dass sie hier einen „sehr sauberen Taper“ bekommen, „ohne viel Reden“.</p>
+    </div>
+  </section>
+
+  <section class="leistungen" id="leistungen" aria-labelledby="leist-h">
+    <div class="wrap">
+      <div class="kopfteil rv">
+        <h2 id="leist-h">Was wir machen</h2>
+        <p class="vorspann">Haare und Bart, sauber und ohne Umwege – vom klassischen Schnitt bis zur Rasur.</p>
+      </div>
+      <div>
+        <ul class="liste">
+          <li class="rv"><h3>Haarschnitt</h3><p>Klassisch oder modern, mit Beratung, wenn Sie sie wollen – und ohne, wenn Sie genau wissen, was Sie möchten.</p></li>
+          <li class="rv"><h3>Fade und Taper</h3><p>Weiche Übergänge an Seiten und Nacken. Genau dafür loben Kunden den Laden in ihren Bewertungen.</p></li>
+          <li class="rv"><h3>Bartrasur</h3><p>Bart in Form bringen oder glatt rasieren, mit klaren Konturen.</p></li>
+          <li class="rv"><h3>Haarschnitt und Bart</h3><p>Beides in einem Termin – oder spontan, wenn gerade ein Stuhl frei ist.</p></li>
+        </ul>
+        <p class="preis rv">Preise und Dauer nennen wir Ihnen gern am Telefon oder direkt im Laden. <!-- TODO: Preisliste vom Inhaber einholen --></p>
+        <a class="btn rv" href="tel:+4917659682400">Jetzt anrufen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="spontan" id="spontan" aria-labelledby="spontan-h">
+    <div class="wrap">
+      <div class="rv">
+        <h2 id="spontan-h">Ohne Termin? <em>Oft sofort dran.</em></h2>
+        <p class="status" data-status>Mo–Fr 9–20 Uhr · Sa 10–20 Uhr</p>
+        <p>Viele Kunden kommen einfach vorbei und sitzen kurz darauf auf dem Stuhl. Wer sichergehen will, ruft vorher an und fragt, ob gerade frei ist.</p>
+        <a class="btn" href="tel:+4917659682400">Kurz fragen, ob frei ist</a>
+      </div>
+      <div class="belege">
+        <blockquote class="rv"><p>„Konnte ohne Termin direkt drankommen. Personal ist sehr freundlich und der Haarschnitt war sehr gut.“</p><cite>Google-Bewertung, 5 Sterne</cite></blockquote>
+        <blockquote class="rv"><p>„Ich kam hier heute ohne Termin sofort dran. Der Haarschnitt und die Bartrasur waren sehr gut und professionell.“</p><cite>Google-Bewertung, 5 Sterne</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="meister" aria-labelledby="meister-h">
+    <div class="wrap rv">
+      <h2 id="meister-h" class="label">Meisterbetrieb</h2>
+      <blockquote style="margin:0">
+        <p class="zitat">„Wirklich professionelle Friseure, die ihr Handwerk verstehen. Ein top geführter Meisterbetrieb.“</p>
+        <cite>Google-Bewertung, 5 Sterne</cite>
+      </blockquote>
+      <p class="gesamt">5,0 von 5 bei 88 <a href="https://www.google.com/maps?cid=11560570955237336019" target="_blank" rel="noopener">Google-Bewertungen</a> (Stand Dezember 2026)</p>
+    </div>
+  </section>
+  <div class="streifen" aria-hidden="true"></div>
+
+  <section class="fragen" id="fragen" aria-labelledby="fragen-h">
+    <div class="lese">
+      <h2 id="fragen-h">Kurz gefragt</h2>
+      <details><summary>Brauche ich einen Termin?</summary><p>Nicht unbedingt. Viele Kunden kommen ohne Termin und sind sofort dran. Wer sichergehen will, ruft kurz vorher an: 0176 59682400.</p></details>
+      <details><summary>Gibt es auch Bartrasur?</summary><p>Ja. Haarschnitt und Bartrasur gehören zum Angebot, auch zusammen.</p></details>
+      <details><summary>Ist samstags geöffnet?</summary><p>Ja, samstags von 10 bis 20 Uhr. Sonntags ist geschlossen.</p></details>
+      <details><summary>Was kostet ein Haarschnitt?</summary><p>Die aktuellen Preise nennen wir Ihnen am Telefon oder im Laden.</p></details>
+    </div>
+  </section>
+
+  <section class="besuch" id="besuch" aria-labelledby="besuch-h">
+    <div class="wrap">
+      <div>
+        <h2 id="besuch-h" class="adresse">Susannenstraße 39<small>20357 Hamburg-Sternschanze · wenige Gehminuten von S- und U-Bahn Sternschanze</small></h2>
+        <table class="zeiten" aria-label="Öffnungszeiten">
+          <tr data-tag="1"><td>Montag</td><td>9:00–20:00</td></tr>
+          <tr data-tag="2"><td>Dienstag</td><td>9:00–20:00</td></tr>
+          <tr data-tag="3"><td>Mittwoch</td><td>9:00–20:00</td></tr>
+          <tr data-tag="4"><td>Donnerstag</td><td>9:00–20:00</td></tr>
+          <tr data-tag="5"><td>Freitag</td><td>9:00–20:00</td></tr>
+          <tr data-tag="6"><td>Samstag</td><td>10:00–20:00</td></tr>
+          <tr data-tag="0"><td>Sonntag</td><td>geschlossen</td></tr>
+        </table>
+        <p class="status" data-status data-zeiten='[null,[9,20],[9,20],[9,20],[9,20],[9,20],[10,20]]'>Mo–Fr 9–20 Uhr · Sa 10–20 Uhr</p>
+        <div class="knoepfe">
+          <a class="btn" href="tel:+4917659682400">0176 59682400</a>
+          <a class="btn kontur" href="https://www.google.com/maps/dir/?api=1&amp;destination=DK+Hairlounge+Susannenstra%C3%9Fe+39+20357+Hamburg" target="_blank" rel="noopener">Route planen</a>
+        </div>
+      </div>
+      <div class="karte">
+        <div>
+          <strong>Karte</strong>
+          <p>Die Karte wird erst nach Ihrem Klick von Google Maps geladen.</p>
+          <button class="btn" type="button" data-karte="https://www.google.com/maps?q=DK+Hairlounge,+Susannenstra%C3%9Fe+39,+20357+Hamburg&amp;output=embed">Karte laden</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschied" aria-label="Abschied">
+    <div class="wrap rv">
+      <p class="gross">Bis zum nächsten Schnitt.</p>
+      <a class="btn" href="tel:+4917659682400">Jetzt anrufen</a>
+    </div>
+  </section>
+</main>
+
+<section class="unterseite" data-seite="impressum" id="impressum" hidden aria-labelledby="imp-h">
+  <div class="lese">
+    <a class="zurueck" href="#top">← Zurück zur Startseite</a>
+    <h2 id="imp-h">Impressum</h2>
+    <p><strong>Hinweis:</strong> Diese Seite ist ein unverbindlicher Entwurf von Mateusz Komorek für DK Hairlounge – keine offizielle Website. Sie wurde nicht vom Betrieb beauftragt oder veröffentlicht.</p>
+    <h3>Verantwortlich für diesen Entwurf</h3>
+    <p>Mateusz Komorek<br>Kaltenbergen 4<br>22117 Hamburg<br>E-Mail: <a href="mailto:mateuszkomorek@yahoo.com">mateuszkomorek@yahoo.com</a><br>Web: <a href="https://mateuszkomorek.de">mateuszkomorek.de</a></p>
+    <h3>Angaben zum Betrieb</h3>
+    <p>DK Hairlounge<br>Susannenstraße 39, 20357 Hamburg<br>Telefon: <a href="tel:+4917659682400">0176 59682400</a><br>Die Angaben stammen aus dem öffentlichen Google-Profil (Stand Dezember 2026).</p>
+  </div>
+</section>
+<section class="unterseite" data-seite="datenschutz" id="datenschutz" hidden aria-labelledby="ds-h">
+  <div class="lese">
+    <a class="zurueck" href="#top">← Zurück zur Startseite</a>
+    <h2 id="ds-h">Datenschutz</h2>
+    <p>Dieser Entwurf setzt keine Cookies, nutzt keine Statistik und lädt Schriften und Bilder vom selben Server. Es gibt kein Formular, es werden keine Daten verschickt.</p>
+    <p>Erst wenn Sie auf „Karte laden“ tippen, wird Google Maps eingebunden. Dabei überträgt Ihr Browser Daten (z. B. Ihre IP-Adresse) an Google. Ohne diesen Klick findet keine Verbindung zu Google statt.</p>
+    <p>Verantwortlich für diesen Entwurf: Mateusz Komorek, Kaltenbergen 4, 22117 Hamburg, <a href="mailto:mateuszkomorek@yahoo.com">mateuszkomorek@yahoo.com</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-jahr>2026</span> DK Hairlounge · Susannenstraße 39 · 20357 Hamburg</span>
+    <nav aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
+    <span style="flex-basis:100%">Unverbindlicher Entwurf von Mateusz Komorek – keine offizielle Website von DK Hairlounge.</span>
+  </div>
+</footer>
+<div class="aktion">
+  <a href="tel:+4917659682400"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=DK+Hairlounge+Susannenstra%C3%9Fe+39+20357+Hamburg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Route</a>
+</div>
+<script>
+/* Basis: Header, Menü, Unterseiten, Live-Status, Einblenden, Karte – Verhalten ohne Aussehen */
+(function(){
+  var d=document, h=d.documentElement, q=location.search;
+  var statisch = /standbild|statisch/.test(q) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  h.classList.add('js'); if(statisch) h.classList.add('statisch');
+  /* Hinweiszeile oben: Header sitzt darunter, bis gescrollt wird */
+  var hw=d.querySelector('.entwurf'); function hwm(){ if(hw) h.style.setProperty('--hinweis-h',hw.offsetHeight+'px'); } hwm(); addEventListener('resize',hwm);
+  /* Header kompakter beim Scrollen */
+  var kopf=d.querySelector('.kopf');
+  function sc(){ if(kopf) kopf.classList.toggle('zu', scrollY>(hw?hw.offsetHeight:0)+20); }
+  addEventListener('scroll',sc,{passive:true}); sc();
+  /* Vollbild-Menü */
+  var menu=d.getElementById('menu'), auf=d.querySelector('[data-menu-auf]'), zu=d.querySelector('[data-menu-zu]');
+  function menuZu(){ if(!menu) return; menu.classList.remove('offen'); menu.setAttribute('aria-hidden','true'); auf&&auf.setAttribute('aria-expanded','false'); d.body.style.overflow=''; }
+  function menuAuf(){ menu.classList.add('offen'); menu.setAttribute('aria-hidden','false'); auf.setAttribute('aria-expanded','true'); d.body.style.overflow='hidden'; var a=menu.querySelector('a,button'); a&&a.focus(); }
+  auf&&auf.addEventListener('click',menuAuf); zu&&zu.addEventListener('click',menuZu);
+  menu&&menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',menuZu)});
+  d.addEventListener('keydown',function(e){ if(e.key==='Escape') menuZu(); });
+  /* Unterseiten per Hash */
+  function route(){
+    var id=location.hash.slice(1), seite=id && d.querySelector('[data-seite="'+id+'"]');
+    d.querySelectorAll('[data-seite]').forEach(function(s){s.hidden=true});
+    var main=d.getElementById('start');
+    if(seite){ main.hidden=true; seite.hidden=false; scrollTo(0,0); }
+    else { main.hidden=false; if(id){ var z=d.getElementById(id); z&&z.scrollIntoView(); } }
+  }
+  addEventListener('hashchange',route); route();
+  /* Live-Status in Hamburger Zeit; data-zeiten = JSON [So..Sa] mit [von,bis] in Stunden (bis > 24 = nach Mitternacht) */
+  var el=d.querySelector('[data-zeiten]');
+  if(el){
+    var z=JSON.parse(el.getAttribute('data-zeiten'));
+    var t=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var wt={So:0,Mo:1,Di:2,Mi:3,Do:4,Fr:5,Sa:6}, tag=0, std=0;
+    t.forEach(function(p){ if(p.type==='weekday') tag=wt[p.value.replace('.','')]; if(p.type==='hour') std+= (+p.value%24); if(p.type==='minute') std+= p.value/60; });
+    function f(x){ x=x%24; var hh=Math.floor(x), mm=Math.round((x-hh)*60); return hh+(mm?':'+(mm<10?'0':'')+mm:'')+' Uhr'; }
+    var gestern=z[(tag+6)%7], heute=z[tag], txt, offen=false;
+    if(gestern && gestern[1]>24 && std < gestern[1]-24){ offen=true; txt='Jetzt geöffnet · bis '+f(gestern[1]); }
+    else if(heute && std>=heute[0] && std<heute[1]){ offen=true; txt='Jetzt geöffnet · heute bis '+f(heute[1]); }
+    else if(heute && std<heute[0]){ txt='Geschlossen · öffnet heute um '+f(heute[0]); }
+    else { for(var i=1;i<8;i++){ var n=z[(tag+i)%7]; if(n){ txt='Geschlossen · öffnet '+(i===1?'morgen':['So','Mo','Di','Mi','Do','Fr','Sa'][(tag+i)%7]+'.')+' um '+f(n[0]); break; } } }
+    d.querySelectorAll('[data-status]').forEach(function(s){ s.textContent=txt; s.classList.toggle('offen',offen); });
+    d.querySelectorAll('[data-tag]').forEach(function(r){ if(+r.getAttribute('data-tag')===tag) r.classList.add('heute'); });
+    h.style.setProperty('--jetzt', std);
+    d.dispatchEvent(new CustomEvent('zeit',{detail:{tag:tag,std:std,offen:offen}}));
+  }
+  /* Einblenden */
+  var rv=d.querySelectorAll('.rv');
+  if(statisch || !('IntersectionObserver' in window)){ rv.forEach(function(e){e.classList.add('da')}); }
+  else { var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('da'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px'}); rv.forEach(function(e){io.observe(e)}); }
+  /* Karte erst nach Klick laden (Datenschutz) */
+  d.querySelectorAll('[data-karte]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=d.createElement('iframe'); f.src=b.getAttribute('data-karte'); f.title='Karte'; f.loading='lazy'; f.referrerPolicy='no-referrer-when-downgrade';
+      var box=b.closest('.karte'); box.innerHTML=''; box.appendChild(f);
+    });
+  });
+  /* Jahr im Footer */
+  d.querySelectorAll('[data-jahr]').forEach(function(e){e.textContent=new Date().getFullYear()});
+})();
+</script>
+</body>
+</html>

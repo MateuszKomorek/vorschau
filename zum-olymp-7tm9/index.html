@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Zum Olymp · Griechische Gaststätte in Eimsbüttel</title>
+<meta name="description" content="Gaststätte Zum Olymp, Bismarckstraße 40 in Hamburg-Eimsbüttel: griechische Küche, täglich 17–24 Uhr. Gyros, Souvlaki, Calamari, große Portionen. 040 404481.">
+<link rel="canonical" href="https://mateuszkomorek.github.io/vorschau/zum-olymp-7tm9/">
+<meta property="og:title" content="Zum Olymp · Griechische Gaststätte in Eimsbüttel">
+<meta property="og:description" content="Täglich ab 17 Uhr in der Bismarckstraße 40. Große Portionen, schneller Service, faire Preise.">
+<meta property="og:url" content="https://mateuszkomorek.github.io/vorschau/zum-olymp-7tm9/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/fassade.webp">
+<meta name="theme-color" content="#1f1814">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f4170'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='%23fff' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<!--
+  Vorschau Zum Olymp · Stil: warm + gesellig mit Maß (Mitte, eher ruhig)
+  Regler: Varianz 4 · Motion 3 · Dichte 4
+  Leitidee: „Ab 17 Uhr brennen die Laternen“ – die zwei Laternen über der Tür und das blaue Schild „Zum Olymp“
+  Kernsymbole: blaues Schild (Fassade) · zwei Laternen (Fassade) · der volle Teller (Fotos, Bewertungen)
+-->
+<style>
+@font-face{font-family:"Cardo";src:url(fonts/cardo.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/sourcesans.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{
+  /* Rohfarben mit Namen aus dem Laden */
+  --tuerholz:#1f1814;      /* dunkle Holztür unter dem Vordach */
+  --tuerholz-2:#2a201b;    /* Holz im Schatten */
+  --kalk:#f6f3ec;          /* weiße Fassade */
+  --kalk-soft:#cfc6b8;
+  --schildblau:#2f4170;    /* Schild „Zum Olymp“ */
+  --schildblau-hell:#8397c7;
+  --laterne:#eebc4a;       /* Laternenlicht */
+  --laterne-dunkel:#1f1814;
+  --schild-schwarz:#111111; /* Hamburger Straßenschild */
+  /* Rollen */
+  --bg:var(--tuerholz); --surface:var(--tuerholz-2); --text:var(--kalk); --text-soft:var(--kalk-soft);
+  --primary:var(--laterne); --on-primary:var(--laterne-dunkel); --border:rgba(246,243,236,.16); --ring:var(--laterne);
+  --section-y:clamp(72px,10vw,128px); --gutter:clamp(20px,4vw,40px); --container:1160px; --lese:640px;
+  --r:4px; --header-h:64px;
+  --ease-out:cubic-bezier(.22,1,.36,1); --dur-ui:180ms; --dur-reveal:600ms; --dur-hero:1.4s;
+  --fs-display:clamp(2.2rem,6.4vw,4.6rem); --fs-h2:clamp(1.9rem,4.2vw,3rem); --fs-h3:1.3rem; --fs-body:1.0625rem; --fs-small:.9rem; --fs-label:.78rem;
+  --shadow:0 1px 2px rgba(10,6,4,.4),0 18px 40px -18px rgba(10,6,4,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--schildblau) var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 var(--fs-body)/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+@media(min-width:900px){body{padding-bottom:0}}
+::selection{background:var(--laterne);color:var(--tuerholz)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:"Cardo",Georgia,serif;font-weight:700;line-height:1.12;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--laterne);color:var(--tuerholz);padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.label{font:600 var(--fs-label)/1.2 "Source Sans 3",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--laterne)}
+.hinweis{background:var(--schildblau);color:var(--kalk);font-size:.82rem;text-align:center;padding:7px var(--gutter);line-height:1.4}
+
+/* Buttons: eckig mit feiner Kante – wie das Holz unter dem Vordach */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r);border:1.5px solid transparent;font:600 .98rem/1 "Source Sans 3",sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-voll{background:var(--primary);color:var(--on-primary)}
+.btn-linie{border-color:var(--kalk);color:var(--kalk);background:transparent}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn-voll:hover{background:var(--kalk)}.btn-linie:hover{background:var(--kalk);color:var(--tuerholz)}}
+
+/* Header */
+header.kopf{position:sticky;top:0;z-index:40;height:var(--header-h);transition:background var(--dur-ui) var(--ease-out),height var(--dur-ui) var(--ease-out)}
+header.kopf.fest{background:rgba(31,24,20,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:56px;border-bottom:1px solid var(--border)}
+.kopf .wrap{height:100%;display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
+.marke{font:700 1.45rem/1 "Cardo",serif;text-decoration:none;text-align:center;letter-spacing:.02em}
+.marke small{display:block;font:600 .62rem/1 "Source Sans 3",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--laterne);margin-bottom:4px}
+.icon-btn{width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:var(--kalk);cursor:pointer;border-radius:var(--r)}
+.icon-btn svg{width:22px;height:22px}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px 0}
+.nav-desk{display:none}
+@media(min-width:960px){
+  .kopf .wrap{grid-template-columns:auto 1fr auto;gap:32px}
+  .marke{text-align:left}
+  .burger{display:none}
+  .nav-desk{display:flex;gap:28px;justify-content:center}
+  .nav-desk a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--text-soft);transition:color var(--dur-ui) var(--ease-out)}
+  .nav-desk a.aktiv,.nav-desk a:hover{color:var(--kalk)}
+}
+.menue{position:fixed;inset:0;z-index:60;background:var(--schildblau);display:flex;flex-direction:column;padding:20px var(--gutter);opacity:0;visibility:hidden;transform:scale(.97);transform-origin:24px 24px;transition:opacity var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out),visibility 0s linear var(--dur-ui)}
+.menue.offen{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.menue nav{display:flex;flex-direction:column;gap:6px;margin-top:40px}
+.menue nav a{font:700 2rem/1.3 "Cardo",serif;text-decoration:none;padding:6px 0}
+.menue .zu{align-self:flex-start}
+.menue .unten{margin-top:auto;display:grid;gap:10px}
+
+/* 1 · Hero – Schild und Laternen, ruhiger Zoom */
+.hero{position:relative;min-height:calc(100svh - var(--header-h) - 30px);display:grid;align-items:end;margin-top:calc(var(--header-h) * -1);overflow:hidden}
+.hero-bild{position:absolute;inset:0}
+.hero-bild img{width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:zoom 14s var(--ease-out) both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,24,20,.45) 0%,rgba(31,24,20,0) 22%,rgba(31,24,20,.15) 40%,rgba(31,24,20,.92) 58%,var(--tuerholz) 72%)}
+.hero-text{position:relative;text-align:center;padding:min(37svh,330px) var(--gutter) 36px;max-width:720px;margin:0 auto}
+.hero h1{font-size:var(--fs-display);margin:14px 0 14px}
+.hero-text{text-shadow:0 1px 12px rgba(31,24,20,.6)}
+.hero p.lead{font-size:1.12rem;color:var(--kalk);max-width:34ch;margin:0 auto}
+.sterne{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 20px;font-size:.95rem;color:var(--kalk)}
+.sterne .s{color:var(--laterne);letter-spacing:2px;font-size:1.05rem}
+.sterne a{color:var(--text-soft)}
+.hero .knoepfe{display:grid;gap:10px}
+@media(min-width:900px){
+  .hero{grid-template-columns:1fr minmax(0,440px);gap:40px;align-items:center;min-height:auto;margin-top:0;padding:48px calc((100vw - var(--container))/2 + var(--gutter)) 72px}
+  .hero-bild{position:relative;grid-column:2;grid-row:1;aspect-ratio:356/540;height:auto;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  .hero-bild::after{background:linear-gradient(180deg,transparent 60%,rgba(31,24,20,.35))}
+  .hero-text{grid-column:1;grid-row:1;padding:0;margin:0 auto;max-width:600px}
+  .hero .knoepfe{grid-template-columns:auto auto;justify-content:center}
+}
+
+/* 2 · Laternen-Moment (Detail-Moment): das Licht ist an, wenn geöffnet */
+.laternen{padding:var(--section-y) 0;text-align:center;border-top:1px solid var(--border)}
+.laterne-svg{width:74px;height:auto;margin:0 auto 22px;color:var(--kalk-soft)}
+.laterne-svg .glas{fill:var(--tuerholz-2);transition:fill 1.2s var(--ease-out)}
+.laterne-svg .schein{opacity:0;transition:opacity 1.2s var(--ease-out)}
+.laternen.an .laterne-svg .glas{fill:var(--laterne)}
+.laternen.an .laterne-svg .schein{opacity:.35}
+.laternen h2{font-size:var(--fs-h2);max-width:18ch;margin:0 auto 16px}
+.laternen p{color:var(--text-soft);max-width:46ch;margin:0 auto}
+.status{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0;padding:10px 16px;border:1px solid var(--border);border-radius:var(--r);font-weight:600}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--kalk-soft)}
+.status.offen i{background:var(--laterne)}
+
+/* 3 · Vom Grill – geteilt 60/40, Foto rechts ragt nach oben */
+.grill{padding:0 0 var(--section-y)}
+.grill .wrap{display:grid;gap:36px}
+.grill figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow)}
+.grill h2{font-size:var(--fs-h2);margin-bottom:18px}
+.grill p{color:var(--text-soft);max-width:52ch}
+.grill p+p{margin-top:14px}
+.grill .btn{margin-top:28px}
+@media(min-width:900px){.grill .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:72px}.grill figure{margin-top:-40px}}
+
+/* 4 · Die Karte – blaues Schild als Fläche, typografisch wie eine Tafel */
+.karte{background:var(--schildblau);padding:var(--section-y) 0;position:relative}
+.karte .wrap{display:grid;gap:40px}
+.karte h2{font-size:var(--fs-h2)}
+.karte .einl{color:var(--kalk);opacity:.86;max-width:44ch;margin-top:14px}
+.tafel{list-style:none;border-top:1px solid rgba(246,243,236,.35)}
+.tafel li{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:18px 0 16px;border-bottom:1px solid rgba(246,243,236,.18)}
+.tafel b{font:700 1.35rem/1.2 "Cardo",serif}
+.tafel span{grid-column:1/-1;color:var(--kalk);opacity:.82;font-size:.98rem}
+.tafel em{font-style:normal;font:600 var(--fs-label)/1.6 "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--schildblau-hell)}
+.karte .fuss{font-size:var(--fs-small);opacity:.86;margin-top:22px}
+.karte .salat{display:none}
+@media(min-width:900px){.karte .wrap{grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}.karte .salat{display:block;margin-top:36px;width:72%;height:auto;border-radius:var(--r);aspect-ratio:1/1;object-fit:cover}}
+
+/* 5 · Stimmen – ein großes Zitat, zwei kleine */
+.stimmen{padding:var(--section-y) 0}
+.gross{font:400 clamp(1.7rem,4vw,2.8rem)/1.25 "Cardo",serif;max-width:24ch;margin:0 auto;text-align:center}
+.gross::before{content:"“";display:block;font-size:2.6em;line-height:1;color:var(--laterne);height:.62em;overflow:hidden}
+.quelle{display:block;text-align:center;margin-top:18px;color:var(--text-soft);font-size:var(--fs-small)}
+.klein{display:grid;gap:18px;margin-top:56px;max-width:900px;margin-inline:auto}
+.klein blockquote{padding:22px 0 0;border-top:1px solid var(--border)}
+.klein p{font:400 1.2rem/1.45 "Cardo",serif}
+.klein cite{display:block;margin-top:10px;font-style:normal;color:var(--text-soft);font-size:var(--fs-small)}
+.stimmen .mitte{text-align:center;margin-top:44px}
+@media(min-width:760px){.klein{grid-template-columns:1fr 1fr;gap:48px}}
+
+/* 6 · Besuch – Hamburger Straßenschild als Dreh */
+.besuch{background:var(--surface);padding:var(--section-y) 0}
+.besuch .wrap{display:grid;gap:40px}
+.schild{display:inline-block;background:var(--kalk);color:var(--schild-schwarz);border:3px solid var(--schild-schwarz);outline:3px solid var(--kalk);padding:10px 18px 8px;font:700 clamp(1.4rem,4vw,2rem)/1.05 "Source Sans 3",sans-serif;letter-spacing:.01em}
+.schild small{display:block;font-weight:600;font-size:.42em;letter-spacing:.06em;margin-top:4px}
+.besuch h2{font-size:var(--fs-h2);margin:28px 0 14px}
+.besuch .adr{color:var(--text-soft)}
+.zeiten{list-style:none;margin-top:6px}
+.zeiten li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.zeiten li.heute{color:var(--laterne);font-weight:700}
+.besuch .knoepfe{display:grid;gap:10px;margin-top:28px}
+.karte-platz{border:1px solid var(--border);border-radius:var(--r);min-height:260px;display:grid;place-items:center;text-align:center;padding:28px;background:var(--tuerholz)}
+.karte-platz p{color:var(--text-soft);margin:10px 0 18px;font-size:var(--fs-small)}
+.fakten{margin-top:22px;color:var(--text-soft);font-size:var(--fs-small)}
+@media(min-width:900px){.besuch .wrap{grid-template-columns:1fr 1fr;gap:80px}.besuch .knoepfe{grid-template-columns:auto auto;justify-content:start}}
+
+/* 7 · FAQ – schmale Lesespalte */
+.faq{padding:var(--section-y) 0}
+.faq .wrap{max-width:calc(var(--lese) + 2*var(--gutter))}
+.faq h2{font-size:var(--fs-h2);margin-bottom:24px}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;font-weight:600;font-size:1.08rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:1.5rem;color:var(--laterne);transition:transform var(--dur-ui) var(--ease-out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--text-soft)}
+
+/* 8 · Abschied */
+.abschied{padding:var(--section-y) 0 48px;text-align:center;border-top:1px solid var(--border)}
+.abschied .gr{font:700 clamp(2.4rem,7vw,4.4rem)/1.05 "Cardo",serif}
+.abschied .de{color:var(--text-soft);margin-top:12px}
+footer{padding:36px 0 40px;border-top:1px solid var(--border);color:var(--text-soft);font-size:var(--fs-small)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{display:flex;gap:18px}
+.entwurf{margin-top:16px;width:100%;font-size:.82rem}
+
+/* Unterseiten */
+.unterseite{display:none;padding:56px 0 var(--section-y)}
+.unterseite .wrap{max-width:calc(var(--lese) + 2*var(--gutter))}
+.unterseite .titel{font-size:var(--fs-h2);margin:18px 0 22px}
+.unterseite h2{font-size:1.25rem;margin:26px 0 8px}
+.unterseite p{color:var(--text-soft)}
+body.sub main#start{display:none}
+body.sub .unterseite:target{display:block}
+
+/* Handy-Aktionsleiste */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--tuerholz)}
+.leiste a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font-weight:700;text-decoration:none}
+.leiste a:first-child{background:var(--laterne);color:var(--tuerholz)}
+.leiste a:last-child{background:var(--schildblau);color:var(--kalk)}
+.leiste svg{width:18px;height:18px}
+@media(min-width:900px){.leiste{display:none}}
+
+.rein{opacity:1;transform:none}
+.js .rein{opacity:0;transform:translateY(18px);transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
+.js .rein.da{opacity:1;transform:none}
+section[id]{scroll-margin-top:72px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rein{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Restaurant","@id":"https://mateuszkomorek.github.io/vorschau/zum-olymp-7tm9/#restaurant","name":"Gaststätte Zum Olymp","url":"https://mateuszkomorek.github.io/vorschau/zum-olymp-7tm9/","image":"https://mateuszkomorek.github.io/vorschau/zum-olymp-7tm9/img/fassade.webp","telephone":"+4940404481","servesCuisine":"Griechisch","acceptsReservations":true,
+"address":{"@type":"PostalAddress","streetAddress":"Bismarckstraße 40","postalCode":"20259","addressLocality":"Hamburg","addressRegion":"Hamburg","addressCountry":"DE"},
+"geo":{"@type":"GeoCoordinates","latitude":53.574226,"longitude":9.964348},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"17:00","closes":"23:59"}],
+"hasMap":"https://www.google.com/maps/search/?api=1&query=Gastst%C3%A4tte+Zum+Olymp+Bismarckstra%C3%9Fe+40+Hamburg"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Kann ich einen Tisch reservieren?","acceptedAnswer":{"@type":"Answer","text":"Ja, am einfachsten telefonisch unter 040 404481, ab 17 Uhr."}},
+{"@type":"Question","name":"Gibt es vegetarische Gerichte?","acceptedAnswer":{"@type":"Answer","text":"Ja, auf der Karte stehen auch vegetarische Gerichte."}},
+{"@type":"Question","name":"Ist die Gaststätte rollstuhlgerecht?","acceptedAnswer":{"@type":"Answer","text":"Ja, Eingang und Sitzplätze sind rollstuhlgerecht."}}]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="hinweis">Unverbindlicher Entwurf von Mateusz Komorek für Gaststätte Zum Olymp – keine offizielle Website.</div>
+
+<header class="kopf" id="kopf">
+  <div class="wrap">
+    <button class="icon-btn burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><span></span><span></span><span></span></button>
+    <a class="marke" href="#start"><small>Taverna</small>Zum Olymp</a>
+    <nav class="nav-desk" aria-label="Hauptmenü">
+      <a href="#abends">Abends</a><a href="#kueche">Küche</a><a href="#karte">Karte</a><a href="#stimmen">Gäste</a><a href="#besuch">Besuch</a>
+    </nav>
+    <a class="icon-btn" href="tel:+4940404481" aria-label="Anrufen: 040 404481"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+  </div>
+</header>
+
+<div class="menue" id="menue" role="dialog" aria-modal="true" aria-label="Menü">
+  <button class="icon-btn zu" id="zu" aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <nav>
+    <a href="#abends">Abends</a><a href="#kueche">Küche</a><a href="#karte">Karte</a><a href="#stimmen">Gäste</a><a href="#besuch">Besuch</a><a href="#faq">Fragen</a>
+  </nav>
+  <div class="unten">
+    <a class="btn btn-voll" href="tel:+4940404481">Tisch anfragen · 040 404481</a>
+  </div>
+</div>
+
+<main id="start">
+<!-- 1 · Hero -->
+<section class="hero" id="inhalt">
+  <div class="hero-bild"><img src="img/fassade.webp" alt="Eingang der Gaststätte Zum Olymp mit blauem Schild und zwei leuchtenden Laternen unter dem Holzvordach" width="356" height="540" fetchpriority="high"></div>
+  <div class="hero-text">
+    <span class="label">Bismarckstraße 40 · Eimsbüttel</span>
+    <h1>Griechische Gaststätte in Eimsbüttel</h1>
+    <p class="lead">Jeden Abend ab 17 Uhr: große Portionen, schneller, freundlicher Service und faire Preise.</p>
+    <div class="sterne"><span class="s" aria-hidden="true">★★★★★</span><span><b>4,6</b> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Gastst%C3%A4tte+Zum+Olymp+Bismarckstra%C3%9Fe+40+Hamburg" target="_blank" rel="noopener">424 Google-Bewertungen</a></span></div>
+    <div class="knoepfe">
+      <a class="btn btn-voll" href="tel:+4940404481"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Tisch anfragen</a>
+      <a class="btn btn-linie" href="#karte">Zur Karte</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Laternen-Moment (Detail-Moment) -->
+<section class="laternen" id="abends">
+  <div class="wrap rein">
+    <svg class="laterne-svg" viewBox="0 0 80 120" aria-hidden="true">
+      <circle class="schein" cx="40" cy="70" r="40" fill="var(--laterne)"/>
+      <path d="M40 2v14" stroke="currentColor" stroke-width="3"/>
+      <path d="M26 16h28l-6 12H32z" fill="currentColor"/>
+      <rect class="glas" x="24" y="30" width="32" height="56" rx="2"/>
+      <path d="M24 30h32v56H24zM40 30v56" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M20 86h40l-4 10H24z" fill="currentColor"/>
+    </svg>
+    <h2>Ab 17 Uhr brennen die Laternen.</h2>
+    <p>Sieben Abende die Woche, von 17 Uhr bis Mitternacht. Wer nach der Arbeit griechisch essen will, findet unter dem Holzvordach in der Bismarckstraße einen Platz.</p>
+    <div class="status" id="status" aria-live="polite"><i></i><span>Täglich 17–24 Uhr</span></div>
+  </div>
+</section>
+
+<!-- 3 · Küche: geteilt 60/40 -->
+<section class="grill" id="kueche">
+  <div class="wrap">
+    <div class="rein">
+      <h2>Vom Grill, und zwar reichlich</h2>
+      <p>Gyros und Souvlaki vom Grill, dazu Röstkartoffeln, Zwiebeln und Tzatziki: So sieht ein Abend im Olymp aus. Gäste schreiben vor allem über die großen Portionen und darüber, wie schnell das Essen auf dem Tisch steht.</p>
+      <p>Wer kein Fleisch isst, kommt auch auf seine Kosten: Auf der Karte stehen vegetarische Gerichte und Salate.</p>
+      <a class="btn btn-voll" href="tel:+4940404481">Tisch für heute anfragen</a>
+    </div>
+    <figure class="rein"><img src="img/grillteller.webp" alt="Grillteller mit Gyros, Souvlaki, Röstkartoffeln, Zwiebeln und Tzatziki auf einem Holztisch" width="474" height="630" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- 4 · Karte als Tafel auf Schildblau -->
+<section class="karte" id="karte">
+  <div class="wrap">
+    <div class="rein">
+      <h2>Was Gäste bei uns bestellen</h2>
+      <p class="einl">Ein Auszug aus der Küche. Die vollständige Karte mit Preisen bekommen Sie bei uns am Tisch.</p>
+      <img class="salat" src="img/salat.webp" alt="Gemischter Salat mit Tomate, Gurke und Oliven" width="474" height="630" loading="lazy">
+    </div>
+    <div class="rein">
+      <ul class="tafel">
+        <li><b>Gyros</b><em>vom Grill</em><span>Klassisch mit Zwiebeln, Tzatziki und Beilage.</span></li>
+        <li><b>Souvlaki</b><em>vom Grill</em><span>Gegrillte Spieße, auf Wunsch als Teller mit Röstkartoffeln.</span></li>
+        <li><b>Calamari</b><em>aus der Pfanne</em><span>Eines der Gerichte, die Gäste am häufigsten loben.</span></li>
+        <li><b>Grillteller</b><em>für Hungrige</em><span>Gemischtes vom Grill mit Kartoffeln – die Portionen sind groß.</span></li>
+        <li><b>Vegetarisch &amp; Salate</b><em>ohne Fleisch</em><span>Fragen Sie nach den vegetarischen Gerichten des Tages.</span></li>
+      </ul>
+      <p class="fuss">Hinweise zu Allergenen und Zusatzstoffen erhalten Sie beim Service.</p>
+      <!-- TODO: echte Speisekarte mit Preisen, Zusatzstoffen und Allergenen vom Inhaber einholen -->
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Stimmen -->
+<section class="stimmen" id="stimmen">
+  <div class="wrap">
+    <blockquote class="rein"><p class="gross">Greek food in great quality and huge portions.</p><span class="quelle">Google-Bewertung</span></blockquote>
+    <div class="klein">
+      <blockquote class="rein"><p>„Great price quality ratio and very friendly service.“</p><cite>Google-Bewertung</cite></blockquote>
+      <blockquote class="rein"><p>„The food comes very quickly and it’s very well cooked.“</p><cite>Google-Bewertung</cite></blockquote>
+    </div>
+    <div class="mitte"><a class="btn btn-linie" href="tel:+4940404481">Selbst probieren – Tisch anfragen</a></div>
+  </div>
+</section>
+
+<!-- 6 · Besuch -->
+<section class="besuch" id="besuch">
+  <div class="wrap">
+    <div class="rein">
+      <span class="schild">Bismarckstraße<small>Eimsbüttel · Nr. 40</small></span>
+      <h2>So finden Sie uns</h2>
+      <p class="adr">Gaststätte Zum Olymp<br>Bismarckstraße 40, 20259 Hamburg</p>
+      <ul class="zeiten" aria-label="Öffnungszeiten">
+        <li class="heute"><span>Montag bis Sonntag</span><span>17–24 Uhr</span></li>
+        <li><span>Ruhetag</span><span>keiner</span></li>
+      </ul>
+      <p class="fakten">Eingang und Sitzplätze rollstuhlgerecht.</p>
+      <div class="knoepfe">
+        <a class="btn btn-voll" href="tel:+4940404481">040 404481 anrufen</a>
+        <a class="btn btn-linie" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bismarckstra%C3%9Fe+40,+20259+Hamburg" target="_blank" rel="noopener">Route planen</a>
+      </div>
+    </div>
+    <div class="karte-platz rein">
+      <div>
+        <b>Karte von Google Maps</b>
+        <p>Die Karte lädt erst nach Ihrem Klick – so werden vorher keine Daten an Google übertragen.</p>
+        <a class="btn btn-linie" href="https://www.google.com/maps/search/?api=1&amp;query=Gastst%C3%A4tte+Zum+Olymp+Bismarckstra%C3%9Fe+40+Hamburg" target="_blank" rel="noopener">In Google Maps öffnen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Gut zu wissen</h2>
+    <details><summary>Kann ich einen Tisch reservieren?</summary><p>Ja, am einfachsten telefonisch unter 040 404481, ab 17 Uhr. Für größere Runden rufen Sie am besten ein paar Tage vorher an.</p></details>
+    <details><summary>Gibt es vegetarische Gerichte?</summary><p>Ja, auf der Karte stehen auch vegetarische Gerichte und Salate. Fragen Sie gern beim Service nach.</p></details>
+    <details><summary>Ist die Gaststätte rollstuhlgerecht?</summary><p>Ja, Eingang und Sitzplätze sind rollstuhlgerecht.</p></details>
+    <details><summary>Wie lange hat die Küche geöffnet?</summary><p>Die Gaststätte ist täglich von 17 bis 24 Uhr geöffnet. Wann die Küche schließt, sagen wir Ihnen gern am Telefon.</p></details>
+  </div>
+</section>
+
+<!-- 8 · Abschied -->
+<section class="abschied">
+  <div class="wrap">
+    <p class="gr" lang="el">Καληνύχτα, Eimsbüttel.</p>
+    <p class="de">Gute Nacht – und bis morgen Abend ab 17 Uhr.</p>
+  </div>
+</section>
+</main>
+
+<section class="unterseite" id="impressum">
+  <div class="wrap">
+    <a href="#start">← Zurück zur Startseite</a>
+    <h2 class="titel">Impressum</h2>
+    <p>Diese Seite ist ein unverbindlicher Entwurf und keine offizielle Website der Gaststätte Zum Olymp.</p>
+    <h2>Verantwortlich für diesen Entwurf</h2>
+    <p>Mateusz Komorek<br>Kaltenbergen 4<br>22117 Hamburg<br>E-Mail: <a href="mailto:mateuszkomorek@yahoo.com">mateuszkomorek@yahoo.com</a></p>
+    <h2>Angaben zum Betrieb</h2>
+    <p>Gaststätte Zum Olymp, Bismarckstraße 40, 20259 Hamburg, Telefon 040 404481. Die Angaben stammen aus öffentlich zugänglichen Quellen und werden vor einer Veröffentlichung mit dem Betrieb abgestimmt.</p>
+  </div>
+</section>
+<section class="unterseite" id="datenschutz">
+  <div class="wrap">
+    <a href="#start">← Zurück zur Startseite</a>
+    <h2 class="titel">Datenschutz</h2>
+    <p>Dieser Entwurf setzt keine Cookies, verwendet kein Tracking und lädt keine externen Inhalte. Google Maps öffnet sich erst, wenn Sie den Link anklicken. Schriften sind lokal eingebunden.</p>
+    <h2>Verantwortlich</h2>
+    <p>Mateusz Komorek, Kaltenbergen 4, 22117 Hamburg, mateuszkomorek@yahoo.com</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gaststätte Zum Olymp · Bismarckstraße 40 · 20259 Hamburg</span>
+    <nav><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
+    <p class="entwurf">Unverbindlicher Entwurf von Mateusz Komorek – keine offizielle Website von Gaststätte Zum Olymp.</p>
+  </div>
+</footer>
+
+<div class="leiste">
+  <a href="tel:+4940404481"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bismarckstra%C3%9Fe+40,+20259+Hamburg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
+</div>
+
+<script>
+(function(){
+  var d=document;d.documentElement.classList.add('js');
+  /* Header */
+  var kopf=d.getElementById('kopf');
+  function sc(){kopf.classList.toggle('fest',scrollY>40)}sc();addEventListener('scroll',sc,{passive:true});
+  /* Menü */
+  var m=d.getElementById('menue'),b=d.getElementById('burger');
+  function auf(){m.classList.add('offen');b.setAttribute('aria-expanded','true');d.getElementById('zu').focus()}
+  function zu(){m.classList.remove('offen');b.setAttribute('aria-expanded','false')}
+  b.addEventListener('click',auf);d.getElementById('zu').addEventListener('click',zu);
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',zu)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')zu()});
+  /* Unterseiten */
+  function route(){var h=location.hash;var sub=h==='#impressum'||h==='#datenschutz';d.body.classList.toggle('sub',sub);if(sub)scrollTo(0,0)}
+  addEventListener('hashchange',route);route();
+  /* Einblenden */
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});d.querySelectorAll('.rein').forEach(function(el){io.observe(el)})}else{d.querySelectorAll('.rein').forEach(function(el){el.classList.add('da')})}
+  /* Live-Status in Hamburger Zeit + Laterne */
+  try{
+    var p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var wd={'So':0,'Mo':1,'Di':2,'Mi':3,'Do':4,'Fr':5,'Sa':6},t,h,mi;
+    p.forEach(function(x){if(x.type==='weekday')t=wd[x.value.replace('.','')];if(x.type==='hour')h=+x.value;if(x.type==='minute')mi=+x.value});
+    var min=h*60+mi,offen=min>=17*60;
+    var s=d.getElementById('status');s.classList.toggle('offen',offen);
+    s.querySelector('span').textContent=offen?'Jetzt geöffnet · bis 24 Uhr':'Heute ab 17 Uhr geöffnet';
+  }catch(e){}
+  /* Laterne leuchtet beim Hinscrollen auf, wenn geöffnet; sonst kurz zur Ansicht */
+  var lat=d.querySelector('.laternen');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){lat.classList.add('an');o.disconnect()}})},{threshold:.5}).observe(lat)}
+  /* aktiver Menüpunkt */
+  var links=d.querySelectorAll('.nav-desk a');
+  if('IntersectionObserver' in window){var ao=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('aktiv',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});d.querySelectorAll('main section[id]').forEach(function(s){ao.observe(s)})}
+})();
+</script>
+</body>
+</html>
