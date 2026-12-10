@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krameramtsstuben · Hamburger Küche im Hof von 1676, am Michel</title>
+<meta name="description" content="Labskaus, Pannfisch und Rote Grütze im letzten Hamburger Wohnhof des 17. Jahrhunderts. Krayenkamp 10, am Fuß des Michel. Dienstag bis Sonntag ab 12 Uhr.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2419">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%230B5229'/><rect x='2.5' y='2.5' width='27' height='27' fill='none' stroke='%23A9873F' stroke-width='2'/><text x='16' y='22' font-family='Georgia' font-style='italic' font-size='17' fill='%23F3EEE3' text-anchor='middle'>K</text></svg>">
+<link rel="preload" href="fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+@font-face{font-family:"IM Fell";src:url(fonts/im-fell-english-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell";font-style:italic;src:url(fonts/im-fell-english-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Manrope";font-weight:400;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Manrope";font-weight:500;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Manrope";font-weight:600;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");font-display:swap}
+
+:root{
+  --sc-canvas:#0F2419; --sc-surface:#163222;
+  --sc-ink:#F3EEE3; --sc-ink-soft:#B9C2B4;
+  --sc-accent:#A9873F; --sc-accent-ink:#0F2419;
+  --sc-font-display:"IM Fell", Georgia, serif;
+  --sc-font-text:"Manrope", system-ui, sans-serif;
+  --papier:#EEE7D7; --papier-2:#E4DAC4; --tinte:#16281D; --tinte-2:#4E5D52;
+  --gruen:#0F2419; --gruen-2:#0B5229; --creme:#F3EEE3; --creme-2:#C7CDBF;
+  --messing:#A9873F; --messing-hell:#C9A961; --ziegel:#8E4331;
+  --split:50%;
+  --rand:clamp(1.25rem,3.2vw,3rem);
+}
+html{background:var(--gruen)}
+body{margin:0;font-family:var(--sc-font-text);color:var(--creme);background:var(--gruen);font-size:clamp(1rem,.95rem + .2vw,1.075rem);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--messing-hell);outline-offset:3px}
+
+/* ---------- Grundraster: zwei Spalten, eine Waage dazwischen ---------- */
+.paar{display:grid;grid-template-columns:var(--split) 1fr;min-height:100%}
+.alt{background:var(--papier);color:var(--tinte);position:relative;overflow:hidden}
+.neu{background:var(--gruen);color:var(--creme);position:relative;overflow:hidden}
+.titel{font-family:var(--sc-font-display);font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.t-xl{font-size:clamp(2.4rem,1.6rem + 2.8vw,4.6rem)}
+.t-lg{font-size:clamp(2rem,1.4rem + 2vw,3.4rem)}
+.kursiv{font-style:italic}
+.klein{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.text{max-width:34rem;margin:0}
+.text + .text{margin-top:1rem}
+.alt .text{color:#33443A}
+.neu .text{color:var(--creme-2)}
+.knopf{display:inline-flex;align-items:center;gap:.6rem;font:600 .9rem/1 var(--sc-font-text);letter-spacing:.02em;text-decoration:none;padding:1rem 1.35rem;border-radius:2px;border:1px solid var(--messing);background:var(--messing);color:var(--gruen);transition:background .25s,color .25s,border-color .25s}
+.knopf:hover{background:var(--messing-hell);border-color:var(--messing-hell)}
+.knopf--linie{background:transparent;color:var(--creme);border-color:rgba(243,238,227,.45)}
+.knopf--linie:hover{background:rgba(243,238,227,.08);border-color:var(--creme)}
+.knopf svg{width:16px;height:16px;flex:none}
+.leise{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;font-weight:500}
+
+/* ---------- Die Waage (Chrome) ---------- */
+.saeule{position:fixed;left:var(--split);top:92px;bottom:0;width:1px;background:linear-gradient(var(--messing),var(--messing) 70%,rgba(169,135,63,.35));z-index:30;pointer-events:none;transform:translateX(-.5px)}
+.waage{position:fixed;left:var(--split);top:0;z-index:31;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;width:230px}
+.plakette{pointer-events:auto;display:block;text-decoration:none;margin-top:14px;background:var(--gruen-2);padding:3px;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+.plakette span{display:block;border:2px solid #6B4A12;outline:1px solid rgba(201,169,97,.55);outline-offset:-5px;padding:.42rem 1.05rem .5rem;font:italic 400 1.28rem/1 var(--sc-font-display);color:var(--creme);white-space:nowrap}
+.waage svg{display:block;overflow:visible;margin-top:-2px}
+.waage .balken{stroke:var(--messing);stroke-width:1.4;fill:none;stroke-linecap:round}
+.waage .faden{stroke:var(--messing);stroke-width:.7;opacity:.85}
+.waage .schale{fill:none;stroke:var(--messing);stroke-width:1.2}
+.waage .gewicht{fill:var(--messing-hell);transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.waage .gewicht.aus{opacity:0;transform:translateY(-14px)}
+.waage .lbl{font:600 7.5px/1 var(--sc-font-text);letter-spacing:.16em;fill:var(--messing-hell);text-transform:uppercase}
+.waage .lbl.alt-l{fill:var(--messing)}
+.ecke{position:fixed;top:24px;z-index:29;font:600 .72rem/1 var(--sc-font-text);letter-spacing:.14em;text-transform:uppercase;transition:opacity .4s}
+.ecke--l{left:var(--rand);color:var(--tinte)}
+.ecke--r{right:var(--rand);top:16px}
+.ecke--r .knopf{padding:.8rem 1.05rem;font-size:.82rem}
+.ecke--l a{text-decoration:none}
+
+/* ---------- A1 Hero ---------- */
+.hero [data-sc-stage]{height:100vh;height:100svh}
+.hero .paar{height:100%}
+.szene{position:relative;overflow:hidden;isolation:isolate}
+.szene > img,.szene > .ebene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.szene-l > img{object-position:50% 30%}
+.l-himmel{transform:translateY(calc(var(--sc-p,0) * -2%)) scale(1.03);z-index:0}
+.l-zahl{z-index:1;position:absolute;left:0;right:0;top:7%;display:flex;justify-content:center;padding-right:17%;gap:clamp(3rem,7vw,7rem);font:400 clamp(4rem,9vw,9.5rem)/.8 var(--sc-font-display);color:#173023;letter-spacing:-.02em;transform:translateY(calc(var(--sc-p,0) * 70%));will-change:transform}
+.l-turm{z-index:2;transform:translateY(calc(var(--sc-p,0) * -1.5%)) scale(1.03)}
+.l-haeuser{z-index:3;transform-origin:50% 100%;transform:translateY(calc(var(--sc-p,0) * -1%)) scale(calc(1.03 + var(--sc-p,0) * .08))}
+.l-cap{position:absolute;z-index:5;left:var(--rand);right:var(--rand);bottom:clamp(1.6rem,6vh,3.4rem);color:var(--creme);max-width:24rem}
+.l-cap p{margin:.6rem 0 0;color:#E9E4D8}
+.szene-l::after{content:"";position:absolute;z-index:4;inset:auto 0 0 0;height:46%;background:linear-gradient(to top,rgba(14,22,16,.82),rgba(14,22,16,.45) 45%,rgba(14,22,16,0));pointer-events:none}
+.szene-r > img{object-position:45% 50%}
+.r-raum{z-index:0;transform:scale(calc(1.07 - var(--sc-p,0) * .05));transform-origin:45% 40%}
+.r-wort{z-index:1;position:absolute;left:0;right:0;top:15%;text-align:center;font:italic 400 clamp(5.4rem,13vw,13.5rem)/.85 var(--sc-font-display);color:var(--creme);text-shadow:0 2px 30px rgba(40,20,0,.35);transform:translateY(calc(var(--sc-p,0) * -22%))}
+.r-leuchter{z-index:2;transform-origin:45% 100%;transform:translateY(calc(var(--sc-p,0) * -3%)) scale(calc(1.04 + var(--sc-p,0) * .07))}
+.szene-r::after{content:"";position:absolute;z-index:3;inset:auto 0 0 0;height:44%;background:linear-gradient(to top,rgba(15,36,25,.92),rgba(15,36,25,.55) 50%,rgba(15,36,25,0));pointer-events:none}
+.r-cap{position:absolute;z-index:4;right:var(--rand);bottom:clamp(1.6rem,6vh,3.4rem);left:auto;max-width:25rem;text-align:right}
+.r-cap p{margin:0 0 1.2rem;color:#E4E1D6}
+.r-cap .knoepfe{display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap}
+.sterne{position:absolute;z-index:6;left:var(--split);bottom:clamp(1.4rem,5vh,2.8rem);transform:translateX(-50%);background:var(--creme);color:var(--tinte);padding:.55rem .9rem;border-radius:2px;display:flex;align-items:center;gap:.55rem;white-space:nowrap;font:500 .8rem/1 var(--sc-font-text);box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+.sterne b{font-weight:600}
+.sterne i{font-style:normal;color:var(--messing);letter-spacing:.06em}
+
+/* ---------- A2 Krameramt ---------- */
+.amt .alt,.amt .neu{padding:clamp(6rem,15vh,10rem) var(--rand) clamp(4rem,10vh,7rem)}
+.amt .alt{display:flex;flex-direction:column;justify-content:flex-start}
+.amt .alt .titel{max-width:13ch}
+.amt .daten{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2.2rem;border-top:1px solid rgba(22,40,29,.18);padding-top:1.4rem}
+.amt .daten b{display:block;font:400 2.2rem/1 var(--sc-font-display);color:var(--gruen-2)}
+.amt .daten span{font-size:.85rem;color:#4A5A4F}
+.amt .neu{display:flex;flex-direction:column;justify-content:flex-end;gap:1.6rem}
+.amt figure{margin:0}
+.amt figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.amt .neu .text{margin-left:auto;max-width:28rem}
+
+/* ---------- A3 Küche ---------- */
+.kueche [data-sc-stage]{height:100vh;height:100svh}
+.kueche .paar{height:100%}
+.kueche .alt{padding:clamp(5.5rem,14vh,8rem) var(--rand) clamp(2rem,6vh,3.5rem);display:flex;flex-direction:column}
+.kueche .alt .titel{margin-bottom:clamp(1.4rem,4vh,2.6rem)}
+.karte{list-style:none;margin:0;padding:0;border-top:1px solid rgba(22,40,29,.18)}
+.karte li{border-bottom:1px solid rgba(22,40,29,.18);padding:clamp(.75rem,2vh,1.15rem) 0;display:grid;grid-template-columns:1fr auto;gap:.2rem 1.4rem;cursor:default;transition:opacity .45s,padding .45s}
+.karte h3{margin:0;font:400 clamp(1.35rem,1.1rem + .7vw,1.85rem)/1.15 var(--sc-font-display)}
+.karte p{grid-column:1/-1;margin:0;font-size:.9rem;color:#4A5A4F;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .5s}
+.karte .preis{font:500 .95rem/1.9 var(--sc-font-text);font-variant-numeric:tabular-nums;color:var(--gruen-2)}
+.karte li:not(.an){opacity:.42}
+.karte li.an p{max-height:5rem;opacity:1}
+.kueche .mehr{margin-top:auto;padding-top:1.4rem}
+.kueche .neu{display:flex;flex-direction:column;justify-content:flex-end}
+.teller{position:absolute;inset:0}
+.teller img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.teller img.an{opacity:1;transform:scale(1)}
+.kueche .neu .unter{position:relative;z-index:2;padding:0 var(--rand) clamp(1.8rem,6vh,3rem);text-align:right}
+.kueche .neu .unter .titel{font-size:clamp(1.8rem,1.3rem + 1.6vw,3rem)}
+.kueche .neu::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(to top,rgba(15,36,25,.85),rgba(15,36,25,0));z-index:1}
+
+/* ---------- A4 Räume ---------- */
+.raeume .alt,.raeume .neu{padding:clamp(6rem,14vh,9rem) var(--rand)}
+.raeume .alt{display:flex;flex-direction:column;justify-content:flex-end}
+.zahl{font:400 clamp(6rem,4rem + 8vw,11rem)/.8 var(--sc-font-display);margin:0 0 1.4rem;font-variant-numeric:lining-nums}
+.raeume .alt .zahl{color:var(--gruen-2)}
+.raeume .neu .zahl{color:var(--messing-hell)}
+.raeume .neu{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 2rem;align-content:start}
+.raeume .neu .kopf{grid-column:1/-1}
+.zimmer{list-style:none;margin:0;padding:0}
+.zimmer li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(243,238,227,.16);padding:.8rem 0;font-size:.95rem}
+.zimmer li b{font:400 1.45rem/1 var(--sc-font-display);color:var(--creme);font-variant-numeric:tabular-nums}
+.raeume figure{margin:0}
+.raeume figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.raeume .fest{display:flex;flex-direction:column;gap:1.2rem;justify-content:space-between}
+
+/* ---------- A5 Stimmen ---------- */
+.stimmen .alt{min-height:115vh;padding:0}
+.stimmen .alt .bild{position:absolute;inset:-12% 0 -12% 0}
+.stimmen .alt .bild img{width:100%;height:100%;object-fit:cover}
+.stimmen .alt .zeile{position:absolute;left:var(--rand);bottom:clamp(2rem,8vh,4rem);max-width:22rem;color:var(--creme);font:italic 400 clamp(1.5rem,1.1rem + 1.2vw,2.3rem)/1.2 var(--sc-font-display);text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.stimmen .alt::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(20,12,4,.7),rgba(20,12,4,0));pointer-events:none}
+.stimmen .alt .zeile{z-index:2}
+.stimmen .neu{padding:clamp(6rem,15vh,10rem) var(--rand);display:flex;flex-direction:column;justify-content:center;gap:2.4rem}
+.stimme{margin:0;max-width:30rem;border-left:1px solid var(--messing);padding-left:1.3rem}
+.stimme p{margin:0;font:400 clamp(1.2rem,1rem + .6vw,1.5rem)/1.4 var(--sc-font-display);color:var(--creme)}
+.stimme footer{margin-top:.6rem;font-size:.8rem;color:var(--creme-2);letter-spacing:.04em}
+.stimme:nth-child(2){margin-left:clamp(0rem,4vw,4rem)}
+.stimme:nth-child(3){margin-left:clamp(0rem,2vw,2rem)}
+.note{font-size:.88rem;color:var(--creme-2)}
+.note b{color:var(--messing-hell);font-weight:600}
+
+/* ---------- A6 Schluss ---------- */
+.schluss [data-sc-stage]{height:100vh;height:100svh}
+.schluss .paar{height:100%}
+.schluss .alt{display:flex;align-items:center;justify-content:center}
+.schluss .alt .senk{font:400 clamp(3rem,6vw,6rem)/1 var(--sc-font-display);color:var(--gruen-2);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;opacity:calc(1 - var(--zu,0) * .35)}
+.schluss .neu{display:flex;flex-direction:column;justify-content:flex-end}
+.schluss .neu > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(calc(1.12 - var(--sc-p,0) * .12));transform-origin:50% 60%}
+.schluss .neu::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,36,25,.9) 0%,rgba(15,36,25,.72) 34%,rgba(15,36,25,.08) 66%,rgba(15,36,25,0) 100%);pointer-events:none}
+.tisch{position:relative;z-index:2;padding:0 var(--rand) clamp(1.4rem,4vh,2.4rem) calc(var(--rand) + 1.5vw);max-width:36rem}
+.tisch .titel{margin-bottom:1.2rem}
+.tisch dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.4rem;margin:1.6rem 0 1.8rem;font-size:.95rem}
+.tisch dt{color:var(--messing-hell);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding-top:.2rem}
+.tisch dd{margin:0;color:#E6E3D8}
+.tisch .knoepfe{display:flex;flex-wrap:wrap;gap:.7rem}
+.fuss{position:relative;z-index:2;padding:1rem var(--rand) 1.1rem calc(var(--rand) + 1.5vw);border-top:1px solid rgba(243,238,227,.14);display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;font-size:.75rem;color:#AEB7AA;background:rgba(15,36,25,.7)}
+.fuss a{color:#D7DCCF;text-decoration:none}
+.fuss a:hover{text-decoration:underline}
+.fuss .hinweis{flex-basis:100%}
+
+/* ---------- Unterseiten ---------- */
+.unterseite{position:fixed;inset:0;z-index:60;background:var(--papier);color:var(--tinte);overflow:auto;display:none}
+.unterseite.auf{display:block}
+.unterseite .innen{max-width:52rem;margin:0 auto;padding:5.5rem var(--rand) 5rem}
+.unterseite .zu{position:fixed;top:18px;right:var(--rand);font:600 .8rem/1 var(--sc-font-text);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--tinte);border:1px solid rgba(22,40,29,.35);padding:.75rem 1rem;border-radius:2px;background:var(--papier)}
+.unterseite h2{font:400 clamp(2.2rem,1.6rem + 2vw,3.4rem)/1.05 var(--sc-font-display);margin:0 0 1rem}
+.unterseite h3{font:400 1.7rem/1.1 var(--sc-font-display);margin:3rem 0 .6rem;color:var(--gruen-2)}
+.unterseite p{max-width:40rem}
+.sk{list-style:none;margin:0;padding:0}
+.sk li{display:grid;grid-template-columns:1fr auto;gap:.15rem 1.5rem;padding:.9rem 0;border-bottom:1px solid rgba(22,40,29,.14)}
+.sk b{font:400 1.25rem/1.2 var(--sc-font-display)}
+.sk span{grid-column:1;font-size:.9rem;color:#4A5A4F}
+.sk em{grid-row:1;grid-column:2;font-style:normal;font-variant-numeric:tabular-nums;color:var(--gruen-2);font-weight:500}
+
+/* ---------- Handy ---------- */
+.reservieren-fest{display:none}
+@media (max-width:820px){
+  :root{--split:100%}
+  .paar{grid-template-columns:1fr}
+  .saeule,.ecke--l,.ecke--r{display:none}
+  .waage{left:0;right:0;width:auto;transform:none;flex-direction:row;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(15,36,25,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .plakette{margin:0}
+  .plakette span{font-size:1.05rem;padding:.35rem .8rem .42rem}
+  .waage svg{width:118px;height:auto;margin:0}
+  .hero [data-sc-stage]{height:100svh}
+  .hero .paar{grid-template-rows:54% 46%}
+  .szene-l > img{object-position:50% 26%}
+  .l-zahl{top:12%;padding-right:12%;font-size:clamp(3.4rem,17vw,5.4rem);gap:clamp(2.6rem,15vw,4.4rem)}
+  .l-cap{bottom:1rem;max-width:16rem}
+  .szene-l::after{height:62%;background:linear-gradient(to top,rgba(14,22,16,.92),rgba(14,22,16,.7) 55%,rgba(14,22,16,0))}
+  .szene-r::after{height:60%;background:linear-gradient(to top,rgba(15,36,25,.96),rgba(15,36,25,.78) 55%,rgba(15,36,25,0))}
+  .l-cap .titel{font-size:1.5rem}
+  .l-cap p{font-size:.88rem}
+  .szene-r > img{object-position:40% 45%}
+  .r-wort{top:8%;font-size:clamp(4rem,22vw,6.4rem)}
+  .r-cap{left:var(--rand);right:var(--rand);bottom:4.6rem;text-align:left;max-width:none}
+  .r-cap p{font-size:.92rem;margin-bottom:0}
+  .r-cap .knoepfe{display:none}
+  .sterne{left:50%;bottom:1.1rem;font-size:.74rem}
+  .amt .alt,.amt .neu{padding:4.5rem var(--rand) 3.5rem}
+  .amt .daten{grid-template-columns:repeat(3,1fr);gap:1rem}
+  .amt .daten b{font-size:1.7rem}
+  .kueche .paar{grid-template-rows:42% 58%}
+  .kueche .neu{order:-1}
+  .kueche .alt{padding:1.2rem var(--rand) 5.2rem}
+  .kueche .alt .titel{font-size:1.65rem;margin-bottom:.7rem}
+  .kueche .neu .unter{padding-bottom:.9rem}
+  .kueche .neu .unter .titel{font-size:1.4rem}
+  .karte li{padding:.55rem 0}
+  .karte h3{font-size:1.2rem}
+  .karte li.an p{font-size:.82rem}
+  .kueche .mehr{padding-top:.8rem;font-size:.9rem}
+  .raeume .alt,.raeume .neu{padding:4.5rem var(--rand)}
+  .raeume .neu{grid-template-columns:1fr}
+  .raeume figure img{aspect-ratio:4/3}
+  .stimmen .alt{min-height:78vh}
+  .stimmen .neu{padding:4rem var(--rand) 5rem}
+  .stimme:nth-child(n){margin-left:0}
+  .schluss .paar{grid-template-rows:var(--splitm,30%) 1fr}
+  .schluss .alt .senk{writing-mode:horizontal-tb;transform:none;font-size:3.4rem}
+  .schluss .neu::before{background:linear-gradient(to top,rgba(15,36,25,.95) 0%,rgba(15,36,25,.8) 55%,rgba(15,36,25,.2) 85%,rgba(15,36,25,0))}
+  .tisch{padding:0 var(--rand) 1rem}
+  .tisch dl{margin:1rem 0 1.2rem;font-size:.88rem}
+  .tisch .titel{font-size:2.3rem;margin-bottom:.6rem}
+  .fuss{padding:.8rem var(--rand) 5rem}
+  .reservieren-fest{display:flex;position:fixed;z-index:35;left:14px;right:14px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:center;transition:transform .4s,opacity .4s}
+  .reservieren-fest.weg{transform:translateY(140%);opacity:0}
+  .reservieren-fest .knopf{flex:1;justify-content:center;padding:1.05rem;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+  .unterseite .zu{top:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .l-zahl,.l-himmel,.l-turm,.l-haeuser,.r-raum,.r-wort,.r-leuchter,.schluss .neu > img{transform:none!important}
+  .teller img{transition:opacity .2s}
+}
+</style>
+</head>
+<body>
+<span data-sc-progress></span>
+
+<!-- Chrome: die Trennlinie ist die Säule der Waage -->
+<div class="saeule" aria-hidden="true"></div>
+<div class="waage" id="waage">
+  <a class="plakette" href="#top" aria-label="Krameramtsstuben, nach oben"><span>Krameramtsstuben</span></a>
+  <svg id="waage-svg" width="230" height="78" viewBox="-115 -6 230 78" aria-hidden="true">
+    <line x1="0" y1="-6" x2="0" y2="4" class="balken"/>
+    <g id="w-l"><line class="faden" x1="-14" y1="30" x2="0" y2="0"/><line class="faden" x1="14" y1="30" x2="0" y2="0"/><path class="schale" d="M-17 30 Q0 40 17 30"/><g class="gw"></g><text class="lbl alt-l" x="0" y="50" text-anchor="middle">1676</text></g>
+    <g id="w-r"><line class="faden" x1="-14" y1="30" x2="0" y2="0"/><line class="faden" x1="14" y1="30" x2="0" y2="0"/><path class="schale" d="M-17 30 Q0 40 17 30"/><g class="gw"></g><text class="lbl" x="0" y="50" text-anchor="middle">Heute</text></g>
+    <line id="w-balken" class="balken" x1="-78" y1="4" x2="78" y2="4"/>
+    <circle cx="0" cy="4" r="2.6" fill="#A9873F"/>
+  </svg>
+</div>
+<div class="ecke ecke--l" id="ecke-l"><a href="https://www.google.com/maps/search/?api=1&query=Krameramtsstuben+Krayenkamp+10+Hamburg" target="_blank" rel="noopener">Krayenkamp 10 · am Michel</a></div>
+<div class="ecke ecke--r" id="ecke-r"><a class="knopf knopf--linie" href="#reservieren">Tisch reservieren</a></div>
+
+<main id="top">
+
+  <!-- A1 · Hero: 1676 | Heute -->
+  <section class="hero" data-sc-act="pin" data-sc-span="1.5" data-gewicht="l" aria-labelledby="h1">
+    <div data-sc-stage>
+      <h1 id="h1" class="vh">Krameramtsstuben: Hamburger Küche im Wohnhof von 1676, am Fuß des Michel</h1>
+      <div class="paar">
+        <div class="alt szene szene-l">
+          <img class="l-himmel" src="assets/h-himmel.webp" alt="" width="1100" height="1956" fetchpriority="high">
+          <div class="l-zahl" aria-hidden="true"><span>16</span><span>76</span></div>
+          <img class="l-turm" src="assets/h-turm.webp" alt="" width="1100" height="1956">
+          <img class="l-haeuser" src="assets/h-haeuser.webp" alt="Blick durch die Fachwerkgasse der Krameramtsstuben auf den Turm des Michel" width="1100" height="1956">
+          <div class="l-cap" data-sc-cue="0 0.85 0">
+            <p class="klein" style="color:#D9C08A;margin:0">Damals</p>
+            <p>Gebaut vom Krameramt, als Freiwohnungen für die Witwen seiner Kaufleute. Hamburgs letzter Wohnhof aus dem 17.&nbsp;Jahrhundert.</p>
+          </div>
+        </div>
+        <div class="neu szene szene-r">
+          <img class="r-raum" src="assets/k-raum.webp" alt="" width="1800" height="1200">
+          <div class="r-wort" aria-hidden="true">Heute</div>
+          <img class="r-leuchter" src="assets/k-leuchter.webp" alt="Gedeckter Tisch mit Kerzenleuchter in der Gaststube" width="1800" height="1200">
+          <div class="r-cap" data-sc-cue="0 0.9 0">
+            <p>Labskaus, Pannfisch und Rote Grütze. Hamburger Küche bei Kerzenlicht, unter dem Michel.</p>
+            <div class="knoepfe"><a class="knopf" href="#reservieren">Tisch reservieren</a><a class="knopf knopf--linie" href="#/speisekarte">Speisekarte</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="sterne" aria-label="4,7 von 5 Sternen bei 2.436 Google-Bewertungen"><i aria-hidden="true">★★★★★</i><b>4,7</b><span>2.436 Google-Bewertungen</span></div>
+    </div>
+  </section>
+
+  <!-- A2 · Das Krameramt: reveal -->
+  <section class="amt" data-sc-act="flow" data-gewicht="l" aria-labelledby="h-amt">
+    <div class="paar">
+      <div class="alt">
+        <div data-sc-in data-sc-stagger="90">
+          <p class="klein" style="color:var(--ziegel);margin:0 0 1.2rem">Das Krameramt</p>
+          <h2 id="h-amt" class="titel t-xl">Eine Waage als Wappen.</h2>
+          <p class="text" style="margin-top:1.6rem">Das Krameramt war die Zunft der Hamburger Kleinhändler, mit eigenem Laden in der Stadt: Gewürze, Seidenstoffe, Eisenwaren. Ihr Zeichen war eine Waage. Man findet sie bis heute im langen Hausflur.</p>
+          <p class="text">1676 ließ die Zunft am Krayenkamp Freiwohnungen für zwanzig Witwen ihrer verstorbenen Amtsbrüder bauen. Schmale Fachwerkhäuser um einen Hof, im Schatten des Michel.</p>
+        </div>
+        <ul class="daten" data-sc-in data-sc-stagger="120">
+          <li><b>1375</b><span>Krameramt gegründet</span></li>
+          <li><b>1676</b><span>Witwenwohnungen gebaut</span></li>
+          <li><b>1933</b><span>unter Denkmalschutz</span></li>
+        </ul>
+      </div>
+      <div class="neu">
+        <figure data-sc-reveal="up" data-sc-reveal-at="0.12 0.5">
+          <img src="assets/hof.webp" alt="Der Innenhof der Krameramtsstuben mit Fachwerk, weißen Sprossenfenstern und Laternen" width="1800" height="1200" loading="lazy">
+        </figure>
+        <p class="text" data-sc-in>Heute führt der Torweg in Hamburgs letzten erhaltenen Wohnhof aus dem 17.&nbsp;Jahrhundert. Eine der Wohnungen ist Museum. In den übrigen Stuben wird gekocht.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- A3 · Küche: pin, Gericht wechselt mit dem Scrollen -->
+  <section class="kueche" data-sc-act="pin" data-sc-span="2.6" data-gewicht="r" aria-labelledby="h-kueche">
+    <div data-sc-stage>
+      <div class="paar">
+        <div class="alt">
+          <h2 id="h-kueche" class="titel t-lg">Alte Hamburger Rezepte.</h2>
+          <ol class="karte" id="karte">
+            <li class="an" data-i="0"><h3>Original Hamburger Labskaus</h3><span class="preis">20,50 €</span><p>Mit Spiegeleiern, Rollmops und Roter Bete.</p></li>
+            <li data-i="1"><h3>Hamburger Pannfisch</h3><span class="preis">28,90 €</span><p>Verschiedene Fischfilets mit Zwiebeln gebraten, Senfsoße, Bratkartoffeln, Gurkensalat.</p></li>
+            <li data-i="2"><h3>Hamburger Aalsuppe</h3><span class="preis">10,50 €</span><p>Süß-sauer, mit Backobst und frischem Aalfilet.</p></li>
+            <li data-i="3"><h3>Hamburger Rote Grütze</h3><span class="preis">8,90 €</span><p>Mit Vanillesoße.</p></li>
+          </ol>
+          <p class="mehr"><a class="leise" href="#/speisekarte">Die ganze Speisekarte</a></p>
+        </div>
+        <div class="neu">
+          <div class="teller" id="teller" aria-hidden="true">
+            <img class="an" src="assets/g-labskaus.webp" alt="" width="1100" height="1366">
+            <img src="assets/g-pannfisch.webp" alt="" width="1100" height="1366" loading="lazy">
+            <img src="assets/g-aalsuppe.webp" alt="" width="1100" height="1366" loading="lazy">
+            <img src="assets/g-gruetze.webp" alt="" width="1100" height="1366" loading="lazy">
+          </div>
+          <div class="unter"><p class="titel kursiv">Heute auf dem Teller.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A4 · Räume: count -->
+  <section class="raeume" data-gewicht="r" aria-labelledby="h-raeume">
+    <div class="paar">
+      <div class="alt">
+        <p class="zahl" data-sc-count="0 20" data-sc-count-ms="1600">20</p>
+        <h2 id="h-raeume" class="titel t-lg" style="max-width:14ch">Stuben für zwanzig Witwen.</h2>
+        <p class="text" style="margin-top:1.2rem">Jede bekam eine kleine Wohnung mit Stube und Alkoven. Wie das aussah, zeigt die Kramer-Witwen-Wohnung im Hof bis heute.</p>
+      </div>
+      <div class="neu">
+        <div class="kopf">
+          <p class="zahl" data-sc-count="0 125" data-sc-count-ms="1900">125</p>
+          <h3 class="titel t-lg" style="max-width:16ch">Plätze, in vier Räumen.</h3>
+        </div>
+        <div class="fest">
+          <ul class="zimmer">
+            <li><span>Kleine Gaststube</span><b>18</b></li>
+            <li><span>Obergeschoss</span><b>60</b></li>
+            <li><span>Hamburgzimmer</span><b>50</b></li>
+            <li><span>Brahmszimmer</span><b>15</b></li>
+          </ul>
+          <p class="text">Für Familienfeste, Firmenfeiern und Tagungen. Jeder Raum ist auch exklusiv zu mieten, auf Wunsch mit eigenem Menü und hanseatischer Live-Musik.</p>
+          <p><a class="knopf knopf--linie" href="mailto:reservation@krameramtsstuben.de?subject=Anfrage%20Feier">Feier anfragen</a></p>
+        </div>
+        <figure data-sc-in>
+          <img src="assets/festtafel.webp" alt="Festlich gedeckte lange Tafel im Hamburgzimmer" width="600" height="500" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- A5 · Stimmen: parallax, die Ruhe vor dem Schluss -->
+  <section class="stimmen" data-sc-act="flow" data-gewicht="r" aria-labelledby="h-stimmen">
+    <div class="paar">
+      <div class="alt">
+        <div class="bild" data-sc-parallax="-0.14"><img src="assets/spiegel.webp" alt="Goldener Spiegel und zwei Tischlampen an der tapezierten Wand" width="1600" height="1067" loading="lazy"></div>
+        <p class="zeile" data-sc-in>Kleine Fenster, schmale Gänge, Kerzen auf jedem Tisch.</p>
+      </div>
+      <div class="neu">
+        <h2 id="h-stimmen" class="vh">Was Gäste sagen</h2>
+        <div data-sc-in data-sc-stagger="140" style="display:flex;flex-direction:column;gap:2.4rem">
+          <blockquote class="stimme"><p>Sehr schönes, gemütliches und geschmackvoll eingerichtetes Lokal. Freundliche Bedienung.</p><footer>Marie-France B., Google</footer></blockquote>
+          <blockquote class="stimme"><p>Wer sehr gute lokale Gerichte sucht, ist hier bestens aufgehoben. Unsere zwei Vegetarier fanden auch etwas.</p><footer>S. N., Google</footer></blockquote>
+          <blockquote class="stimme"><p>Das Essen perfekt, der Service perfekt.</p><footer>Mandy H., Google</footer></blockquote>
+        </div>
+        <p class="note"><b>4,7 von 5</b> aus 2.436 Bewertungen bei Google</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- A6 · Schluss: die Waage kippt, Heute nimmt die ganze Breite -->
+  <section class="schluss" id="reservieren" data-sc-act="pin" data-sc-span="2.2" aria-labelledby="h-tisch">
+    <div data-sc-stage>
+      <div class="paar">
+        <div class="alt" aria-hidden="true"><span class="senk">1676</span></div>
+        <div class="neu">
+          <img src="assets/gaststube.webp" alt="Die Gaststube mit gedeckten Tischen, Kerzen und Tulpen" width="1280" height="960" loading="lazy">
+          <div class="tisch">
+            <h2 id="h-tisch" class="titel t-xl" data-sc-cue="0.32" data-sc-kinetic="lines">Ihr Tisch ist gedeckt.</h2>
+            <div data-sc-cue="0.48" data-sc-rise="0">
+              <dl>
+                <dt>Geöffnet</dt><dd>Dienstag bis Sonntag, 12 bis 23 Uhr. Küche 12 bis 21 Uhr. Montag Ruhetag.</dd>
+                <dt>Adresse</dt><dd>Krayenkamp 10, 20459 Hamburg, am Fuß des Michel</dd>
+              </dl>
+              <div class="knoepfe">
+                <a class="knopf" href="tel:+4940365800"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Tisch reservieren · 040 36 58 00</a>
+                <a class="knopf knopf--linie" href="mailto:reservation@krameramtsstuben.de?subject=Tischreservierung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>Per E-Mail</a>
+                <a class="knopf knopf--linie" href="https://www.google.com/maps/dir/?api=1&destination=Krameramtsstuben+Krayenkamp+10+20459+Hamburg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
+              </div>
+            </div>
+          </div>
+          <footer class="fuss" data-sc-cue="0.55" data-sc-rise="0">
+            <span>Restaurant Krameramtsstuben GmbH · Krayenkamp 10 · 20459 Hamburg</span>
+            <a href="#/speisekarte">Speisekarte</a><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a>
+            <span class="hinweis">Unverbindlicher Entwurf von Mateusz Komorek. Keine offizielle Website der Krameramtsstuben.</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="reservieren-fest" id="fest"><a class="knopf" href="#reservieren">Tisch reservieren</a></div>
+
+<!-- Unterseiten -->
+<section class="unterseite" id="seite-speisekarte" aria-labelledby="h-sk">
+  <a class="zu" href="#_">Zurück</a>
+  <div class="innen">
+    <p class="klein" style="color:var(--ziegel)">Krameramtsstuben</p>
+    <h2 id="h-sk">Speisekarte</h2>
+    <p>Hamburger Klassiker und deutsche Küche von heute. Die Karte wechselt, Allergene und Tagesgerichte gern beim Service erfragen.</p>
+    <h3>Vorspeisen</h3>
+    <ul class="sk">
+      <li><b>Original Hamburger Labskaus</b><em>11,50 €</em><span>Mit Spiegelei, halbem Rollmops und Roter Bete</span></li>
+      <li><b>Holländer Matjesfilet</b><em>12,50 €</em><span>Auf Schwarzbrot mit Hausfrauensoße</span></li>
+      <li><b>Caesarsalat</b><em>11,50 €</em><span>Croûtons, Pinienkerne, gehobelter Parmesan</span></li>
+      <li><b>Ziegenkäse mit Feigensenf</b><em>12,50 €</em><span>Gebacken, auf Rote-Bete-Salat mit Balsamico</span></li>
+    </ul>
+    <h3>Suppen</h3>
+    <ul class="sk">
+      <li><b>Tomatensuppe</b><em>8,90 €</em><span>Mit Kräuterpfannkuchenstreifen</span></li>
+      <li><b>Hamburger Aalsuppe</b><em>10,50 €</em><span>Süß-sauer, mit Backobst und frischem Aalfilet</span></li>
+      <li><b>Büsumer Krabbensuppe</b><em>10,50 €</em><span>Mit Dillsahne</span></li>
+    </ul>
+    <h3>Empfehlungen</h3>
+    <ul class="sk">
+      <li><b>Original Hamburger Labskaus</b><em>20,50 €</em><span>Mit Spiegeleiern, Rollmops und Roter Bete</span></li>
+      <li><b>Matjesfilets »Hausfrauen Art«</b><em>22,50 €</em><span>Apfel-Zwiebel-Gurken-Sahnesoße, Bratkartoffeln</span></li>
+      <li><b>Hausgemachte Rinderroulade</b><em>28,90 €</em><span>Rotkohl und Petersilienkartoffeln</span></li>
+      <li><b>Bandnudeln mit Zander</b><em>25,90 €</em><span>In Hummersoße</span></li>
+      <li><b>Grünkohlteller</b><em>24,90 €</em><span>Kassler, Kochwurst, Bauchspeck, karamellisierte Kartoffeln</span></li>
+      <li><b>Entenkeule</b><em>29,90 €</em><span>Orangenjus, Rotkohl, Kartoffelklöße</span></li>
+    </ul>
+    <h3>Hauptgerichte</h3>
+    <ul class="sk">
+      <li><b>Erdfrüchtestrudel</b><em>24,00 €</em><span>Vegetarisch/vegan: Wurzelgemüse auf gebratenen Kräuterseitlingen, Haselnuss-Bärlauch-Creme</span></li>
+      <li><b>Huftsteak 200 g</b><em>29,90 €</em><span>Blattspinat, Ofenkartoffel, Sour Cream</span></li>
+      <li><b>Maishähnchenbrust</b><em>25,50 €</em><span>Auf der Haut gebraten, Rahmspitzkohl, Kräuterpüree</span></li>
+      <li><b>Großes Schnitzel »Wiener Art«</b><em>21,50 €</em><span>Bratkartoffeln, kleiner Dill-Gurkensalat</span></li>
+      <li><b>Hamburger Pannfisch</b><em>28,90 €</em><span>Fischfilets mit Zwiebeln, Senfsoße, Bratkartoffeln, Gurkensalat</span></li>
+      <li><b>Gebratenes Zanderfilet</b><em>28,90 €</em><span>Auf Gemüse, Weißweinsoße, Erbsenreis</span></li>
+      <li><b>Kutterscholle »Finkenwerder Art«</b><em>30,90 €</em><span>Speckstippe, Petersilienkartoffeln</span></li>
+      <li><b>Fischteller »Krameramtsstuben«</b><em>31,50 €</em><span>Lachs, Dorade und Zander, Wildgarnele, Dillschaum, Butterkartoffeln</span></li>
+    </ul>
+    <h3>Dessert</h3>
+    <ul class="sk">
+      <li><b>Hamburger Rote Grütze</b><em>8,90 €</em><span>Mit Vanillesoße</span></li>
+      <li><b>Schokotraum</b><em>11,50 €</em><span>Warmer Schokoladenkuchen, Vanilleeis, Cassissoße</span></li>
+      <li><b>Heiße Zimtpflaumen</b><em>11,50 €</em><span>Mit Walnusseis</span></li>
+      <li><b>Sorbetvariation »Krameramtsstuben«</b><em>10,90 €</em><span>Drei Sorten</span></li>
+    </ul>
+    <p style="margin-top:2.4rem"><a class="knopf" href="#reservieren" style="color:var(--gruen)">Tisch reservieren</a></p>
+  </div>
+</section>
+
+<section class="unterseite" id="seite-impressum" aria-labelledby="h-imp">
+  <a class="zu" href="#_">Zurück</a>
+  <div class="innen">
+    <h2 id="h-imp">Impressum</h2>
+    <p><b>Verantwortlich für diesen Entwurf</b><br>Mateusz Komorek<br>Kaltenbergen 4, 22117 Hamburg<br>E-Mail: mateuszkomorek@yahoo.com</p>
+    <p>Dies ist ein unverbindlicher Gestaltungsentwurf und keine offizielle Website der Krameramtsstuben. Texte, Speisekarte und Fotos stammen aus den öffentlichen Kanälen des Restaurants. Die Gerichtsfotos sind Beispielbilder.</p>
+    <p><b>Restaurant</b><br>Restaurant Krameramtsstuben GmbH<br>Krayenkamp 10, 20459 Hamburg<br>Telefon: 040 36 58 00 · E-Mail: info@krameramtsstuben.de</p>
+  </div>
+</section>
+
+<section class="unterseite" id="seite-datenschutz" aria-labelledby="h-ds">
+  <a class="zu" href="#_">Zurück</a>
+  <div class="innen">
+    <h2 id="h-ds">Datenschutz</h2>
+    <p>Diese Vorschau setzt keine Cookies, lädt keine Tracker und bindet keine externen Schriften ein. Alle Schriften und Bilder liegen auf demselben Server. Beim Aufruf speichert der Hoster technisch notwendige Zugriffsdaten (z.&nbsp;B. IP-Adresse, Zeitpunkt) für kurze Zeit.</p>
+    <p>Links zu Telefon, E-Mail und Google Maps öffnen erst auf Ihren Klick die jeweilige App oder Seite.</p>
+    <p>Kontakt zum Entwurf: Mateusz Komorek, mateuszkomorek@yahoo.com</p>
+  </div>
+</section>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Die Kramer-Waage: Signature-Move dieser Seite (eigener Code, Engine unberührt) */
+(function(){
+  var root=document.documentElement, mob=matchMedia('(max-width:820px)'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var acts=[].slice.call(document.querySelectorAll('[data-gewicht]'));
+  var schluss=document.querySelector('.schluss'), kueche=document.querySelector('.kueche');
+  var balken=document.getElementById('w-balken'), wl=document.getElementById('w-l'), wr=document.getElementById('w-r');
+  var eckeL=document.getElementById('ecke-l'), eckeR=document.getElementById('ecke-r'), fest=document.getElementById('fest');
+  var karte=[].slice.call(document.querySelectorAll('#karte li')), teller=[].slice.call(document.querySelectorAll('#teller img'));
+  var L=78, winkel=0, ziel=0, lehne=0, hoverI=-1, aktivI=0;
+  function gewichte(g,n){ var h=''; for(var i=0;i<6;i++){ var x=-10+(i%3)*10, y=28-Math.floor(i/3)*4.5; h+='<rect class="gewicht'+(i<n?'':' aus')+'" x="'+(x-3.5)+'" y="'+(y-4)+'" width="7" height="4" rx="1"/>'; } g.innerHTML=h; }
+  var gl=wl.querySelector('.gw'), gr=wr.querySelector('.gw'); gewichte(gl,0); gewichte(gr,0);
+  var nL=-1,nR=-1;
+  function p(el){ var r=el.getBoundingClientRect(), vh=innerHeight, h=el.offsetHeight-vh; return h>0?Math.min(1,Math.max(0,-r.top/h)):(r.top<0?1:0); }
+  function ease(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
+  function setzeGericht(i){ if(i===aktivI) return; aktivI=i; karte.forEach(function(li,k){li.classList.toggle('an',k===i)}); teller.forEach(function(im,k){im.classList.toggle('an',k===i)}); }
+  karte.forEach(function(li,k){ li.addEventListener('mouseenter',function(){hoverI=k;setzeGericht(k)}); li.addEventListener('mouseleave',function(){hoverI=-1}); });
+  document.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse'||mob.matches) return; var s=parseFloat(getComputedStyle(root).getPropertyValue('--split'))/100*innerWidth; lehne=e.clientX<s?-2:2; },{passive:true});
+  document.addEventListener('pointerleave',function(){lehne=0});
+  function tick(){
+    var vh=innerHeight, a=0, b=0;
+    acts.forEach(function(el){ if(el.getBoundingClientRect().top < vh*.55){ var g=el.dataset.gewicht; if(g.indexOf('l')>-1)a++; if(g.indexOf('r')>-1)b++; } });
+    var ps=p(schluss), zu=ease(Math.min(1,Math.max(0,(ps-.04)/.5)));
+    if(a!==nL){gewichte(gl,a);nL=a} if(b!==nR){gewichte(gr,b);nR=b}
+    ziel=(b-a)*3.5 + zu*12 + (zu>0.02?0:lehne);
+    winkel += reduce ? (ziel-winkel) : (ziel-winkel)*.08;
+    var rad=winkel*Math.PI/180, cx=Math.cos(rad)*L, sy=Math.sin(rad)*L;
+    balken.setAttribute('x1',(-cx).toFixed(2)); balken.setAttribute('y1',(4-sy).toFixed(2)); balken.setAttribute('x2',cx.toFixed(2)); balken.setAttribute('y2',(4+sy).toFixed(2));
+    wl.setAttribute('transform','translate('+(-cx).toFixed(2)+','+(4-sy).toFixed(2)+')'); wr.setAttribute('transform','translate('+cx.toFixed(2)+','+(4+sy).toFixed(2)+')');
+    if(mob.matches){ root.style.setProperty('--split','100%'); schluss.style.setProperty('--splitm',(30-30*zu).toFixed(2)+'%'); }
+    else { root.style.setProperty('--split',(50-46*zu).toFixed(2)+'%'); }
+    schluss.style.setProperty('--zu',zu.toFixed(3));
+    eckeL.style.opacity=(1-Math.min(1,zu*3)).toFixed(2);
+    var pk=p(kueche); if(hoverI<0){ setzeGericht(Math.min(3,Math.floor(pk*4.2))); }
+    if(fest){ var rr=schluss.getBoundingClientRect(); fest.classList.toggle('weg', rr.top<vh*.6); }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  /* Unterseiten per #/name */
+  function seite(){ var m=location.hash.match(/^#\/(speisekarte|impressum|datenschutz)$/); document.querySelectorAll('.unterseite').forEach(function(s){ s.classList.toggle('auf', !!m && s.id==='seite-'+m[1]); }); document.body.style.overflow=m?'hidden':''; if(m){ var s=document.getElementById('seite-'+m[1]); s.scrollTop=0; s.querySelector('.zu').focus({preventScroll:true}); } }
+  addEventListener('hashchange',seite); seite();
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&/^#\//.test(location.hash)) location.hash='#_'; });
+})();
+</script>
+</body>
+</html>
