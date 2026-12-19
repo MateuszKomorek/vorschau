@@ -1,0 +1,249 @@
+/* Kolk · ein Gefäß, ein Nordfenster. Farben kommen aus dem Material: Kalkputz, Ton, Seladon, Glut. */
+@font-face { font-family: Newsreader; src: url(fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url(fonts/work-sans.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --kalk: #cfc6ba; --kalk-hell: #ddd6cb; --tinte: #14110e; --tinte-2: #3c352e; --creme: #f9f4ea; --ton: #7a4a36; --seladon: #8ba08c;
+  --serif: Newsreader, "Iowan Old Style", Georgia, serif; --sans: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --rand: clamp(20px, 3.6vw, 60px); --schrift: var(--tinte); color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #16120f; }
+body { margin: 0; color: var(--tinte); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; background: var(--kalk); }
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 300; letter-spacing: -.018em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+.sprung { position: fixed; left: 12px; top: 12px; z-index: 90; padding: 12px 18px; background: var(--creme); color: var(--tinte); transform: translateY(-200%); }
+.sprung:focus { transform: none; }
+
+/* Kopf */
+.kopf { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); padding: 18px var(--rand); color: var(--tinte); transition: color .25s linear, background-color .25s linear; }
+.hell .kopf { color: var(--creme); }
+.kopf .marke, .kopf .hinweisband { color: var(--tinte); transition: color .25s linear; }
+.hell-l .kopf .hinweisband { color: var(--creme); }
+.hell-l .kopf .marke { color: #fff; } /* steht am Handy auf der hellsten Stelle der Glasur */
+.film .buehne > .kopf { position: absolute; } /* gehört zum Bild, rollt am Ende mit ihm weg */
+.marke { font: 600 19px/44px var(--sans); letter-spacing: .07em; text-decoration: none; }
+.hinweisband { margin-right: auto; font-size: 14px; line-height: 44px; white-space: nowrap; }
+.kopf nav { display: flex; gap: clamp(16px, 2.2vw, 34px); }
+.kopf nav a { font-size: 16px; line-height: 44px; text-decoration: none; color: var(--tinte); transition: color .25s linear; }
+.kopf nav a.an { color: var(--creme); } /* je Wort, Wechselpunkte in regie.js: KOPF */
+.kopf nav a:hover, .kopf nav a[aria-current] { text-decoration: underline; }
+.knopf { min-height: 46px; padding: 0 22px; border: 1px solid var(--tinte); border-radius: 3px; background: var(--tinte); color: var(--creme); font-weight: 500; font-size: 16px; line-height: 1.2; transition: background-color .2s, color .2s, border-color .2s; }
+.knopf:hover { background: #3a332c; border-color: #3a332c; }
+.hell .kopf .knopf, .bedienung .knopf { background: var(--creme); border-color: var(--creme); color: var(--tinte); }
+.hell .kopf .knopf:hover, .bedienung .knopf:hover { background: #fff; border-color: #fff; }
+.knopf--leer { background: none; color: inherit; border-color: currentColor; }
+.knopf--leer:hover { background: rgb(27 24 21 / .08); color: inherit; border-color: currentColor; }
+.knopf--gross { min-height: 56px; padding: 0 34px; font-size: 18px; }
+.menueknopf { display: none; min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 500; }
+
+/* Haltebilder: ruhige Fassung (ohne Film) */
+.standbild img { display: block; width: 100%; height: auto; }
+.text h1 { font-size: clamp(40px, 4.9vw, 84px); line-height: 1.0; margin-bottom: .38em; }
+.text h2 { font-size: clamp(34px, 3.5vw, 60px); line-height: 1.04; margin-bottom: .42em; }
+.text p { max-width: 34ch; }
+.text p + p { margin-top: .8em; }
+.leise { font-size: 16px; color: var(--tinte-2); }
+.korn { display: none; }
+.nur-film { display: none; }
+.sz { position: relative; }
+.sz .text { padding: 34px var(--rand) 84px; }
+html:not(.film) .sz-start .text { padding-top: 34px; }
+html:not(.film) .sz-glasuren { background: #17120e; color: var(--creme); }
+html:not(.film) .sz-masse .masse { display: none; }
+/* ruhige Fassung: Kopfzeile mit Anfrageknopf bleibt oben stehen */
+html:not(.film) .kopf { position: sticky; top: 0; background: var(--kalk-hell); color: var(--tinte); }
+html:not(.film) .marke { color: inherit; }
+html:not(.film) .sz { scroll-margin-top: 80px; }
+html:not(.film) #film { display: none; }
+html:not(.film) .sz-glasuren .leise { color: inherit; }
+@media (min-width: 861px) {
+  html:not(.film) .sz .text { display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(32px, 6vw, 110px); align-content: start; padding-bottom: 110px; }
+  html:not(.film) .text > * { grid-column: 2; } html:not(.film) .text > h1, html:not(.film) .text > h2 { grid-column: 1; grid-row: 1 / span 6; }
+}
+html:not(.film) .lichtfeld canvas { display: block; width: 100%; height: auto; background: #17120e; }
+
+/* Film */
+.film .bahn { position: relative; background: #16120f; }
+.film .buehne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #a59d92; contain: paint; }
+.film #film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.film .korn { display: block; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: .14; }
+.film .standbild, .film .nur-ruhig { display: none; }
+.film p.nur-film, .film .nur-film { display: block; }
+.film .sz { position: static; }
+.film .sz .text { position: absolute; left: 59%; right: var(--rand); bottom: 33%; padding: 0; opacity: 0; color: var(--tinte); will-change: opacity; }
+.film .sz .text { pointer-events: none; }
+.film .bedienung.aktiv > * { pointer-events: auto; } .film .bedienung h2, .film .bedienung p:not(.kaufzeile) { pointer-events: none !important; }
+.film .sz-start .text { bottom: 34%; }
+.film .sz-makro .text { left: 59%; bottom: 33%; }
+.film .buehne .leise, .film .buehne dt { color: inherit; } /* auf dem Bild zählt jeder Kontrastpunkt */
+.film .sz-fuss .text { left: 43%; right: 24%; bottom: auto; top: 13%; color: var(--creme); }
+.film .sz-fuss .leise { color: inherit; }
+.film .sz-masse .text { left: 77%; bottom: 41.6%; }
+.film .sz-masse h2 { font-size: clamp(30px, 2.7vw, 46px); }
+dl div { display: flex; justify-content: space-between; gap: 18px; padding: 8px 0; border-bottom: 1px solid rgb(27 24 21 / .28); }
+dt { color: var(--tinte-2); }
+dd { font-variant-numeric: tabular-nums; text-align: right; }
+.sz-masse dl { max-width: 320px; margin: 0 0 16px; font-size: 16px; }
+.sz-masse p { font-size: 16px; }
+.masse { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.masse line { stroke: var(--tinte); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.masse text { font: 500 15px var(--sans); fill: var(--tinte); font-variant-numeric: tabular-nums; }
+
+/* Glasuren */
+.film .lichtfeld { position: absolute; inset: 0; touch-action: pan-y; }
+.film .lichtfeld[inert] { pointer-events: none; }
+.sz-glasuren .text.bedienung { color: var(--creme); }
+.film .sz-glasuren .text.bedienung { left: 66%; bottom: 14%; }
+.regler { margin: 18px 0 16px; max-width: 420px; }
+.regler label { display: block; white-space: nowrap; }
+.regler output { font-weight: 600; }
+.regler input { width: 100%; display: block; }
+input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 90px; height: 44px; background: none; margin: 0; cursor: ew-resize; }
+input[type=range]::-webkit-slider-runnable-track { height: 1px; background: currentColor; opacity: .7; }
+input[type=range]::-moz-range-track { height: 1px; background: currentColor; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #fff6e2; box-shadow: 0 0 18px 4px rgb(255 238 200 / .45); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff6e2; box-shadow: 0 0 18px 4px rgb(255 238 200 / .45); }
+.wahl { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.wahl label { display: flex; align-items: center; gap: 10px; min-height: 46px; cursor: pointer; }
+.wahl input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wahl i { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .75) 0 7%, transparent 16%), var(--f); outline: 1px solid rgb(241 233 220 / .35); outline-offset: 3px; transition: outline-color .2s; }
+.wahl span { border-bottom: 1px solid transparent; }
+.wahl input:checked ~ i { outline: 2px solid var(--creme); }
+.wahl .laedt i { animation: laden 1s linear infinite alternate; } @keyframes laden { to { opacity: .35; } }
+.wahl input:checked ~ span { border-color: currentColor; }
+.wahl input:focus-visible ~ span { outline: 2px solid var(--creme); outline-offset: 5px; }
+.glasurtext { min-height: 4.7em; margin-top: 14px !important; }
+.kaufzeile { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; max-width: none !important; margin-top: 18px !important; }
+.kaufzeile strong { font: 300 42px/1 var(--serif); }
+.nur-finger { display: none; }
+@media (hover: none) { .nur-finger { display: inline; } .nur-maus { display: none; } }
+
+/* Wort wird Stempel */
+.film .wort { position: absolute; left: 0; top: 0; font: 600 100px/1 var(--sans); letter-spacing: .07em; white-space: nowrap; transform-origin: 0 0; color: var(--creme); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+
+/* Werdegang: Brennkurve, darunter die vier Arbeitsschritte */
+.werdegang { position: absolute; right: var(--rand); top: 96px; width: clamp(440px, 33vw, 620px); color: var(--tinte); opacity: 0; pointer-events: none; }
+.hell .werdegang { color: var(--creme); }
+.kurve { position: relative; }
+.kurve svg { display: block; width: 100%; height: 74px; overflow: visible; }
+.kurve path { fill: none; stroke: currentColor; stroke-width: 1; opacity: .5; vector-effect: non-scaling-stroke; }
+.kurve .weg { opacity: 1; stroke-width: 1.8; clip-path: url(#bis); }
+.kurve ellipse { fill: currentColor; rx: 4px; ry: 4px; }
+.kurve .grad { position: absolute; left: calc(var(--schritt, 0) * 25%); top: 98px; font-size: 16px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.kurve b { font-weight: 500; }
+.schritte { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 24px; }
+.schritte .jetzt { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.schritt { font-size: 16px; font-weight: 500; }
+.film .schritt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* im Film zeigt ihn der Werdegang, Vorleseprogramme lesen ihn hier */
+
+/* Schlussbild: zwölf Gefäße über die ganze Breite, der Text steht darüber auf der Wand */
+.film .sz-schluss .text { left: var(--rand); right: var(--rand); top: 13.5%; bottom: auto; }
+.film .sz-schluss .text.aktiv .knopf { pointer-events: auto; }
+.sz-schluss h2 { font-size: clamp(36px, 4.35vw, 78px); line-height: 1.02; text-wrap: balance; margin-bottom: .42em; }
+.kauf { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; }
+.kauf p { max-width: none; margin: 0 !important; }
+.preis { font: 300 clamp(26px, 2.2vw, 36px)/1.1 var(--serif); white-space: nowrap; }
+.preis span { margin-left: .45em; }
+
+/* Unter der Tischkante: Angaben und Hinweise */
+.schluss { position: relative; z-index: 2; background: #16120f; color: var(--creme); padding: 44px var(--rand) 40px; }
+.schluss__daten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 64px); padding-bottom: 30px; border-bottom: 1px solid rgb(249 244 234 / .25); }
+.schluss__daten div { display: block; padding: 0; border: 0; }
+.schluss__daten dt { color: inherit; font-weight: 600; } .schluss__daten dd { text-align: left; }
+.schluss footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px clamp(28px, 4vw, 64px); padding-top: 22px; font-size: 15px; line-height: 1.45; color: #d9d0c2; }
+.leiste { display: none; }
+
+/* Dialoge */
+dialog { border: 0; padding: 0; color: var(--tinte); background: var(--kalk-hell); max-width: none; max-height: none; }
+dialog::backdrop { background: rgb(22 18 15 / .62); }
+.anfrage { width: min(540px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); margin: auto; overflow: auto; }
+.anfrage form, .danke { padding: clamp(22px, 4vw, 38px); }
+.anfrage h2 { font-size: 36px; line-height: 1.05; margin-bottom: .3em; }
+.anfrage label { display: block; margin: 16px 0 6px; font-weight: 500; font-size: 16px; }
+.anfrage input, .anfrage select, .anfrage textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #7d7366; border-radius: 3px; background: #f3eee6; font-size: 17px; }
+.anfrage [aria-invalid=true] { border-color: #8c2b17; box-shadow: 0 0 0 1px #8c2b17; }
+.fehler { color: #8c2b17; min-height: 1.6em; margin-top: 10px; font-size: 16px; }
+.reihe { display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; }
+.menue { width: 100vw; height: 100dvh; padding: 18px var(--rand); background: var(--kalk-hell); }
+.menue[open] { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.menue a { font: 300 44px/1.35 var(--serif); letter-spacing: -.018em; text-decoration: none; }
+.menue .menueknopf { display: block; position: absolute; right: var(--rand); top: 18px; }
+
+/* Breite, niedrige Fenster */
+@media (min-aspect-ratio: 9/10) and (max-height: 820px) {
+  .film .sz-masse h2 { font-size: 28px; } .film .sz-masse dl div { padding: 3px 0; } .film .sz-masse .text { bottom: 42%; }
+}
+@media (min-aspect-ratio: 9/10) and (max-height: 700px) {
+  .text h2 { font-size: 34px; } .text h1 { font-size: 46px; }
+  .film .sz-glasuren .text.bedienung { bottom: 6%; }
+  .regler { margin: 8px 0; } .glasurtext { min-height: 0; }
+}
+@media (min-width: 861px) and (max-width: 1180px) { .film .sz .text { left: 58%; } .film .sz-masse .text { left: 78%; } .film .sz-fuss .text { left: 46%; right: 16%; } .film .sz-schluss .text { left: var(--rand); } .nur-breit { display: none; } }
+
+/* Große Fenster: Fließtext wächst mit dem Bild */
+@media (min-aspect-ratio: 9/10) and (min-width: 1240px) and (min-height: 780px) {
+  .film .text p:not(.preis), .wahl, .regler { font-size: clamp(18px, 1.34vw, 22px); } .film .text .leise, .film .sz-masse dl, .film .sz-masse p { font-size: clamp(17px, 1.2vw, 19px); } .masse text { font-size: 17px; }
+  .schritte, .kurve .grad { font-size: 17px; } .sz-masse dl { max-width: 340px; }
+}
+
+/* Handy: eigene Hochformat-Bilder, Text oben auf der ruhigen Wand, Kaufleiste unten */
+@media (max-aspect-ratio: 9/10) {
+  .kopf { padding: 10px var(--rand); }
+  .kopf nav, .kopf .knopf { display: none; }
+  .menueknopf { display: block; }
+  .film .buehne { background: linear-gradient(#a59d92 80%, #16120f 80%); } /* hinter der Kaufleiste, geht am Ende in den Fußstreifen über */
+  .film .sz .text { left: var(--rand); right: var(--rand); top: 76px; bottom: auto; }
+  .text h1 { font-size: clamp(37px, 10.6vw, 54px); }
+  .text h2 { font-size: clamp(32px, 8.8vw, 46px); margin-bottom: .3em; }
+  .text p { max-width: 36ch; }
+  .film .sz-schrueh .leise { font-size: 16px; }
+  .film .sz-makro .text, .film .sz-fuss .text { left: var(--rand); top: 76px; bottom: auto; }
+  .film .sz-masse .text { left: var(--rand); top: 76px; bottom: auto; }
+  .film .sz-masse dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; max-width: none; margin: 0; }
+  .film .sz-masse dl div { padding: 5px 0; } .film .sz-masse .text p { display: none; }
+  .masse text { font-size: 15px; }
+  .film .sz-glasuren .text.bedienung { left: var(--rand); right: var(--rand); top: 76px; bottom: calc(72px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .film .bedienung .glasurtext { order: 1; } .film .bedienung .leise { order: 2; margin-top: auto; } .film .bedienung .regler { order: 3; } .film .bedienung .wahl { order: 4; justify-content: space-between; }
+  .regler { margin: 6px 0 0; max-width: none; }
+  .wahl { gap: 0 20px; } .wahl label { gap: 8px; }
+  .glasurtext { margin-top: 0 !important; min-height: 3.1em; }
+  .kaufzeile { display: none; }
+  /* Werdegang: die vier Schritte stehen unter dem Kopf, die Kurve sitzt in der hellen Kaufleiste (auf dem Bild wäre sie nicht lesbar) */
+  .werdegang { left: var(--rand); right: var(--rand); width: auto; top: 62px; }
+  .schritte { display: flex; justify-content: space-between; font-size: 14px; line-height: 22px; letter-spacing: -.005em; }
+  .film .sz-werden .text { top: 100px; }
+  .leiste__preis { white-space: nowrap; flex: none; } .leiste .knopf { flex: none; }
+  .leiste .kurve { flex: 0 1 88px; min-width: 0; color: var(--tinte); text-align: center; line-height: 1.1; opacity: 0; }
+  .leiste .kurve svg { height: 24px; } .leiste .kurve ellipse { rx: 14px; ry: 8.6px; } .leiste .kurve .grad { position: static; font-size: 15px; line-height: 1.15; display: block; margin-top: 3px; }
+  @media (max-width: 350px) { .leiste .kurve { display: none; } .schritte { font-size: 13px; } .film .bedienung .wahl { gap: 0 4px; font-size: 16px; } .film .bedienung .wahl label { gap: 7px; } .wahl i { width: 18px; height: 18px; } }
+  .film .sz-schluss .text { top: 78px; } .sz-schluss h2 { font-size: clamp(32px, 9vw, 46px); } .film .kauf .knopf { display: none; } /* Preis und Knopf stehen direkt darunter in der Leiste */
+  .kauf { gap: 4px 20px; }
+  .schluss { padding: 30px var(--rand) 122px; } .schluss__daten { grid-template-columns: 1fr; gap: 12px; padding-bottom: 20px; } .schluss__daten div { display: grid; grid-template-columns: 5.2em 1fr; }
+  .schluss footer { grid-template-columns: 1fr; gap: 10px; padding-top: 18px; }
+  .leiste { position: fixed; inset: auto 0 0; z-index: 35; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px var(--rand) calc(9px + env(safe-area-inset-bottom)); background: var(--kalk-hell); color: var(--tinte); }
+  .leiste__preis b { font: 400 23px/1.05 var(--serif); display: block; }
+  .leiste__preis > span { font-size: 14px; line-height: 1.2; display: block; color: var(--tinte-2); }
+  .reihe { flex-direction: column-reverse; } .reihe .knopf { width: 100%; }
+}
+
+/* Schmale Fenster im Querformat (Handy gedreht): Menü statt Navigation */
+@media (max-width: 860px) { .kopf nav, .kopf .knopf { display: none; } .menueknopf { display: block; } .nur-breit { display: none; } }
+@media (min-aspect-ratio: 9/10) and (max-height: 480px) {
+  .kopf { padding-top: 4px; padding-bottom: 4px; } .film .sz .text { top: 58px; bottom: auto; left: 56%; } .film .sz .text :is(h1, h2) { font-size: 27px; margin-bottom: .35em; } .text p, body { font-size: 16px; line-height: 1.4; }
+  .film .werdegang, .film .text .leise, .glasurtext, .film .sz-masse .text p, .film .sz-masse dl, .film .kauf__info { display: none; } .film .sz-schluss .text { left: var(--rand); top: 52px; } .kaufzeile strong { font-size: 28px; }
+  .film .sz-masse .text { left: 77%; } .film .sz-fuss .text { left: 43%; right: 18%; top: 50px; } .film .sz-fuss .text p { max-width: 52ch; }
+  .film .sz-glasuren .text.bedienung { left: 61%; top: 46px; } .wahl { gap: 0 12px; } .wahl label { gap: 6px; min-height: 40px; } .wahl i { width: 20px; height: 20px; } .kaufzeile { margin-top: 6px !important; }
+}
+
+/* Kleine, kurze Handys: nur Überschrift und ein Absatz, die Maße stehen an den Linien */
+@media (max-aspect-ratio: 9/10) and (max-height: 640px) {
+  .film .sz .text { top: 58px; } .film .sz .text :is(h1, h2) { font-size: 28px; margin-bottom: .2em; } .film .sz .text p { font-size: 16px; line-height: 1.35; }
+  .film .sz-werden .text { top: 84px; } .werdegang { top: 52px; } .schritte { letter-spacing: -.015em; }
+  .film .text .leise, .film .sz-masse dl, .film .bedienung .glasurtext { display: none; }
+  .film .sz-glasuren .text.bedienung .regler { margin-top: auto; } .wahl { gap: 0 8px; } .wahl label { gap: 6px; } .wahl i { width: 20px; height: 20px; }
+}
+@media (max-aspect-ratio: 9/10) and (max-height: 600px) { .film .sz-schrueh .text p, .film .sz-start .text p { max-width: 34ch; } .film .sz-werden .text { top: 80px; } .film .sz-werden .text h2 { font-size: 25px; } .film .sz-werden .text p { line-height: 1.28; } }
