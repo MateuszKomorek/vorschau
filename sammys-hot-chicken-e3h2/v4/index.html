@@ -411,6 +411,13 @@ html.logo-flug.logo-gelandet .kopf__marke svg{visibility:visible}
 html.logo-flug.logo-unterwegs .hero__logo,html.logo-flug.logo-gelandet .hero__logo{visibility:hidden}
 .logo-klon{position:fixed;left:0;top:0;z-index:101;display:none;pointer-events:none;transform-origin:50% 50%;will-change:transform}
 html.logo-flug.logo-unterwegs .logo-klon{display:block}
+html.logo-scroll .hero__logo{visibility:hidden}
+html.logo-scroll .kopf__marke svg{visibility:hidden}
+html.logo-scroll .kopf .kopf__marke{opacity:1;pointer-events:auto}
+.logo-bahn{position:absolute;left:0;top:0;width:100%;z-index:101;pointer-events:none}
+.logo-kleber{position:sticky;top:0;height:0}
+.logo-flieger{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;animation:logo-weg linear both;animation-timeline:scroll(root)}
+.logo-bild{display:block;width:100%;height:100%;margin:0;transform-origin:50% 50%;animation:stempel .6s .3s var(--ease-out) both,logo-schatten linear both;animation-timeline:auto,scroll(root)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Restaurant","@id":"https://mateuszkomorek.github.io/vorschau/sammys-hot-chicken-e3h2/v4/#restaurant","name":"Sammy's Hot Chicken","url":"https://mateuszkomorek.github.io/vorschau/sammys-hot-chicken-e3h2/v4/","servesCuisine":["Nashville Hot Chicken","American","Halal"],"priceRange":"€","acceptsReservations":false,"paymentAccepted":"Cash","address":{"@type":"PostalAddress","streetAddress":"Billstedter Hauptstraße 5","postalCode":"22111","addressLocality":"Hamburg","addressRegion":"HH","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":53.542255,"longitude":10.097132},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"15:00","closes":"22:00"}],"sameAs":["https://www.instagram.com/sammyshotchicken/","https://maps.google.com/?cid=6591212282236345418"],"hasMenu":{"@type":"Menu","name":"Karte (Stand 12/2026)","hasMenuSection":[{"@type":"MenuSection","name":"Chicken","hasMenuItem":[{"@type":"MenuItem","name":"Sando","description":"Martin's Texas Toast, Hähnchenbrust, Coleslaw, Essiggurken, Sammy's Special Sauce","offers":{"@type":"Offer","price":"7.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Slider","description":"Martin's Bun, Hähnchenbrust, Coleslaw, Essiggurken, Sammy's Special Sauce","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"2 Tenders","description":"Martin's Texas Toast, Hähnchenbrust, Essiggurken, Sammy's Special Sauce","offers":{"@type":"Offer","price":"7.90","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Menüs","hasMenuItem":[{"@type":"MenuItem","name":"Single Menu","offers":{"@type":"Offer","price":"10.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Double Menu","offers":{"@type":"Offer","price":"20.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crew Menu","offers":{"@type":"Offer","price":"40.90","priceCurrency":"EUR"}}]}]}}]}
@@ -773,6 +780,46 @@ r.addEventListener('scroll',stand,{passive:true});addEventListener('resize',stan
 <script>(function(){
 var root=document.documentElement,held=document.querySelector('.hero__logo'),marke=document.querySelector('.kopf__marke svg');
 if(!held||!marke||matchMedia('(prefers-reduced-motion: reduce)').matches||root.classList.contains('js-statisch'))return;
+var kopf=document.querySelector('.kopf'),bar=document.querySelector('.bar-leiste');
+if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()')&&kopf){
+ /* Scroll-gebundene CSS-Animation: läuft im Takt des Scrollens, auch bei schnellem Wischen */
+ var bahn=document.createElement('div');bahn.className='logo-bahn';bahn.setAttribute('aria-hidden','true');
+ var kleber=document.createElement('div');kleber.className='logo-kleber';
+ var flieger=document.createElement('div');flieger.className='logo-flieger';
+ var bild=held.cloneNode(true);bild.removeAttribute('role');bild.removeAttribute('aria-label');bild.setAttribute('class','logo-bild');
+ flieger.appendChild(bild);kleber.appendChild(flieger);bahn.appendChild(kleber);document.body.appendChild(bahn);
+ var stil=document.createElement('style');document.head.appendChild(stil);
+ var startSchatten=getComputedStyle(held).filter;
+ root.classList.add('logo-scroll');
+ function ss(t){return t*t*(3-2*t)}
+ function r2(n){return Math.round(n*100)/100}
+ function mess(){
+  bahn.style.height='0px';
+  var H=root.scrollHeight,max=H-innerHeight;bahn.style.height=H+'px';
+  var h=held.getBoundingClientRect(),z=marke.getBoundingClientRect(),k=kopf.getBoundingClientRect(),cs=getComputedStyle(held);
+  var w0=parseFloat(cs.width),h0=parseFloat(cs.height);
+  if(!h.width||!z.width||!w0||max<=0){stil.textContent='html.logo-scroll .logo-bahn{display:none}html.logo-scroll .kopf__marke svg,html.logo-scroll .hero__logo{visibility:visible}';return}
+  var sy=scrollY,hx=h.left+h.width/2,hy=h.top+h.height/2+sy,zx=z.left+z.width/2,zw=z.width;
+  var off=(z.top+z.height/2)-(k.top+k.height/2),rs=getComputedStyle(root);
+  var gross=parseFloat(rs.getPropertyValue('--header-h'))||64,klein=parseFloat(rs.getPropertyValue('--header-h-klein'))||56,bh=bar?bar.offsetHeight:0;
+  function zy(t){return Math.max(0,bh-t)+(t>24?klein:gross)/2+off}
+  var weg=Math.max(1,hy-zy(1e9)),ende=Math.min(weg,max),n=48,kf='',i,t,e,cx,cy,sk;
+  for(i=0;i<=n;i++){
+   t=ende*i/n;e=ss(t/weg);cx=hx+(zx-hx)*e;cy=(hy-t)+(zy(t)-(hy-t))*e;sk=(w0+(zw-w0)*e)/w0;
+   kf+=r2(t/max*100)+'%{transform:translate('+r2(cx-w0/2)+'px,'+r2(cy-h0/2)+'px) rotate('+r2(3*e)+'deg) scale('+(Math.round(sk*1e4)/1e4)+')}';
+  }
+  if(ende<max)kf+='100%{transform:translate('+r2(zx-w0/2)+'px,'+r2(zy(1e9)-h0/2)+'px) rotate(3deg) scale('+(Math.round(zw/w0*1e4)/1e4)+')}';
+  var a=r2(2*w0/zw),p=r2(ende/max*100);
+  stil.textContent='.logo-flieger{width:'+w0+'px;height:'+h0+'px}@keyframes logo-weg{'+kf+'}'+
+   '@keyframes logo-schatten{0%{filter:'+startSchatten+'}'+p+'%,100%{filter:drop-shadow('+a+'px '+a+'px 0 var(--nacht))}}';
+ }
+ var wartet=false;function bald(){if(!wartet){wartet=true;requestAnimationFrame(function(){wartet=false;mess()})}}
+ addEventListener('resize',bald);addEventListener('load',bald);
+ if(window.ResizeObserver)new ResizeObserver(bald).observe(document.body);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(bald);
+ mess();
+ return;
+}
 var klon=held.cloneNode(true);klon.removeAttribute('role');klon.removeAttribute('aria-label');klon.setAttribute('aria-hidden','true');
 klon.classList.remove('hero__logo');klon.classList.add('logo-klon');klon.style.filter=getComputedStyle(held).filter;document.body.appendChild(klon);
 root.classList.add('logo-flug');
